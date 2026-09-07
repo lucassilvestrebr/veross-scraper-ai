@@ -367,7 +367,7 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
         <div style="display:grid;grid-template-columns:{{formGridCols}};gap:16px">
           <div style="grid-column:1/-1">
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fName}} <span style="color:#AE8A56">*</span></label>
-            <input type="text" value="{{fName}}" onChange="{{setFName}}" placeholder="Ex: Diretores TI — São Paulo" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fName}}" onChange="{{setFName}}" title="Até 200 entradas" placeholder="Ex: Diretores TI — São Paulo" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fQty}} <span style="color:#AE8A56">*</span></label>
@@ -383,59 +383,59 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
           </div>
           <div style="grid-column:1/-1">
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fEmployees}}</label>
-            <input type="text" value="{{fEmployees}}" onChange="{{setFEmp}}" placeholder="Ex: 50-200, 201-500" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fEmployees}}" onChange="{{setFEmp}}" title="Até 200 entradas" placeholder="Ex: 50-200, 201-500" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div style="grid-column:1/-1;margin-top:4px">
             <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:{{t.accent}};padding-bottom:9px;border-bottom:1px solid {{t.border}}">{{tx.secRole}}</div>
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fCurrentRole}}</label>
-            <input type="text" value="{{fCurrentRole}}" onChange="{{setFCR}}" placeholder="Ex: Diretor, CEO, CTO" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fCurrentRole}}" onChange="{{setFCR}}" title="Até 200 entradas" placeholder="Ex: Diretor, CEO, CTO" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fPrevRole}}</label>
-            <input type="text" value="{{fPrevRole}}" onChange="{{setFPR}}" placeholder="Ex: Gerente Comercial" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fPrevRole}}" onChange="{{setFPR}}" title="Até 200 entradas" placeholder="Ex: Gerente Comercial" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fExcludeRole}}</label>
-            <input type="text" value="{{fExcludeRole}}" onChange="{{setFER}}" placeholder="Ex: Estagiário, Assistente" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fExcludeRole}}" onChange="{{setFER}}" title="Até 200 entradas" placeholder="Ex: Estagiário, Assistente" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fFunction}}</label>
-            <input type="text" value="{{fFunctionArea}}" onChange="{{setFFA}}" placeholder="Ex: Vendas, TI, Marketing" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fFunctionArea}}" onChange="{{setFFA}}" title="Até 200 entradas" placeholder="Ex: Vendas, TI, Marketing" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div style="grid-column:1/-1;margin-top:4px">
             <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:{{t.accent}};padding-bottom:9px;border-bottom:1px solid {{t.border}}">{{tx.secCompany}}</div>
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fIncludeCompany}}</label>
-            <input type="text" value="{{fIncludeCompany}}" onChange="{{setFIC}}" placeholder="Ex: Totvs, Salesforce" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fIncludeCompany}}" onChange="{{setFIC}}" title="Até 200 entradas" placeholder="Ex: Totvs, Salesforce" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fExcludeCompany}}</label>
-            <input type="text" value="{{fExcludeCompany}}" onChange="{{setFEC}}" placeholder="Ex: Concorrente A, B" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fExcludeCompany}}" onChange="{{setFEC}}" title="Até 200 entradas" placeholder="Ex: Concorrente A, B" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div style="grid-column:1/-1;margin-top:4px">
             <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:{{t.accent}};padding-bottom:9px;border-bottom:1px solid {{t.border}}">{{tx.secLocation}}</div>
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fLocation}}</label>
-            <input type="text" value="{{fLocation}}" onChange="{{setFLo}}" placeholder="Ex: São Paulo, Rio de Janeiro" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fLocation}}" onChange="{{setFLo}}" title="Até 200 entradas" placeholder="Ex: São Paulo, Rio de Janeiro" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fExcludeLocation}}</label>
-            <input type="text" value="{{fExcludeLocation}}" onChange="{{setFEL}}" placeholder="Ex: Cidades fora do Brasil" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fExcludeLocation}}" onChange="{{setFEL}}" title="Até 200 entradas" placeholder="Ex: Cidades fora do Brasil" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div style="grid-column:1/-1;margin-top:4px">
             <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:{{t.accent}};padding-bottom:9px;border-bottom:1px solid {{t.border}}">{{tx.secSector}}</div>
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fSector}}</label>
-            <input type="text" value="{{fSector}}" onChange="{{setFSe}}" placeholder="Ex: Tecnologia, SaaS, Indústria" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fSector}}" onChange="{{setFSe}}" title="Até 200 entradas" placeholder="Ex: Tecnologia, SaaS, Indústria" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fExcludeSector}}</label>
-            <input type="text" value="{{fExcludeSector}}" onChange="{{setFES}}" placeholder="Ex: Varejo, B2C" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fExcludeSector}}" onChange="{{setFES}}" title="Até 200 entradas" placeholder="Ex: Varejo, B2C" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div style="grid-column:1/-1;margin-top:8px">
             <button onClick="{{handleSubmit}}" style="width:100%;background:#AE8A56;border:none;border-radius:10px;padding:15px;font-family:'League Spartan',sans-serif;font-size:17px;font-weight:700;letter-spacing:2px;color:#060923;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px" style-hover="background:#C9A97A">
@@ -593,19 +593,19 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
           <div style="display:grid;grid-template-columns:{{formGridCols}};gap:16px">
             <div>
               <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.sfFirstName}} <span style="color:#AE8A56">*</span></label>
-              <input type="text" value="{{ufFirstName}}" onChange="{{setUFFirst}}" placeholder="Lucas" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
+              <input type="text" value="{{ufFirstName}}" onChange="{{setUFFirst}}" title="Até 200 entradas" placeholder="Lucas" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
             </div>
             <div>
               <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.sfLastName}} <span style="color:#AE8A56">*</span></label>
-              <input type="text" value="{{ufLastName}}" onChange="{{setUFLast}}" placeholder="Silvestre" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
+              <input type="text" value="{{ufLastName}}" onChange="{{setUFLast}}" title="Até 200 entradas" placeholder="Silvestre" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
             </div>
             <div>
               <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.sfCompany}} <span style="color:#AE8A56">*</span></label>
-              <input type="text" value="{{ufCompany}}" onChange="{{setUFCompany}}" placeholder="Veross" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
+              <input type="text" value="{{ufCompany}}" onChange="{{setUFCompany}}" title="Até 200 entradas" placeholder="Veross" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
             </div>
             <div>
               <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.sfCity}}</label>
-              <input type="text" value="{{ufCity}}" onChange="{{setUFCity}}" placeholder="São Paulo" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
+              <input type="text" value="{{ufCity}}" onChange="{{setUFCity}}" title="Até 200 entradas" placeholder="São Paulo" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
             </div>
             <div style="grid-column:1/-1">
               <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.sfEmailOpt}}</label>
@@ -673,7 +673,7 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
             <div>
               <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">Lista de contatos <span style="color:#AE8A56">*</span></label>
               <div style="font-size:11px;color:{{t.textMuted}};margin-bottom:8px;font-family:'DM Mono',monospace">primeiro_nome, sobrenome, empresa, cidade — um por linha</div>
-              <textarea value="{{batchText}}" onChange="{{setBatchText}}" placeholder="Lucas, Silvestre, Veross, São Paulo&#10;Ana, Costa, Totvs, Campinas&#10;João, Lima, Salesforce, Rio de Janeiro" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:12px 14px;color:{{t.textPrimary}};font-size:13px;font-family:'DM Mono',monospace;resize:vertical;min-height:140px;line-height:1.8" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)"></textarea>
+              <textarea value="{{batchText}}" onChange="{{setBatchText}}" title="Até 200 entradas" placeholder="Lucas, Silvestre, Veross, São Paulo&#10;Ana, Costa, Totvs, Campinas&#10;João, Lima, Salesforce, Rio de Janeiro" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:12px 14px;color:{{t.textPrimary}};font-size:13px;font-family:'DM Mono',monospace;resize:vertical;min-height:140px;line-height:1.8" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)"></textarea>
             </div>
             <div>
               <button onClick="{{parseBatch}}" style="background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:9px 20px;font-size:13px;font-weight:600;color:{{t.textSecondary}};cursor:pointer" style-hover="border-color:#0A66C2;color:#60A5FA">Analisar lista</button>
@@ -831,11 +831,11 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
             <div style="display:grid;grid-template-columns:{{formGridCols}};gap:16px;margin-bottom:24px">
               <div>
                 <label style="display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.profileFirstName}}</label>
-                <input type="text" value="{{profileFN}}" onChange="{{setProfileFN}}" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+                <input type="text" value="{{profileFN}}" onChange="{{setProfileFN}}" title="Até 200 entradas" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
               </div>
               <div>
                 <label style="display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.profileLastName}}</label>
-                <input type="text" value="{{profileLN}}" onChange="{{setProfileLN}}" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+                <input type="text" value="{{profileLN}}" onChange="{{setProfileLN}}" title="Até 200 entradas" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
               </div>
               <div style="grid-column:1/-1">
                 <label style="display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.profileEmail}}</label>
@@ -845,12 +845,12 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
                 <label style="display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.profileLinkedin}}</label>
                 <div style="position:relative">
                   <svg style="position:absolute;left:10px;top:50%;transform:translateY(-50%);pointer-events:none" width="14" height="14" viewBox="0 0 24 24" fill="#0A66C2"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                  <input type="url" value="{{profileLinkedin}}" onChange="{{setProfileLinkedin}}" placeholder="linkedin.com/in/seuperfil" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px 10px 32px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
+                  <input type="url" value="{{profileLinkedin}}" onChange="{{setProfileLinkedin}}" title="Até 200 entradas" placeholder="linkedin.com/in/seuperfil" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px 10px 32px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
                 </div>
               </div>
               <div>
                 <label style="display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.profileWhatsapp}}</label>
-                <input type="tel" value="{{profileWA}}" onChange="{{setProfileWA}}" placeholder="+55 11 99999-9999" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+                <input type="tel" value="{{profileWA}}" onChange="{{setProfileWA}}" title="Até 200 entradas" placeholder="+55 11 99999-9999" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
               </div>
             </div>
             <div style="display:flex;align-items:center;justify-content:flex-end;gap:14px">
@@ -1761,7 +1761,15 @@ class Component extends DCLogic {
   async handleURLSearch() {
     const {urlForm, currentUser} = this.state; if (!currentUser) return;
     if (!urlForm.firstName || !urlForm.lastName || !urlForm.company) return;
-    this.setState({urlSearching:true, urlResult:null});
+    const sb = getSB(); if (!sb) return;
+    // Item 2: verificar e debitar 1 crédito
+    const tx = TRANSLATIONS[this.state.lang];
+    if ((currentUser.credits || 0) < 1)
+      return alert(tx.notEnoughCredits.replace('{c}', currentUser.credits).replace('{n}', 1));
+    const creditsAfterDebit = currentUser.credits - 1;
+    await sb.from('profiles').update({credits: creditsAfterDebit}).eq('id', currentUser.id);
+    if (!this._mounted) return;
+    this.setState({urlSearching:true, urlResult:null, currentUser:{...currentUser, credits: creditsAfterDebit}});
     const SEARCH_WEBHOOK = 'https://webhook.veross.com.br/webhook/search-url-linkedin';
     try {
       const res = await fetch(SEARCH_WEBHOOK, {method:'POST', headers:{'Content-Type':'application/json'},
@@ -1791,6 +1799,14 @@ class Component extends DCLogic {
       const title = data?.linkedin_title || '';
       const actionLabel = data?.primary_action_label || (profileUrl ? 'Abrir perfil no LinkedIn' : (actionUrl ? 'Abrir busca no LinkedIn' : ''));
 
+      // Estornar crédito se não encontrou perfil
+      let finalCredits = creditsAfterDebit;
+      if (!profileUrl) {
+        finalCredits = creditsAfterDebit + 1;
+        await sb.from('profiles').update({credits: finalCredits}).eq('id', currentUser.id);
+      }
+      if (!this._mounted) return;
+
       this.setState({urlResult:{
         status,
         found,
@@ -1805,7 +1821,7 @@ class Component extends DCLogic {
         canEmbed: false,
         openMode: data?.open_mode || 'new_tab',
         rel: data?.rel || 'noopener noreferrer'
-      }, urlSearching:false});
+      }, urlSearching:false, currentUser:{...this.state.currentUser, credits: finalCredits}});
       // Salvar no histórico
       this.saveURLSearch({
         firstName:urlForm.firstName, lastName:urlForm.lastName,
@@ -1814,7 +1830,10 @@ class Component extends DCLogic {
       });
     } catch(e) {
       console.warn('[urlSearch]', e);
-      if (this._mounted) this.setState({urlResult:{status:'error', found:false, url:'', searchUrl:'', actionUrl:'', actionLabel:'', name:'', email:'', confidence:null, title:'', canEmbed:false, openMode:'new_tab'}, urlSearching:false});
+      // Estornar crédito em caso de erro
+      const refunded = creditsAfterDebit + 1;
+      try { await sb.from('profiles').update({credits: refunded}).eq('id', currentUser.id); } catch(_){}
+      if (this._mounted) this.setState({urlResult:{status:'error', found:false, url:'', searchUrl:'', actionUrl:'', actionLabel:'', name:'', email:'', confidence:null, title:'', canEmbed:false, openMode:'new_tab'}, urlSearching:false, currentUser:{...this.state.currentUser, credits: refunded}});
     }
   }
 
@@ -1830,11 +1849,31 @@ class Component extends DCLogic {
   async handleBatchProcess() {
     const {batchRows, currentUser} = this.state;
     if (!batchRows.length || !currentUser) return;
+    const sb = getSB(); if (!sb) return;
+    const tx = TRANSLATIONS[this.state.lang];
+    // Item 2: verificar créditos mínimos para ao menos 1 item
+    if ((currentUser.credits || 0) < 1)
+      return alert(tx.notEnoughCredits.replace('{c}', currentUser.credits).replace('{n}', 1));
     this.setState({batchProcessing:true, batchResults:[]});
     const SEARCH_WEBHOOK = 'https://webhook.veross.com.br/webhook/search-url-linkedin';
     const results = [];
+    let currentCredits = currentUser.credits;
     for (let i = 0; i < batchRows.length; i++) {
       const row = batchRows[i];
+      // Parar se não houver mais créditos
+      if (currentCredits < 1) {
+        results.push({
+          name:row.firstName + ' ' + row.lastName, company:row.company,
+          url:'', urlDisplay:'—',
+          stBg:'rgba(217,119,6,0.15)', stC:'#FCD34D', stLabel:'Sem créditos',
+        });
+        if (this._mounted) this.setState({batchResults:results.slice()});
+        continue;
+      }
+      // Debitar 1 crédito
+      currentCredits -= 1;
+      await sb.from('profiles').update({credits: currentCredits}).eq('id', currentUser.id);
+      if (this._mounted) this.setState({currentUser:{...this.state.currentUser, credits: currentCredits}});
       try {
         const res = await fetch(SEARCH_WEBHOOK, {method:'POST', headers:{'Content-Type':'application/json'},
           body:JSON.stringify({first_name:row.firstName, last_name:row.lastName,
@@ -1846,6 +1885,12 @@ class Component extends DCLogic {
         const actionUrl = profileUrl || searchUrl || data?.primary_action_url || '';
         const hasProfile = Boolean(profileUrl);
         const hasSearch = !hasProfile && Boolean(actionUrl);
+        // Estornar se não encontrou perfil
+        if (!profileUrl) {
+          currentCredits += 1;
+          await sb.from('profiles').update({credits: currentCredits}).eq('id', currentUser.id);
+          if (this._mounted) this.setState({currentUser:{...this.state.currentUser, credits: currentCredits}});
+        }
         results.push({
           name:data?.full_name || (row.firstName + ' ' + row.lastName), company:row.company,
           url:actionUrl, urlDisplay:actionUrl||'—',
@@ -1853,6 +1898,10 @@ class Component extends DCLogic {
           stC:hasProfile?'#4ADE80':hasSearch?'#60A5FA':'#FCD34D', stLabel:hasProfile?'Encontrado':hasSearch?'Busca':'Não encontrado',
         });
       } catch(e) {
+        // Estornar crédito em caso de erro
+        currentCredits += 1;
+        try { await sb.from('profiles').update({credits: currentCredits}).eq('id', currentUser.id); } catch(_){}
+        if (this._mounted) this.setState({currentUser:{...this.state.currentUser, credits: currentCredits}});
         results.push({
           name:row.firstName + ' ' + row.lastName, company:row.company,
           url:'', urlDisplay:'—',
