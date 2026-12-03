@@ -1083,7 +1083,7 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
   <!-- CONFIRM MODAL -->
   <sc-if value="{{showConfirm}}" hint-placeholder-val="{{false}}">
     <div style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:200;display:flex;align-items:center;justify-content:center;padding:24px" onClick="{{cancelConfirm}}">
-      <div style="background:{{t.bgCard}};border:1px solid {{t.border}};border-radius:16px;padding:32px;width:100%;max-width:460px;animation:fadeUp 0.25s ease" onClick="{{stopProp}}">
+      <div style="background:{{t.bgCard}};border:1px solid {{t.border}};border-radius:16px;padding:32px;width:100%;max-width:480px;max-height:calc(100vh - 48px);overflow-y:auto;animation:fadeUp 0.25s ease" onClick="{{stopProp}}">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
           <div style="width:44px;height:44px;border-radius:10px;background:rgba(174,138,86,0.12);border:1px solid rgba(174,138,86,0.25);display:flex;align-items:center;justify-content:center;flex:none">
             <svg width="20" height="20" fill="none" stroke="#AE8A56" stroke-width="1.5" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 5v4M8 11v1" stroke-linecap="round"/></svg>
@@ -1094,13 +1094,32 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
           </div>
         </div>
         <div style="background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:10px;padding:16px;margin-bottom:24px">
-          <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:{{t.accent}};margin-bottom:10px">{{tx.confirmSummary}}</div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:{{t.accent}};margin-bottom:6px">{{tx.confirmSummary}}</div>
+          <div style="max-height:42vh;overflow-y:auto;margin-right:-6px;padding-right:6px">
           <sc-for list="{{confirmItems}}" as="ci" hint-placeholder-count="3">
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid {{t.border}}">
-              <span style="font-size:12px;color:{{t.textMuted}}">{{ci.label}}</span>
-              <span style="font-size:13px;color:{{t.textPrimary}};font-weight:600;font-family:'DM Mono',monospace">{{ci.value}}</span>
+            <div style="padding:7px 0;border-bottom:1px solid {{t.border}}">
+              <sc-if value="{{ci.inline}}" hint-placeholder-val="{{true}}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                  <span style="font-size:12px;color:{{t.textMuted}};white-space:nowrap">{{ci.label}}</span>
+                  <span style="font-size:13px;color:{{t.textPrimary}};font-weight:600;font-family:'DM Mono',monospace;text-align:right">{{ci.value}}</span>
+                </div>
+              </sc-if>
+              <sc-if value="{{ci.stacked}}" hint-placeholder-val="{{false}}">
+                <div style="font-size:12px;color:{{t.textMuted}};margin-bottom:6px">{{ci.label}}</div>
+                <sc-if value="{{ci.hasTags}}" hint-placeholder-val="{{false}}">
+                  <div style="display:flex;flex-wrap:wrap;gap:5px">
+                    <sc-for list="{{ci.tags}}" as="tg" hint-placeholder-count="2">
+                      <span style="font-size:12px;font-weight:500;color:{{t.textPrimary}};background:{{t.accentLight}};border:1px solid rgba(174,138,86,0.25);border-radius:6px;padding:3px 8px;line-height:1.35">{{tg.t}}</span>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ci.isText}}" hint-placeholder-val="{{false}}">
+                  <div style="font-size:13px;color:{{t.textPrimary}};font-weight:600;line-height:1.4;word-break:break-word">{{ci.value}}</div>
+                </sc-if>
+              </sc-if>
             </div>
           </sc-for>
+          </div>
         </div>
         <div style="margin:-8px 0 20px">
           <div onClick="{{toggleConfirmSave}}" style="display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none">
@@ -2340,15 +2359,34 @@ class Component extends DCLogic {
     // Confirm modal
     const qty = parseInt(f.qty)||400;
     const credUnit = s.lang==='pt'?'créditos':'credits';
+    // Resumo: valores curtos em linha; listas viram etiquetas; textos longos vão abaixo do rótulo
+    const mkItem = (label, value, asList) => {
+      const v = String(value == null ? '' : value).trim();
+      const parts = asList ? v.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean) : [];
+      if (asList && parts.length) {
+        return {label, inline:false, stacked:true, hasTags:true, isText:false, value:v,
+                tags:parts.map(t=>({t}))};
+      }
+      const long = v.length > 26;
+      return {label, inline:!long, stacked:long, hasTags:false, isText:long, value:v||'—', tags:[]};
+    };
     const confirmItems = [
-      {label:tx.fName, value:f.name||'—'},
-      {label:tx.fQty,  value:qty+' leads'},
-      {label:tx.creditsDebit, value:qty+' '+credUnit},
-      evSim?null:null,
-      {label:tx.fEmailVerif, value:evSim?tx.yes:tx.no},
-      f.currentRole?{label:tx.fCurrentRole, value:f.currentRole}:null,
-      f.location?   {label:tx.fLocation,    value:f.location}   :null,
-      f.sector?     {label:tx.fSector,      value:f.sector}     :null,
+      mkItem(tx.fName, f.name||'—', false),
+      mkItem(tx.fQty, qty+' leads', false),
+      mkItem(tx.creditsDebit, qty+' '+credUnit, false),
+      mkItem(tx.fEmailVerif, evSim?tx.yes:tx.no, false),
+      f.employees      ? mkItem(tx.fEmployees,      f.employees,      true) : null,
+      f.searchIN       ? mkItem(tx.fSearchIN,       f.searchIN,       true) : null,
+      f.currentRole    ? mkItem(tx.fCurrentRole,    f.currentRole,    true) : null,
+      f.prevRole       ? mkItem(tx.fPrevRole,       f.prevRole,       true) : null,
+      f.excludeRole    ? mkItem(tx.fExcludeRole,    f.excludeRole,    true) : null,
+      f.functionArea   ? mkItem(tx.fFunction,       f.functionArea,   true) : null,
+      f.includeCompany ? mkItem(tx.fIncludeCompany, f.includeCompany, true) : null,
+      f.excludeCompany ? mkItem(tx.fExcludeCompany, f.excludeCompany, true) : null,
+      f.location       ? mkItem(tx.fLocation,       f.location,       true) : null,
+      f.excludeLocation? mkItem(tx.fExcludeLocation,f.excludeLocation,true) : null,
+      f.sector         ? mkItem(tx.fSector,         f.sector,         true) : null,
+      f.excludeSector  ? mkItem(tx.fExcludeSector,  f.excludeSector,  true) : null,
     ].filter(Boolean);
 
     // Sidebar
