@@ -354,14 +354,28 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
 
       <sc-if value="{{appViewScraper}}" hint-placeholder-val="{{true}}">
       <!-- FORM CARD -->
-      <div style="background:{{t.bgCard}};border-radius:14px;box-shadow:{{t.cardShadow}};padding:28px;margin-bottom:28px;border:1px solid {{t.border}}">
-        <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+      <div id="scraper-form" style="background:{{t.bgCard}};border-radius:14px;box-shadow:{{t.cardShadow}};padding:28px;margin-bottom:28px;border:1px solid {{t.border}};scroll-margin-top:16px">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;flex-wrap:wrap">
           <div style="width:40px;height:40px;border-radius:10px;background:rgba(174,138,86,0.12);border:1px solid rgba(174,138,86,0.25);display:flex;align-items:center;justify-content:center">
             <svg width="18" height="18" fill="none" stroke="#AE8A56" stroke-width="1.5" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
           </div>
           <div>
             <div style="font-family:'League Spartan',sans-serif;font-size:20px;font-weight:700;color:{{t.textPrimary}};letter-spacing:0.5px">{{tx.newRequest}}</div>
             <div style="font-size:13px;color:{{t.textSecondary}};margin-top:2px">{{tx.newRequestSub}}</div>
+          </div>
+          <div style="margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <sc-if value="{{hasSavedFilters}}" hint-placeholder-val="{{false}}">
+              <select value="{{selectedFilterId}}" onChange="{{pickSavedFilter}}" title="{{tx.savedFiltersTip}}" style="background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:8px 12px;color:{{t.textPrimary}};font-size:13px;max-width:220px">
+                <option value="">{{tx.savedFiltersPh}}</option>
+                <sc-for list="{{savedFilterOpts}}" as="sf" hint-placeholder-count="0">
+                  <option value="{{sf.id}}">{{sf.name}}</option>
+                </sc-for>
+              </select>
+              <sc-if value="{{hasSelectedFilter}}" hint-placeholder-val="{{false}}">
+                <button onClick="{{deleteSavedFilter}}" title="{{tx.deleteFilter}}" style="background:transparent;border:1px solid {{t.border}};border-radius:8px;width:34px;height:34px;color:{{t.textMuted}};font-size:16px;line-height:1;cursor:pointer" style-hover="border-color:#EF4444;color:#EF4444">×</button>
+              </sc-if>
+            </sc-if>
+            <button onClick="{{openSaveFilter}}" title="{{tx.saveFilterTip}}" style="background:{{t.accentLight}};border:1px solid rgba(174,138,86,0.25);color:#AE8A56;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer" style-hover="background:rgba(174,138,86,0.18)">{{tx.saveFilter}}</button>
           </div>
         </div>
         <div style="display:grid;grid-template-columns:{{formGridCols}};gap:16px">
@@ -496,8 +510,9 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
                   <td style="padding:13px 16px;text-align:right;font-size:13px;font-weight:600;color:{{row.extractedColor}};font-family:'DM Mono',monospace">{{row.extracted}}</td>
                   <td style="padding:13px 16px;text-align:right;font-size:13px;font-weight:600;color:{{row.creditsColor}};font-family:'DM Mono',monospace">{{row.credits}}</td>
                   <td style="padding:13px 16px">
+                    <div style="display:flex;align-items:center;gap:8px">
                     <sc-if value="{{row.canExport}}" hint-placeholder-val="{{false}}">
-                      <button onClick="{{row.exportClick}}" style="display:flex;align-items:center;gap:5px;background:rgba(174,138,86,0.1);border:1px solid rgba(174,138,86,0.3);color:#AE8A56;padding:5px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer" style-hover="background:rgba(174,138,86,0.22)">
+                      <button onClick="{{row.exportClick}}" style="display:flex;align-items:center;gap:5px;white-space:nowrap;background:rgba(174,138,86,0.1);border:1px solid rgba(174,138,86,0.3);color:#AE8A56;padding:5px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer" style-hover="background:rgba(174,138,86,0.22)">
                         <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16"><path d="M8 2v9M4 8l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 14h12" stroke-linecap="round"/></svg>
                         {{row.exportText}}
                       </button>
@@ -505,6 +520,8 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
                     <sc-if value="{{row.notCompleted}}" hint-placeholder-val="{{true}}">
                       <span style="font-size:12px;color:{{t.textMuted}}">{{row.exportText}}</span>
                     </sc-if>
+                    <button onClick="{{row.repeatClick}}" title="{{tx.repeatTip}}" style="margin-left:auto;background:transparent;border:1px solid {{t.border}};color:{{t.textSecondary}};padding:5px 10px;border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap" style-hover="border-color:#AE8A56;color:#AE8A56">{{tx.repeat}}</button>
+                    </div>
                   </td>
                 </tr>
               </sc-for>
@@ -1085,9 +1102,36 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
             </div>
           </sc-for>
         </div>
+        <div style="margin:-8px 0 20px">
+          <div onClick="{{toggleConfirmSave}}" style="display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none">
+            <span style="width:18px;height:18px;border-radius:5px;border:1px solid {{confirmSaveBorder}};background:{{confirmSaveBg}};display:flex;align-items:center;justify-content:center;flex:none">
+              <sc-if value="{{confirmSaveFilter}}" hint-placeholder-val="{{false}}">
+                <svg width="11" height="11" fill="none" stroke="#060923" stroke-width="2.4" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </sc-if>
+            </span>
+            <span style="font-size:13px;color:{{t.textSecondary}}">{{tx.confirmSaveLabel}}</span>
+          </div>
+          <sc-if value="{{confirmSaveFilter}}" hint-placeholder-val="{{false}}">
+            <input type="text" value="{{confirmSaveName}}" onChange="{{setConfirmSaveName}}" maxlength="80" title="{{tx.saveFilterName}}" placeholder="{{tx.saveFilterName}}" style="margin-top:10px;width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:9px 12px;color:{{t.textPrimary}};font-size:13px" style-focus="border-color:#AE8A56">
+          </sc-if>
+        </div>
         <div style="display:flex;gap:10px">
           <button onClick="{{cancelConfirm}}" style="flex:1;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:12px;font-size:14px;font-weight:600;color:{{t.textSecondary}};cursor:pointer" style-hover="border-color:#AE8A56">{{tx.confirmNo}}</button>
           <button onClick="{{handleConfirm}}" style="flex:2;background:#AE8A56;border:none;border-radius:8px;padding:12px;font-family:'League Spartan',sans-serif;font-size:16px;font-weight:700;letter-spacing:1px;color:#060923;cursor:pointer" style-hover="background:#C9A97A">{{confirmBtnLabel}}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- SAVE FILTER MODAL -->
+  <sc-if value="{{showSaveFilter}}" hint-placeholder-val="{{false}}">
+    <div style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:200;display:flex;align-items:center;justify-content:center;padding:24px" onClick="{{closeSaveFilter}}">
+      <div style="background:{{t.bgCard}};border:1px solid {{t.border}};border-radius:16px;padding:28px;width:100%;max-width:400px;animation:fadeUp 0.25s ease" onClick="{{stopProp}}">
+        <div style="font-family:'League Spartan',sans-serif;font-size:20px;font-weight:700;color:{{t.textPrimary}};margin-bottom:16px">{{tx.saveFilterTitle}}</div>
+        <input type="text" value="{{saveFilterName}}" onChange="{{setSaveFilterName}}" onKeyDown="{{saveFilterKey}}" maxlength="80" placeholder="{{tx.saveFilterName}}" title="{{tx.saveFilterName}}" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px;margin-bottom:20px" style-focus="border-color:#AE8A56">
+        <div style="display:flex;gap:10px">
+          <button onClick="{{closeSaveFilter}}" style="flex:1;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:11px;font-size:14px;font-weight:600;color:{{t.textSecondary}};cursor:pointer" style-hover="border-color:#AE8A56">{{tx.confirmNo}}</button>
+          <button onClick="{{confirmSaveFilterModal}}" style="flex:1;background:#AE8A56;border:none;border-radius:8px;padding:11px;font-family:'League Spartan',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;color:#060923;cursor:pointer" style-hover="background:#C9A97A">{{saveFilterBtnLabel}}</button>
         </div>
       </div>
     </div>
@@ -1159,6 +1203,9 @@ const DEFAULT_FORM = {
   location:'', excludeLocation:'', sector:'', excludeSector:''
 };
 
+const FILTER_KEYS = ['qty','emailVerified','searchIN','employees','currentRole','prevRole','excludeRole',
+  'functionArea','includeCompany','excludeCompany','location','excludeLocation','sector','excludeSector'];
+
 const TX = {
   pt:{
     loginTitle:'Bem-vindo de volta', loginSubtitle:'Acesse sua conta Veross Scraper AI',
@@ -1193,6 +1240,12 @@ const TX = {
     refresh:'Atualizar', searchPh:'Buscar por nome...',
     colDate:'Data', colFile:'Solicitação', colStatus:'Status',
     colReq:'Solicitado', colExt:'Extraído', colCredits:'Créditos', colExport:'Exportar',
+    saveFilter:'Salvar filtro', saveFilterTip:'Salvar os filtros atuais para reutilizar',
+    savedFiltersPh:'Filtros salvos', savedFiltersTip:'Preencher o formulário com um filtro salvo',
+    deleteFilter:'Excluir filtro', deleteFilterConfirm:'Excluir o filtro "{n}"?',
+    saveFilterTitle:'Salvar filtro', saveFilterName:'Nome do filtro', saveFilterBtn:'Salvar', savingFilter:'Salvando...',
+    saveFilterErr:'Não foi possível salvar o filtro.', confirmSaveLabel:'Salvar estes filtros',
+    repeat:'Repetir', repeatTip:'Preencher o formulário com os filtros desta solicitação',
     stProcessing:'Processando', stQueued:'Em fila', stScraping:'Extraindo',
     stCompleted:'Concluído', stError:'Erro',
     exportBtn:'Baixar arquivo', noRequests:'Nenhuma solicitação ainda.',
@@ -1270,6 +1323,12 @@ const TX = {
     refresh:'Refresh', searchPh:'Search by name...',
     colDate:'Date', colFile:'Request', colStatus:'Status',
     colReq:'Requested', colExt:'Extracted', colCredits:'Credits', colExport:'Export',
+    saveFilter:'Save filter', saveFilterTip:'Save the current filters to reuse',
+    savedFiltersPh:'Saved filters', savedFiltersTip:'Fill the form with a saved filter',
+    deleteFilter:'Delete filter', deleteFilterConfirm:'Delete the filter "{n}"?',
+    saveFilterTitle:'Save filter', saveFilterName:'Filter name', saveFilterBtn:'Save', savingFilter:'Saving...',
+    saveFilterErr:'Could not save the filter.', confirmSaveLabel:'Save these filters',
+    repeat:'Repeat', repeatTip:'Fill the form with this request\'s filters',
     stProcessing:'Processing', stQueued:'Queued', stScraping:'Scraping',
     stCompleted:'Completed', stError:'Error',
     exportBtn:'Download file', noRequests:'No requests yet.',
@@ -1336,6 +1395,8 @@ class Component extends DCLogic {
     regError:'', regSuccess:false,
     requests:[], form:{...DEFAULT_FORM},
     showConfirm:false, ganttVisible:false, searchQuery:'',
+    savedFilters:[], selectedFilterId:'', showSaveFilter:false, saveFilterName:'', savingFilter:false,
+    confirmSaveFilter:false, confirmSaveName:'',
     supChatOpen:false, supExpanded:true, supHover:false, supInput:'', supMessages:[],
     sidebarCollapsed:false, isMobile:false, mobileMenuOpen:false,
     settingsTab:'profile', avatarUploading:false, profileSaveSuccess:false,
@@ -1433,6 +1494,7 @@ class Component extends DCLogic {
     clearInterval(this._pollTimer);
     this._pollTimer = setInterval(() => this.pollRequests(), POLLING_MS);
     this.loadURLHistory();
+    this.loadSavedFilters();
   }
 
   async pollRequests() {
@@ -1586,7 +1648,7 @@ class Component extends DCLogic {
     const need = parseInt(form.qty)||400;
     if (currentUser && currentUser.credits < need)
       return alert(tx.notEnoughCredits.replace('{c}', currentUser.credits).replace('{n}', need));
-    this.setState({showConfirm:true});
+    this.setState({showConfirm:true, confirmSaveFilter:false, confirmSaveName:form.name.trim()});
   }
 
   async handleConfirm() {
@@ -1617,6 +1679,11 @@ class Component extends DCLogic {
       else
         alert('Erro ao criar solicitação: ' + (insErr.message||'Tente novamente.'));
       return;
+    }
+
+    // Salvar filtros, se o usuário marcou a opção
+    if (this.state.confirmSaveFilter) {
+      await this.saveFilter(this.state.confirmSaveName || form.name);
     }
 
     // 3. Chamar n8n diretamente do frontend (sem pg_net)
@@ -1762,7 +1829,7 @@ class Component extends DCLogic {
     if (!urlForm.firstName || !urlForm.lastName || !urlForm.company) return;
     const sb = getSB(); if (!sb) return;
     // Item 2: verificar e debitar 1 crédito
-    const tx = TRANSLATIONS[this.state.lang];
+    const tx = TX[this.state.lang];
     if ((currentUser.credits || 0) < 1)
       return alert(tx.notEnoughCredits.replace('{c}', currentUser.credits).replace('{n}', 1));
     // Crédito é debitado no servidor só quando o perfil é encontrado
@@ -1846,7 +1913,7 @@ class Component extends DCLogic {
     const {batchRows, currentUser} = this.state;
     if (!batchRows.length || !currentUser) return;
     const sb = getSB(); if (!sb) return;
-    const tx = TRANSLATIONS[this.state.lang];
+    const tx = TX[this.state.lang];
     // Item 2: verificar créditos mínimos para ao menos 1 item
     if ((currentUser.credits || 0) < 1)
       return alert(tx.notEnoughCredits.replace('{c}', currentUser.credits).replace('{n}', 1));
@@ -1922,6 +1989,75 @@ class Component extends DCLogic {
   }
 
   updateForm(f,v){ this.setState(s=>({form:{...s.form,[f]:v}})); }
+
+  async loadSavedFilters() {
+    const sb = getSB(); if (!sb) return;
+    const {data, error} = await sb.from('saved_filters').select('id,name,filters').order('name');
+    if (!this._mounted) return;
+    if (error) { console.warn('[saved_filters]', error.message); return; }
+    this.setState({savedFilters: data || []});
+  }
+
+  async saveFilter(name) {
+    name = (name || '').trim().slice(0, 80);
+    if (!name) return false;
+    const sb = getSB(); if (!sb) return false;
+    const filters = {};
+    FILTER_KEYS.forEach(k => { filters[k] = this.state.form[k]; });
+    const {data, error} = await sb.from('saved_filters').insert({name, filters}).select('id').single();
+    if (error) { console.warn('[saveFilter]', error.message); alert(TX[this.state.lang].saveFilterErr); return false; }
+    await this.loadSavedFilters();
+    if (this._mounted) this.setState({selectedFilterId: data.id});
+    return true;
+  }
+
+  applySavedFilter(id) {
+    const sf = this.state.savedFilters.find(x => x.id === id);
+    if (!sf) return this.setState({selectedFilterId: ''});
+    const vals = {};
+    FILTER_KEYS.forEach(k => { if (sf.filters && sf.filters[k] !== undefined) vals[k] = sf.filters[k]; });
+    this.setState(s => ({selectedFilterId: id, form: {...s.form, ...vals}}));
+  }
+
+  async deleteSavedFilter() {
+    const id = this.state.selectedFilterId;
+    const sf = this.state.savedFilters.find(x => x.id === id); if (!sf) return;
+    if (!confirm(TX[this.state.lang].deleteFilterConfirm.replace('{n}', sf.name))) return;
+    const sb = getSB(); if (!sb) return;
+    const {error} = await sb.from('saved_filters').delete().eq('id', id);
+    if (error) { console.warn('[deleteFilter]', error.message); return; }
+    if (this._mounted) this.setState({selectedFilterId: ''});
+    this.loadSavedFilters();
+  }
+
+  async confirmSaveFilterModal() {
+    if (this.state.savingFilter) return;
+    this.setState({savingFilter: true});
+    const ok = await this.saveFilter(this.state.saveFilterName);
+    if (this._mounted) this.setState(ok ? {savingFilter: false, showSaveFilter: false} : {savingFilter: false});
+  }
+
+  repeatRequest(r) {
+    this.setState({
+      selectedFilterId: '',
+      form: {
+        ...DEFAULT_FORM,
+        name: r.display_name || '',
+        qty: r.requested_qty || 400,
+        emailVerified: r.email_verified === false ? 'nao' : 'sim',
+        searchIN: r.search_in || '', employees: r.employees || '',
+        currentRole: r.current_role || '', prevRole: r.prev_role || '', excludeRole: r.exclude_role || '',
+        functionArea: r.function_area || '',
+        includeCompany: r.include_company || '', excludeCompany: r.exclude_company || '',
+        location: r.location || '', excludeLocation: r.exclude_location || '',
+        sector: r.sector || '', excludeSector: r.exclude_sector || '',
+      },
+    });
+    setTimeout(() => {
+      const el = document.getElementById('scraper-form');
+      if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }, 50);
+  }
 
   sendSup() {
     const msg = this.state.supInput.trim(); if (!msg) return;
@@ -2168,6 +2304,7 @@ class Component extends DCLogic {
         extractedColor:r.extracted_qty!=null?t.success:t.textMuted,
         creditsColor:r.credits_used!=null?'#AE8A56':t.textMuted,
         exportClick:(()=>{ return ()=>{ if(url) window.open(url,'_blank'); }; })(),
+        repeatClick:()=>this.repeatRequest(r),
       };
     });
     const tableIsEmpty = filteredReqs.length === 0;
@@ -2292,6 +2429,14 @@ class Component extends DCLogic {
       histPrevOpacity, histNextOpacity, histPrevCursor, histNextCursor,
       ganttItems, ganttVisible, ganttBtnLabel, ganttStartLabel, ganttEndLabel,
       showConfirm:s.showConfirm, confirmItems,
+      hasSavedFilters:s.savedFilters.length > 0,
+      savedFilterOpts:s.savedFilters.map(f=>({id:f.id, name:f.name})),
+      selectedFilterId:s.selectedFilterId, hasSelectedFilter:!!s.selectedFilterId,
+      showSaveFilter:s.showSaveFilter, saveFilterName:s.saveFilterName,
+      saveFilterBtnLabel:s.savingFilter ? tx.savingFilter : tx.saveFilterBtn,
+      confirmSaveFilter:s.confirmSaveFilter, confirmSaveName:s.confirmSaveName,
+      confirmSaveBg:s.confirmSaveFilter ? '#AE8A56' : 'transparent',
+      confirmSaveBorder:s.confirmSaveFilter ? '#AE8A56' : t.border,
       supChatOpen:s.supChatOpen, supBtnVisible:!s.supChatOpen, supShowLabel, supMessages, supInput:s.supInput,
       supBtnPad:supShowLabel?'12px 18px':'12px',
       supBtnRadius:supShowLabel?'40px':'50%',
@@ -2336,6 +2481,15 @@ class Component extends DCLogic {
       handleConfirm:()=>this.handleConfirm(),
       cancelConfirm:()=>this.setState({showConfirm:false}),
       stopProp:(e)=>e.stopPropagation(),
+      pickSavedFilter:(e)=>this.applySavedFilter(e.target.value),
+      deleteSavedFilter:()=>this.deleteSavedFilter(),
+      openSaveFilter:()=>this.setState({showSaveFilter:true, saveFilterName:(this.state.form.name||'').trim()}),
+      closeSaveFilter:()=>this.setState({showSaveFilter:false}),
+      setSaveFilterName:(e)=>this.setState({saveFilterName:e.target.value}),
+      saveFilterKey:(e)=>{ if (e.key === 'Enter') this.confirmSaveFilterModal(); },
+      confirmSaveFilterModal:()=>this.confirmSaveFilterModal(),
+      toggleConfirmSave:()=>this.setState(st=>({confirmSaveFilter:!st.confirmSaveFilter})),
+      setConfirmSaveName:(e)=>this.setState({confirmSaveName:e.target.value}),
       setSearch:(e)=>this.setState({searchQuery:e.target.value, histPage:0}),
       toggleGantt:()=>this.setState(s=>({ganttVisible:!s.ganttVisible})),
       refresh:()=>this.pollRequests(),
