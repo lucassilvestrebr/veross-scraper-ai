@@ -365,19 +365,66 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
           </div>
           <div style="margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <sc-if value="{{hasSavedFilters}}" hint-placeholder-val="{{false}}">
-              <select value="{{selectedFilterId}}" onChange="{{pickSavedFilter}}" title="{{tx.savedFiltersTip}}" style="background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:8px 12px;color:{{t.textPrimary}};font-size:13px;max-width:220px">
-                <option value="">{{tx.savedFiltersPh}}</option>
-                <sc-for list="{{savedFilterOpts}}" as="sf" hint-placeholder-count="0">
-                  <option value="{{sf.id}}">{{sf.name}}</option>
-                </sc-for>
-              </select>
+              <div style="position:relative">
+                <button onClick="{{toggleSfMenu}}" title="{{tx.savedFiltersTip}}" style="display:flex;align-items:center;gap:8px;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:8px 12px;color:{{t.textPrimary}};font-size:13px;max-width:240px;cursor:pointer" style-hover="border-color:#AE8A56">
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{sfButtonLabel}}</span>
+                  <sc-if value="{{filterDirty}}" hint-placeholder-val="{{false}}">
+                    <span title="{{tx.filterChanged}}" style="width:7px;height:7px;border-radius:50%;background:#AE8A56;flex:none;display:block"></span>
+                  </sc-if>
+                  <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16" style="flex:none;opacity:0.6"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <sc-if value="{{sfMenuOpen}}" hint-placeholder-val="{{false}}">
+                  <div onClick="{{closeSfMenu}}" style="position:fixed;inset:0;z-index:40"></div>
+                  <div style="position:absolute;right:0;top:calc(100% + 6px);z-index:41;width:300px;background:{{t.bgCard}};border:1px solid {{t.border}};border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.25);padding:10px;animation:fadeUp 0.15s ease">
+                    <input type="text" value="{{sfSearch}}" onChange="{{setSfSearch}}" placeholder="{{tx.searchFilters}}" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:8px 12px;color:{{t.textPrimary}};font-size:13px;margin-bottom:8px" style-focus="border-color:#AE8A56">
+                    <div style="max-height:260px;overflow-y:auto">
+                      <sc-if value="{{sfNoResults}}" hint-placeholder-val="{{false}}">
+                        <div style="padding:14px 8px;font-size:12px;color:{{t.textMuted}};text-align:center">{{tx.noFiltersFound}}</div>
+                      </sc-if>
+                      <sc-for list="{{sfItems}}" as="sf" hint-placeholder-count="2">
+                        <div style="display:flex;align-items:center;gap:6px;border-radius:8px;padding:2px 4px;background:{{sf.rowBg}}" style-hover="background:{{t.accentLight}}">
+                          <button onClick="{{sf.toggleFav}}" title="{{sf.favTip}}" style="background:transparent;border:none;cursor:pointer;padding:6px 4px;font-size:14px;line-height:1;color:{{sf.starColor}}">{{sf.star}}</button>
+                          <div onClick="{{sf.pick}}" style="flex:1;min-width:0;cursor:pointer;padding:6px 4px">
+                            <div style="font-size:13px;color:{{t.textPrimary}};font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{sf.name}}</div>
+                            <div style="font-size:11px;color:{{t.textMuted}};margin-top:1px">{{sf.meta}}</div>
+                          </div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
               <sc-if value="{{hasSelectedFilter}}" hint-placeholder-val="{{false}}">
                 <button onClick="{{deleteSavedFilter}}" title="{{tx.deleteFilter}}" style="background:transparent;border:1px solid {{t.border}};border-radius:8px;width:34px;height:34px;color:{{t.textMuted}};font-size:16px;line-height:1;cursor:pointer" style-hover="border-color:#EF4444;color:#EF4444">×</button>
               </sc-if>
             </sc-if>
-            <button onClick="{{openSaveFilter}}" title="{{tx.saveFilterTip}}" style="background:{{t.accentLight}};border:1px solid rgba(174,138,86,0.25);color:#AE8A56;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer" style-hover="background:rgba(174,138,86,0.18)">{{tx.saveFilter}}</button>
+            <sc-if value="{{filterDirty}}" hint-placeholder-val="{{false}}">
+              <button onClick="{{updateSavedFilter}}" title="{{tx.updateFilterTip}}" style="background:#AE8A56;border:1px solid #AE8A56;color:#060923;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#C9A97A">{{tx.updateFilter}}</button>
+            </sc-if>
+            <button onClick="{{openSaveFilter}}" title="{{tx.saveFilterTip}}" style="background:{{t.accentLight}};border:1px solid rgba(174,138,86,0.25);color:#AE8A56;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer" style-hover="background:rgba(174,138,86,0.18)">{{saveBtnLabel}}</button>
           </div>
         </div>
+        <sc-if value="{{hasRecents}}" hint-placeholder-val="{{false}}">
+          <div style="margin:-8px 0 22px">
+            <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:8px">{{tx.recents}}</div>
+            <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px">
+              <sc-for list="{{recentItems}}" as="rc" hint-placeholder-count="3">
+                <div onClick="{{rc.load}}" title="{{rc.tip}}" style="flex:0 0 240px;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:10px;padding:10px 12px;cursor:pointer" style-hover="border-color:#AE8A56">
+                  <div style="font-size:13px;font-weight:600;color:{{t.textPrimary}};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{rc.name}}</div>
+                  <div style="font-size:11px;color:{{t.textMuted}};margin:2px 0 7px">{{rc.meta}}</div>
+                  <div style="display:flex;gap:4px;flex-wrap:nowrap;overflow:hidden">
+                    <sc-for list="{{rc.chips}}" as="ch" hint-placeholder-count="2">
+                      <span style="font-size:11px;color:{{t.textSecondary}};background:{{t.accentLight}};border-radius:5px;padding:2px 6px;white-space:nowrap;max-width:110px;overflow:hidden;text-overflow:ellipsis">{{ch.t}}</span>
+                    </sc-for>
+                    <sc-if value="{{rc.hasMore}}" hint-placeholder-val="{{false}}">
+                      <span style="font-size:11px;color:#AE8A56;font-weight:700;padding:2px 4px;white-space:nowrap;font-family:'DM Mono',monospace">{{rc.more}}</span>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
         <div style="display:grid;grid-template-columns:{{formGridCols}};gap:16px">
           <div style="grid-column:1/-1">
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fName}} <span style="color:#AE8A56">*</span></label>
@@ -552,34 +599,59 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
       <!-- GANTT -->
       <sc-if value="{{ganttVisible}}" hint-placeholder-val="{{false}}">
         <div style="background:{{t.bgCard}};border-radius:14px;box-shadow:{{t.cardShadow}};padding:28px;margin-bottom:28px;border:1px solid {{t.border}};animation:fadeUp 0.3s ease">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;gap:12px;flex-wrap:wrap">
             <div>
               <div style="font-family:'League Spartan',sans-serif;font-size:20px;font-weight:700;color:{{t.textPrimary}};letter-spacing:0.5px">{{tx.ganttTitle}}</div>
               <div style="font-size:13px;color:{{t.textSecondary}};margin-top:3px">{{tx.ganttSub}}</div>
             </div>
-            <div style="display:flex;align-items:center;gap:14px">
-              <div style="display:flex;align-items:center;gap:5px"><div style="width:9px;height:9px;border-radius:2px;background:#3B82F6"></div><span style="font-size:11px;color:{{t.textMuted}}">{{tx.stProcessing}}</span></div>
-              <div style="display:flex;align-items:center;gap:5px"><div style="width:9px;height:9px;border-radius:2px;background:#8B5CF6"></div><span style="font-size:11px;color:{{t.textMuted}}">{{tx.stScraping}}</span></div>
-              <div style="display:flex;align-items:center;gap:5px"><div style="width:9px;height:9px;border-radius:2px;background:#D97706"></div><span style="font-size:11px;color:{{t.textMuted}}">{{tx.stQueued}}</span></div>
-              <div style="display:flex;align-items:center;gap:5px"><div style="width:9px;height:9px;border-radius:2px;background:#16A34A"></div><span style="font-size:11px;color:{{t.textMuted}}">{{tx.stCompleted}}</span></div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <sc-if value="{{ganttIsCustom}}" hint-placeholder-val="{{false}}">
+                <input type="date" value="{{ganttFrom}}" onChange="{{setGanttFrom}}" title="{{tx.dateFrom}}" style="background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:6px 10px;color:{{t.textPrimary}};font-size:12px;font-family:'DM Mono',monospace;color-scheme:{{colorScheme}}">
+                <input type="date" value="{{ganttTo}}" onChange="{{setGanttTo}}" title="{{tx.dateTo}}" style="background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:6px 10px;color:{{t.textPrimary}};font-size:12px;font-family:'DM Mono',monospace;color-scheme:{{colorScheme}}">
+              </sc-if>
+              <select value="{{ganttRange}}" onChange="{{setGanttRange}}" style="background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:7px 12px;color:{{t.textPrimary}};font-size:12px">
+                <option value="today">{{tx.rgToday}}</option>
+                <option value="7d">{{tx.rg7d}}</option>
+                <option value="month">{{tx.rgMonth}}</option>
+                <option value="lastmonth">{{tx.rgLastMonth}}</option>
+                <option value="custom">{{tx.rgCustom}}</option>
+              </select>
             </div>
           </div>
-          <div style="display:flex;margin-bottom:6px;margin-left:196px">
-            <div style="flex:1;display:flex;justify-content:space-between">
-              <span style="font-size:10px;color:{{t.textMuted}};font-family:'DM Mono',monospace">{{ganttStartLabel}}</span>
-              <span style="font-size:10px;color:{{t.textMuted}};font-family:'DM Mono',monospace">{{ganttEndLabel}}</span>
-            </div>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px">
+            <div style="display:flex;align-items:center;gap:5px"><div style="width:9px;height:9px;border-radius:2px;background:#3B82F6"></div><span style="font-size:11px;color:{{t.textMuted}}">{{tx.stProcessing}}</span></div>
+            <div style="display:flex;align-items:center;gap:5px"><div style="width:9px;height:9px;border-radius:2px;background:#8B5CF6"></div><span style="font-size:11px;color:{{t.textMuted}}">{{tx.stScraping}}</span></div>
+            <div style="display:flex;align-items:center;gap:5px"><div style="width:9px;height:9px;border-radius:2px;background:#D97706"></div><span style="font-size:11px;color:{{t.textMuted}}">{{tx.stQueued}}</span></div>
+            <div style="display:flex;align-items:center;gap:5px"><div style="width:9px;height:9px;border-radius:2px;background:#16A34A"></div><span style="font-size:11px;color:{{t.textMuted}}">{{tx.stCompleted}}</span></div>
+            <div style="display:flex;align-items:center;gap:5px"><div style="width:9px;height:9px;border-radius:2px;background:#EF4444"></div><span style="font-size:11px;color:{{t.textMuted}}">{{tx.stError}}</span></div>
           </div>
-          <sc-for list="{{ganttItems}}" as="gi" hint-placeholder-count="2">
-            <div style="display:flex;align-items:center;margin-bottom:7px">
-              <div style="width:192px;flex:none;font-size:12px;color:{{t.textSecondary}};text-align:right;padding-right:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{gi.name}}</div>
-              <div style="flex:1;height:30px;background:{{t.trackBg}};border-radius:6px;position:relative;overflow:hidden">
-                <div style="position:absolute;top:0;height:100%;background:{{gi.barBg}};border-radius:6px;left:{{gi.startPct}};width:{{gi.widthPct}};display:flex;align-items:center;padding:0 10px;opacity:0.9">
-                  <span style="font-size:10px;color:#FFFFFF;white-space:nowrap;font-weight:600;font-family:'DM Mono',monospace">{{gi.barLabel}}</span>
+          <sc-if value="{{ganttEmpty}}" hint-placeholder-val="{{false}}">
+            <div style="padding:28px 0;text-align:center;font-size:13px;color:{{t.textMuted}}">{{tx.ganttEmpty}}</div>
+          </sc-if>
+          <sc-if value="{{ganttHasItems}}" hint-placeholder-val="{{true}}">
+            <div style="display:flex;margin-bottom:6px;margin-left:196px;position:relative;height:14px">
+              <sc-for list="{{ganttTicks}}" as="tk" hint-placeholder-count="3">
+                <span style="position:absolute;left:{{tk.pct}};transform:{{tk.tf}};font-size:10px;color:{{t.textMuted}};font-family:'DM Mono',monospace;white-space:nowrap">{{tk.label}}</span>
+              </sc-for>
+            </div>
+            <div style="max-height:{{ganttMaxH}};overflow-y:auto;padding-right:4px">
+            <sc-for list="{{ganttItems}}" as="gi" hint-placeholder-count="2">
+              <div style="display:flex;align-items:center;margin-bottom:7px">
+                <div title="{{gi.fullName}}" style="width:192px;flex:none;font-size:12px;color:{{t.textSecondary}};text-align:right;padding-right:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{gi.name}}</div>
+                <div style="flex:1;height:30px;background:{{t.trackBg}};border-radius:6px;position:relative;overflow:hidden">
+                  <sc-if value="{{ganttShowNow}}" hint-placeholder-val="{{false}}">
+                    <div style="position:absolute;top:0;bottom:0;left:{{ganttNowPct}};border-left:1px dashed rgba(174,138,86,0.7);z-index:1"></div>
+                  </sc-if>
+                  <div title="{{gi.tip}}" style="position:absolute;top:0;height:100%;background:{{gi.barBg}};border-radius:6px;left:{{gi.startPct}};width:{{gi.widthPct}};display:flex;align-items:center;padding:0 8px;opacity:0.9;overflow:hidden;cursor:default">
+                    <sc-if value="{{gi.showLabel}}" hint-placeholder-val="{{true}}">
+                      <span style="font-size:10px;color:#FFFFFF;white-space:nowrap;font-weight:600;font-family:'DM Mono',monospace">{{gi.barLabel}}</span>
+                    </sc-if>
+                  </div>
                 </div>
               </div>
+            </sc-for>
             </div>
-          </sc-for>
+          </sc-if>
         </div>
       </sc-if>
 
@@ -1135,6 +1207,9 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
           </div>
           <sc-if value="{{confirmSaveFilter}}" hint-placeholder-val="{{false}}">
             <input type="text" value="{{confirmSaveName}}" onChange="{{setConfirmSaveName}}" maxlength="80" title="{{tx.saveFilterName}}" placeholder="{{tx.saveFilterName}}" style="margin-top:10px;width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:9px 12px;color:{{t.textPrimary}};font-size:13px" style-focus="border-color:#AE8A56">
+            <sc-if value="{{showConfirmSuggestion}}" hint-placeholder-val="{{false}}">
+              <span onClick="{{useSuggestedConfirmName}}" title="{{tx.useSuggestion}}" style="display:inline-block;margin-top:8px;font-size:12px;color:#AE8A56;background:{{t.accentLight}};border:1px dashed rgba(174,138,86,0.45);border-radius:6px;padding:3px 8px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{suggestedName}}</span>
+            </sc-if>
           </sc-if>
         </div>
         <div style="display:flex;gap:10px">
@@ -1149,8 +1224,13 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
   <sc-if value="{{showSaveFilter}}" hint-placeholder-val="{{false}}">
     <div style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:200;display:flex;align-items:center;justify-content:center;padding:24px" onClick="{{closeSaveFilter}}">
       <div style="background:{{t.bgCard}};border:1px solid {{t.border}};border-radius:16px;padding:28px;width:100%;max-width:400px;animation:fadeUp 0.25s ease" onClick="{{stopProp}}">
-        <div style="font-family:'League Spartan',sans-serif;font-size:20px;font-weight:700;color:{{t.textPrimary}};margin-bottom:16px">{{tx.saveFilterTitle}}</div>
-        <input type="text" value="{{saveFilterName}}" onChange="{{setSaveFilterName}}" onKeyDown="{{saveFilterKey}}" maxlength="80" placeholder="{{tx.saveFilterName}}" title="{{tx.saveFilterName}}" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px;margin-bottom:20px" style-focus="border-color:#AE8A56">
+        <div style="font-family:'League Spartan',sans-serif;font-size:20px;font-weight:700;color:{{t.textPrimary}};margin-bottom:16px">{{saveBtnLabel}}</div>
+        <input type="text" value="{{saveFilterName}}" onChange="{{setSaveFilterName}}" onKeyDown="{{saveFilterKey}}" maxlength="80" placeholder="{{tx.saveFilterName}}" title="{{tx.saveFilterName}}" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56">
+        <div style="min-height:20px;margin:8px 0 14px">
+          <sc-if value="{{showSaveSuggestion}}" hint-placeholder-val="{{false}}">
+            <span onClick="{{useSuggestedName}}" title="{{tx.useSuggestion}}" style="display:inline-block;font-size:12px;color:#AE8A56;background:{{t.accentLight}};border:1px dashed rgba(174,138,86,0.45);border-radius:6px;padding:3px 8px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{suggestedName}}</span>
+          </sc-if>
+        </div>
         <div style="display:flex;gap:10px">
           <button onClick="{{closeSaveFilter}}" style="flex:1;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:11px;font-size:14px;font-weight:600;color:{{t.textSecondary}};cursor:pointer" style-hover="border-color:#AE8A56">{{tx.confirmNo}}</button>
           <button onClick="{{confirmSaveFilterModal}}" style="flex:1;background:#AE8A56;border:none;border-radius:8px;padding:11px;font-family:'League Spartan',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;color:#060923;cursor:pointer" style-hover="background:#C9A97A">{{saveFilterBtnLabel}}</button>
@@ -1228,6 +1308,36 @@ const DEFAULT_FORM = {
 const FILTER_KEYS = ['qty','emailVerified','searchIN','employees','currentRole','prevRole','excludeRole',
   'functionArea','includeCompany','excludeCompany','location','excludeLocation','sector','excludeSector'];
 
+const splitVals = (v) => String(v == null ? '' : v).split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
+const LIST_KEYS = ['employees','searchIN','currentRole','prevRole','excludeRole','functionArea',
+  'includeCompany','excludeCompany','location','excludeLocation','sector','excludeSector'];
+function reqToForm(r) {
+  return {
+    ...DEFAULT_FORM,
+    name: r.display_name || '',
+    qty: r.requested_qty || 400,
+    emailVerified: r.email_verified === false ? 'nao' : 'sim',
+    searchIN: r.search_in || '', employees: r.employees || '',
+    currentRole: r.current_role || '', prevRole: r.prev_role || '', excludeRole: r.exclude_role || '',
+    functionArea: r.function_area || '',
+    includeCompany: r.include_company || '', excludeCompany: r.exclude_company || '',
+    location: r.location || '', excludeLocation: r.exclude_location || '',
+    sector: r.sector || '', excludeSector: r.exclude_sector || '',
+  };
+}
+function countFilters(f) { return LIST_KEYS.filter(k => splitVals(f && f[k]).length).length; }
+function suggestFilterName(f) {
+  const parts = [];
+  const roles = splitVals(f.currentRole);
+  if (roles.length) parts.push(roles[0] + (roles.length > 1 ? ' +' + (roles.length - 1) : ''));
+  const sec = splitVals(f.sector);   if (sec.length) parts.push(sec[0]);
+  const loc = splitVals(f.location); if (loc.length) parts.push(loc[0]);
+  if (!parts.length) { const co = splitVals(f.includeCompany); if (co.length) parts.push(co[0]); }
+  const emp = splitVals(f.employees); if (emp.length && parts.length < 4) parts.push(emp[0]);
+  return parts.join(' · ').slice(0, 80);
+}
+const norm = (v) => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
 const TX = {
   pt:{
     loginTitle:'Bem-vindo de volta', loginSubtitle:'Acesse sua conta Veross Scraper AI',
@@ -1268,11 +1378,18 @@ const TX = {
     saveFilterTitle:'Salvar filtro', saveFilterName:'Nome do filtro', saveFilterBtn:'Salvar', savingFilter:'Salvando...',
     saveFilterErr:'Não foi possível salvar o filtro.', confirmSaveLabel:'Salvar estes filtros',
     repeat:'Repetir', repeatTip:'Preencher o formulário com os filtros desta solicitação',
+    saveAsNew:'Salvar como novo', updateFilter:'Atualizar filtro', updateFilterTip:'Gravar as alterações no filtro selecionado',
+    updateFilterConfirm:'Atualizar o filtro "{n}" com os filtros atuais?', filterChanged:'Filtro alterado',
+    searchFilters:'Buscar filtro...', noFiltersFound:'Nenhum filtro encontrado.',
+    favorite:'Favoritar', unfavorite:'Remover dos favoritos', filterOne:'filtro', filterMany:'filtros',
+    recents:'Recentes', useSuggestion:'Usar este nome',
     stProcessing:'Processando', stQueued:'Em fila', stScraping:'Extraindo',
     stCompleted:'Concluído', stError:'Erro',
     exportBtn:'Baixar arquivo', noRequests:'Nenhuma solicitação ainda.',
     emptyHint:'Preencha o formulário acima e inicie seu primeiro scraping.',
     ganttTitle:'Cronograma de Entrega', ganttSub:'Previsão de 48h por solicitação',
+    rgToday:'Hoje', rg7d:'Últimos 7 dias', rgMonth:'Este mês', rgLastMonth:'Mês passado', rgCustom:'Personalizado',
+    dateFrom:'De', dateTo:'Até', ganttEmpty:'Nenhuma solicitação neste período.',
     showGantt:'◈ Ver cronograma', hideGantt:'✕ Ocultar cronograma',
     navScraperAI:'Veross Scraper AI', navSearchIN:'Name & Company Scraper',
     navGoogle:'Google Scraper', navSales:'Sales Nav Scraper',
@@ -1351,11 +1468,18 @@ const TX = {
     saveFilterTitle:'Save filter', saveFilterName:'Filter name', saveFilterBtn:'Save', savingFilter:'Saving...',
     saveFilterErr:'Could not save the filter.', confirmSaveLabel:'Save these filters',
     repeat:'Repeat', repeatTip:'Fill the form with this request\'s filters',
+    saveAsNew:'Save as new', updateFilter:'Update filter', updateFilterTip:'Save changes to the selected filter',
+    updateFilterConfirm:'Update the filter "{n}" with the current filters?', filterChanged:'Filter changed',
+    searchFilters:'Search filter...', noFiltersFound:'No filters found.',
+    favorite:'Favorite', unfavorite:'Remove from favorites', filterOne:'filter', filterMany:'filters',
+    recents:'Recent', useSuggestion:'Use this name',
     stProcessing:'Processing', stQueued:'Queued', stScraping:'Scraping',
     stCompleted:'Completed', stError:'Error',
     exportBtn:'Download file', noRequests:'No requests yet.',
     emptyHint:'Fill in the form above and start your first scraping.',
     ganttTitle:'Delivery Schedule', ganttSub:'48h forecast per request',
+    rgToday:'Today', rg7d:'Last 7 days', rgMonth:'This month', rgLastMonth:'Last month', rgCustom:'Custom',
+    dateFrom:'From', dateTo:'To', ganttEmpty:'No requests in this period.',
     showGantt:'◈ View schedule', hideGantt:'✕ Hide schedule',
     navScraperAI:'Veross Scraper AI', navSearchIN:'Name & Company Scraper',
     navGoogle:'Google Scraper', navSales:'Sales Nav Scraper',
@@ -1399,6 +1523,37 @@ const TX = {
 
 function fmtDate(iso,locale){return new Date(iso).toLocaleDateString(locale,{day:'2-digit',month:'short',year:'numeric'});}
 function fmtDateShort(iso,locale){return new Date(iso).toLocaleDateString(locale,{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});}
+// Intervalo [início, fim) em horário local para filtros de período
+function dateRange(filter, from, to) {
+  const now = new Date();
+  const day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const parse = (v) => { const p = (v || '').split('-').map(Number); return p.length === 3 && p[0] ? new Date(p[0], p[1] - 1, p[2]) : null; };
+  switch (filter) {
+    case 'today':     return [day0, addDays(day0, 1)];
+    case '7d':        return [addDays(day0, -6), addDays(day0, 1)];
+    case '30d':       return [addDays(day0, -29), addDays(day0, 1)];
+    case 'month':     return [new Date(now.getFullYear(), now.getMonth(), 1), addDays(day0, 1)];
+    case 'lastmonth': return [new Date(now.getFullYear(), now.getMonth() - 1, 1), new Date(now.getFullYear(), now.getMonth(), 1)];
+    case 'custom': {
+      const a = parse(from), b = parse(to);
+      return [a, b ? addDays(b, 1) : null];
+    }
+    default: return [null, null];
+  }
+}
+function timeAgo(iso, lang) {
+  const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  const pt = lang !== 'en';
+  if (m < 1)  return pt ? 'agora' : 'now';
+  if (m < 60) return pt ? ('há ' + m + ' min') : (m + ' min ago');
+  const h = Math.round(m / 60);
+  if (h < 24) return pt ? ('há ' + h + 'h') : (h + 'h ago');
+  const d = Math.round(h / 24);
+  if (d < 30) return pt ? ('há ' + d + (d === 1 ? ' dia' : ' dias')) : (d + (d === 1 ? ' day ago' : ' days ago'));
+  const mo = Math.round(d / 30);
+  return pt ? ('há ' + mo + (mo === 1 ? ' mês' : ' meses')) : (mo + (mo === 1 ? ' month ago' : ' months ago'));
+}
 function validateEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);}
 function checkPwd(p){return{len:p.length>=8,up:/[A-Z]/.test(p),low:/[a-z]/.test(p),num:/[0-9]/.test(p),sp:/[!@#$%^&*()\-_=+\[\]{};:'",.<>/?\\|`~]/.test(p)};}
 function isPwdOk(p){const c=checkPwd(p);return c.len&&c.up&&c.low&&c.num&&c.sp;}
@@ -1417,7 +1572,9 @@ class Component extends DCLogic {
     regError:'', regSuccess:false,
     requests:[], form:{...DEFAULT_FORM},
     showConfirm:false, ganttVisible:false, searchQuery:'',
+    ganttRange:'7d', ganttFrom:'', ganttTo:'',
     savedFilters:[], selectedFilterId:'', showSaveFilter:false, saveFilterName:'', savingFilter:false,
+    sfMenuOpen:false, sfSearch:'',
     confirmSaveFilter:false, confirmSaveName:'',
     supChatOpen:false, supExpanded:true, supHover:false, supInput:'', supMessages:[],
     sidebarCollapsed:false, isMobile:false, mobileMenuOpen:false,
@@ -2014,7 +2171,7 @@ class Component extends DCLogic {
 
   async loadSavedFilters() {
     const sb = getSB(); if (!sb) return;
-    const {data, error} = await sb.from('saved_filters').select('id,name,filters').order('name');
+    const {data, error} = await sb.from('saved_filters').select('id,name,filters,is_favorite').order('name');
     if (!this._mounted) return;
     if (error) { console.warn('[saved_filters]', error.message); return; }
     this.setState({savedFilters: data || []});
@@ -2041,6 +2198,34 @@ class Component extends DCLogic {
     this.setState(s => ({selectedFilterId: id, form: {...s.form, ...vals}}));
   }
 
+  isFilterDirty() {
+    const sf = this.state.savedFilters.find(x => x.id === this.state.selectedFilterId);
+    if (!sf) return false;
+    const f = this.state.form, saved = sf.filters || {};
+    return FILTER_KEYS.some(k => String(f[k] == null ? '' : f[k]) !== String(saved[k] !== undefined ? saved[k] : DEFAULT_FORM[k]));
+  }
+
+  async updateSavedFilter() {
+    const sf = this.state.savedFilters.find(x => x.id === this.state.selectedFilterId); if (!sf) return;
+    const tx = TX[this.state.lang];
+    if (!confirm(tx.updateFilterConfirm.replace('{n}', sf.name))) return;
+    const sb = getSB(); if (!sb) return;
+    const filters = {};
+    FILTER_KEYS.forEach(k => { filters[k] = this.state.form[k]; });
+    const {error} = await sb.from('saved_filters').update({filters, updated_at: new Date().toISOString()}).eq('id', sf.id);
+    if (error) { console.warn('[updateFilter]', error.message); alert(tx.saveFilterErr); return; }
+    this.loadSavedFilters();
+  }
+
+  async toggleFavorite(id) {
+    const sf = this.state.savedFilters.find(x => x.id === id); if (!sf) return;
+    const val = !sf.is_favorite;
+    this.setState(s => ({savedFilters: s.savedFilters.map(x => x.id === id ? {...x, is_favorite: val} : x)}));
+    const sb = getSB(); if (!sb) return;
+    const {error} = await sb.from('saved_filters').update({is_favorite: val}).eq('id', id);
+    if (error) { console.warn('[favorite]', error.message); this.loadSavedFilters(); }
+  }
+
   async deleteSavedFilter() {
     const id = this.state.selectedFilterId;
     const sf = this.state.savedFilters.find(x => x.id === id); if (!sf) return;
@@ -2060,21 +2245,7 @@ class Component extends DCLogic {
   }
 
   repeatRequest(r) {
-    this.setState({
-      selectedFilterId: '',
-      form: {
-        ...DEFAULT_FORM,
-        name: r.display_name || '',
-        qty: r.requested_qty || 400,
-        emailVerified: r.email_verified === false ? 'nao' : 'sim',
-        searchIN: r.search_in || '', employees: r.employees || '',
-        currentRole: r.current_role || '', prevRole: r.prev_role || '', excludeRole: r.exclude_role || '',
-        functionArea: r.function_area || '',
-        includeCompany: r.include_company || '', excludeCompany: r.exclude_company || '',
-        location: r.location || '', excludeLocation: r.exclude_location || '',
-        sector: r.sector || '', excludeSector: r.exclude_sector || '',
-      },
-    });
+    this.setState({selectedFilterId: '', form: reqToForm(r)});
     setTimeout(() => {
       const el = document.getElementById('scraper-form');
       if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
@@ -2334,30 +2505,94 @@ class Component extends DCLogic {
     // Gantt
     const ganttVisible  = s.ganttVisible && s.requests.length > 0;
     const ganttBtnLabel = s.ganttVisible ? tx.hideGantt : tx.showGantt;
-    let ganttItems=[], ganttStartLabel='', ganttEndLabel='';
+    let ganttItems=[], ganttTicks=[], ganttShowNow=false, ganttNowPct='0%';
+    const H48 = 48*3600000;
     if (ganttVisible) {
-      const reqs = s.requests.slice(0, 10);
-      const times = reqs.map(r=>new Date(r.created_at).getTime());
-      const minT = Math.min.apply(null,times);
-      const maxT = Math.max.apply(null,times) + 48*3600000;
-      const span = maxT - minT || 1;
+      let [gStart, gEnd] = dateRange(s.ganttRange, s.ganttFrom, s.ganttTo);
+      const all = s.requests;
+      if (!gStart) gStart = all.length ? new Date(Math.min.apply(null, all.map(r=>new Date(r.created_at).getTime()))) : new Date();
+      if (!gEnd)   { const n=new Date(); gEnd = new Date(n.getFullYear(), n.getMonth(), n.getDate()+1); }
+      const t0 = gStart.getTime(), t1 = gEnd.getTime() + H48;   // eixo cobre a previsão de 48h
+      const span = Math.max(t1 - t0, 3600000);
+      const reqs = all.filter(r=>{ const tt=new Date(r.created_at).getTime(); return tt>=gStart.getTime() && tt<gEnd.getTime(); });
       const barCol = {processing:'#3B82F6',queued:'#D97706',scraping:'#8B5CF6',completed:'#16A34A',error:'#EF4444'};
-      ganttStartLabel = fmtDateShort(new Date(minT).toISOString(), locale);
-      ganttEndLabel   = fmtDateShort(new Date(maxT).toISOString(), locale);
+      const statusLbl = {processing:tx.stProcessing,queued:tx.stQueued,scraping:tx.stScraping,completed:tx.stCompleted,error:tx.stError};
+      const short = span <= 4*86400000;
+      const tickFmt = (ms)=> short
+        ? new Date(ms).toLocaleString(locale,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})
+        : new Date(ms).toLocaleDateString(locale,{day:'2-digit',month:'2-digit'});
+      const NT = 5;
+      for (let i=0;i<NT;i++) {
+        const pct = (i/(NT-1))*100;
+        ganttTicks.push({label:tickFmt(t0 + span*i/(NT-1)), pct:pct+'%', tf: i===0?'none':(i===NT-1?'translateX(-100%)':'translateX(-50%)')});
+      }
+      const nowT = Date.now();
+      ganttShowNow = nowT>=t0 && nowT<=t1;
+      ganttNowPct = (((nowT-t0)/span)*100).toFixed(2)+'%';
       ganttItems = reqs.map(r=>{
         const st = new Date(r.created_at).getTime();
-        const sp = ((st-minT)/span)*100;
-        const wp = Math.max(8, Math.min((48*3600000/span)*100, 100-sp));
-        const n  = r.display_name||r.id;
+        const sp = Math.max(0, ((st-t0)/span)*100);
+        const wp = Math.max(1.2, Math.min((H48/span)*100, 100-sp));
+        const n  = r.display_name||String(r.id);
+        const due = new Date(st+H48);
+        const tip = n + ' · ' + (statusLbl[r.status]||'') + '\n'
+          + (s.lang==='pt'?'Solicitado: ':'Requested: ') + fmtDateShort(r.created_at, locale) + '\n'
+          + (s.lang==='pt'?'Previsão: ':'Due: ') + fmtDateShort(due.toISOString(), locale) + ' (+48h)';
         return {
-          id:String(r.id),
+          id:String(r.id), fullName:n,
           name:n.length>26?n.slice(0,26)+'…':n,
-          startPct:sp.toFixed(1)+'%', widthPct:wp.toFixed(1)+'%',
+          startPct:sp.toFixed(2)+'%', widthPct:wp.toFixed(2)+'%',
           barBg:barCol[r.status]||'#D97706',
-          barLabel:new Date(st+48*3600000).toLocaleDateString(locale,{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+' (+48h)',
+          barLabel:due.toLocaleDateString(locale,{day:'2-digit',month:'2-digit'}),
+          showLabel: wp >= 5.5, tip,
         };
       });
     }
+    const ganttHasItems = ganttItems.length > 0;
+    const ganttEmpty    = ganttVisible && !ganttHasItems;
+    const ganttMaxH     = (10*37)+'px';
+
+    // Filtros salvos: seletor com busca e favoritos
+    const selSf = s.savedFilters.find(x=>x.id===s.selectedFilterId) || null;
+    const filterDirty = this.isFilterDirty();
+    const q = norm(s.sfSearch);
+    const sfItems = s.savedFilters
+      .filter(x=>!q || norm(x.name).includes(q))
+      .slice().sort((a,b)=> (b.is_favorite?1:0)-(a.is_favorite?1:0) || a.name.localeCompare(b.name, locale))
+      .map(x=>{
+        const n = countFilters(x.filters);
+        return {
+          id:x.id, name:x.name,
+          meta:n + ' ' + (n===1 ? tx.filterOne : tx.filterMany),
+          star:x.is_favorite ? '★' : '☆', starColor:x.is_favorite ? '#AE8A56' : t.textMuted,
+          favTip:x.is_favorite ? tx.unfavorite : tx.favorite,
+          rowBg:x.id===s.selectedFilterId ? t.accentLight : 'transparent',
+          toggleFav:(e)=>{ if (e && e.stopPropagation) e.stopPropagation(); this.toggleFavorite(x.id); },
+          pick:()=>{ this.applySavedFilter(x.id); this.setState({sfMenuOpen:false, sfSearch:''}); },
+        };
+      });
+
+    // Recentes: últimas buscas distintas
+    const seen = {};
+    const recentItems = [];
+    for (const r of s.requests) {
+      if (recentItems.length >= 6) break;
+      const fm = reqToForm(r);
+      const sig = LIST_KEYS.map(k=>norm(fm[k])).join('|') + '|' + fm.qty + '|' + fm.emailVerified;
+      if (seen[sig]) continue; seen[sig] = 1;
+      const vals = [];
+      LIST_KEYS.forEach(k=>splitVals(fm[k]).forEach(v=>vals.push(v)));
+      const n = countFilters(fm);
+      recentItems.push({
+        name:r.display_name || '—',
+        meta:n + ' ' + (n===1 ? tx.filterOne : tx.filterMany) + ' · ' + timeAgo(r.created_at, s.lang),
+        chips:vals.slice(0,3).map(v=>({t:v})), hasMore:vals.length>3, more:'+'+(vals.length-3),
+        tip:vals.join(', '),
+        load:()=>this.repeatRequest(r),
+      });
+    }
+
+    const suggestedName = suggestFilterName(f);
 
     // Confirm modal
     const qty = parseInt(f.qty)||400;
@@ -2471,10 +2706,17 @@ class Component extends DCLogic {
       histPage:histPageSafe, histTotalPages, histHasPrev, histHasNext, histShowPagination,
       histPageLabel, histCountLabel, histPrevPage, histNextPage,
       histPrevOpacity, histNextOpacity, histPrevCursor, histNextCursor,
-      ganttItems, ganttVisible, ganttBtnLabel, ganttStartLabel, ganttEndLabel,
+      ganttItems, ganttVisible, ganttBtnLabel, ganttTicks, ganttHasItems, ganttEmpty, ganttMaxH,
+      ganttShowNow, ganttNowPct, ganttRange:s.ganttRange, ganttFrom:s.ganttFrom, ganttTo:s.ganttTo,
+      ganttIsCustom:s.ganttRange==='custom', colorScheme:s.isDark?'dark':'light',
       showConfirm:s.showConfirm, confirmItems,
       hasSavedFilters:s.savedFilters.length > 0,
-      savedFilterOpts:s.savedFilters.map(f=>({id:f.id, name:f.name})),
+      sfMenuOpen:s.sfMenuOpen, sfSearch:s.sfSearch, sfItems, sfNoResults:sfItems.length===0,
+      sfButtonLabel:selSf ? selSf.name : tx.savedFiltersPh,
+      filterDirty, saveBtnLabel:selSf ? tx.saveAsNew : tx.saveFilter,
+      hasRecents:recentItems.length > 0, recentItems,
+      suggestedName, showSaveSuggestion:!!suggestedName && suggestedName !== (s.saveFilterName||'').trim(),
+      showConfirmSuggestion:!!suggestedName && suggestedName !== (s.confirmSaveName||'').trim(),
       selectedFilterId:s.selectedFilterId, hasSelectedFilter:!!s.selectedFilterId,
       showSaveFilter:s.showSaveFilter, saveFilterName:s.saveFilterName,
       saveFilterBtnLabel:s.savingFilter ? tx.savingFilter : tx.saveFilterBtn,
@@ -2525,9 +2767,14 @@ class Component extends DCLogic {
       handleConfirm:()=>this.handleConfirm(),
       cancelConfirm:()=>this.setState({showConfirm:false}),
       stopProp:(e)=>e.stopPropagation(),
-      pickSavedFilter:(e)=>this.applySavedFilter(e.target.value),
+      toggleSfMenu:()=>this.setState(st=>({sfMenuOpen:!st.sfMenuOpen, sfSearch:''})),
+      closeSfMenu:()=>this.setState({sfMenuOpen:false}),
+      setSfSearch:(e)=>this.setState({sfSearch:e.target.value}),
+      updateSavedFilter:()=>this.updateSavedFilter(),
+      useSuggestedName:()=>this.setState({saveFilterName:suggestFilterName(this.state.form)}),
+      useSuggestedConfirmName:()=>this.setState({confirmSaveName:suggestFilterName(this.state.form)}),
       deleteSavedFilter:()=>this.deleteSavedFilter(),
-      openSaveFilter:()=>this.setState({showSaveFilter:true, saveFilterName:(this.state.form.name||'').trim()}),
+      openSaveFilter:()=>this.setState({showSaveFilter:true, saveFilterName:(this.state.form.name||'').trim() || suggestFilterName(this.state.form)}),
       closeSaveFilter:()=>this.setState({showSaveFilter:false}),
       setSaveFilterName:(e)=>this.setState({saveFilterName:e.target.value}),
       saveFilterKey:(e)=>{ if (e.key === 'Enter') this.confirmSaveFilterModal(); },
@@ -2536,6 +2783,9 @@ class Component extends DCLogic {
       setConfirmSaveName:(e)=>this.setState({confirmSaveName:e.target.value}),
       setSearch:(e)=>this.setState({searchQuery:e.target.value, histPage:0}),
       toggleGantt:()=>this.setState(s=>({ganttVisible:!s.ganttVisible})),
+      setGanttRange:(e)=>this.setState({ganttRange:e.target.value}),
+      setGanttFrom:(e)=>this.setState({ganttFrom:e.target.value}),
+      setGanttTo:(e)=>this.setState({ganttTo:e.target.value}),
       refresh:()=>this.pollRequests(),
       openSup:()=>{clearTimeout(this._supTimer);this.setState({supChatOpen:true,supExpanded:true});},
       openSupWA:()=>window.open('https://wa.me/5512982519830?text='+encodeURIComponent('Olá! Preciso de suporte com a plataforma Veross Scraper AI'), '_blank'),
