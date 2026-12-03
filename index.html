@@ -1111,6 +1111,9 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
                     <sc-for list="{{ci.tags}}" as="tg" hint-placeholder-count="2">
                       <span style="font-size:12px;font-weight:500;color:{{t.textPrimary}};background:{{t.accentLight}};border:1px solid rgba(174,138,86,0.25);border-radius:6px;padding:3px 8px;line-height:1.35">{{tg.t}}</span>
                     </sc-for>
+                    <sc-if value="{{ci.hasMore}}" hint-placeholder-val="{{false}}">
+                      <span title="{{ci.moreTip}}" style="font-size:12px;font-weight:700;color:#AE8A56;background:transparent;border:1px dashed rgba(174,138,86,0.5);border-radius:6px;padding:3px 8px;line-height:1.35;cursor:help;font-family:'DM Mono',monospace">10+</span>
+                    </sc-if>
                   </div>
                 </sc-if>
                 <sc-if value="{{ci.isText}}" hint-placeholder-val="{{false}}">
@@ -2364,11 +2367,14 @@ class Component extends DCLogic {
       const v = String(value == null ? '' : value).trim();
       const parts = asList ? v.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean) : [];
       if (asList && parts.length) {
+        const MAX_TAGS = 10;
+        const extra = parts.slice(MAX_TAGS);
         return {label, inline:false, stacked:true, hasTags:true, isText:false, value:v,
-                tags:parts.map(t=>({t}))};
+                tags:parts.slice(0, MAX_TAGS).map(t=>({t})),
+                hasMore:extra.length > 0, moreTip:extra.join(', ')};
       }
       const long = v.length > 26;
-      return {label, inline:!long, stacked:long, hasTags:false, isText:long, value:v||'—', tags:[]};
+      return {label, inline:!long, stacked:long, hasTags:false, isText:long, value:v||'—', tags:[], hasMore:false, moreTip:''};
     };
     const confirmItems = [
       mkItem(tx.fName, f.name||'—', false),
