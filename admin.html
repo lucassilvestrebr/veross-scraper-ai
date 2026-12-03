@@ -152,18 +152,34 @@ input,select{outline:none;font-family:'DM Sans',sans-serif;}
           <div style="font-family:'League Spartan',sans-serif;font-size:18px;font-weight:700;color:#FCFCFC">Todas as Solicitações</div>
           <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:2px">Atualize status e entregue arquivos</div>
         </div>
-        <select value="{{filterStatus}}" onChange="{{setFilter}}" style="background:#0C1235;border:1px solid rgba(174,138,86,0.18);border-radius:8px;padding:8px 14px;color:#F0F0F8;font-size:12px">
-          <option value="">Todos os status</option>
-          <option value="processing">Processando</option>
-          <option value="queued">Em fila</option>
-          <option value="scraping">Extraindo</option>
-          <option value="completed">Concluído</option>
-          <option value="error">Erro</option>
-        </select>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <sc-if value="{{dateIsCustom}}" hint-placeholder-val="{{false}}">
+            <input value="{{dateFrom}}" onChange="{{setDateFrom}}" type="date" title="De" style="background:#0C1235;border:1px solid rgba(174,138,86,0.18);border-radius:8px;padding:7px 10px;color:#F0F0F8;font-size:12px;color-scheme:dark;font-family:'DM Mono',monospace">
+            <input value="{{dateTo}}" onChange="{{setDateTo}}" type="date" title="Até" style="background:#0C1235;border:1px solid rgba(174,138,86,0.18);border-radius:8px;padding:7px 10px;color:#F0F0F8;font-size:12px;color-scheme:dark;font-family:'DM Mono',monospace">
+          </sc-if>
+          <select value="{{dateFilter}}" onChange="{{setDateFilter}}" style="background:#0C1235;border:1px solid rgba(174,138,86,0.18);border-radius:8px;padding:8px 14px;color:#F0F0F8;font-size:12px">
+            <option value="">Todo o período</option>
+            <option value="today">Hoje</option>
+            <option value="7d">Últimos 7 dias</option>
+            <option value="30d">Últimos 30 dias</option>
+            <option value="month">Este mês</option>
+            <option value="lastmonth">Mês passado</option>
+            <option value="custom">Personalizado</option>
+          </select>
+          <select value="{{filterStatus}}" onChange="{{setFilter}}" style="background:#0C1235;border:1px solid rgba(174,138,86,0.18);border-radius:8px;padding:8px 14px;color:#F0F0F8;font-size:12px">
+            <option value="">Todos os status</option>
+            <option value="processing">Processando</option>
+            <option value="queued">Em fila</option>
+            <option value="scraping">Extraindo</option>
+            <option value="completed">Concluído</option>
+            <option value="error">Erro</option>
+          </select>
+        </div>
       </div>
       <div style="background:#0C1235;border:1px solid rgba(174,138,86,0.12);border-radius:12px;overflow-x:auto;-webkit-overflow-scrolling:touch">
-        <div style="display:grid;grid-template-columns:2fr 160px 110px 70px 70px 70px 110px;padding:10px 18px;background:rgba(7,9,30,0.9);border-bottom:1px solid rgba(174,138,86,0.1);min-width:760px">
+        <div style="display:grid;grid-template-columns:2fr 120px 160px 110px 70px 70px 70px 110px;padding:10px 18px;background:rgba(7,9,30,0.9);border-bottom:1px solid rgba(174,138,86,0.1);min-width:880px">
           <span style="font-size:9px;font-weight:700;color:rgba(174,138,86,0.6);letter-spacing:1.5px;text-transform:uppercase">Solicitação</span>
+          <span onClick="{{toggleDateSort}}" title="Ordenar por data" style="font-size:9px;font-weight:700;color:rgba(174,138,86,0.6);letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;user-select:none">Data {{dateSortIcon}}</span>
           <span style="font-size:9px;font-weight:700;color:rgba(174,138,86,0.6);letter-spacing:1.5px;text-transform:uppercase">Usuário</span>
           <span style="font-size:9px;font-weight:700;color:rgba(174,138,86,0.6);letter-spacing:1.5px;text-transform:uppercase;text-align:center">Status</span>
           <span style="font-size:9px;font-weight:700;color:rgba(174,138,86,0.6);letter-spacing:1.5px;text-transform:uppercase;text-align:right">Req.</span>
@@ -175,10 +191,11 @@ input,select{outline:none;font-family:'DM Sans',sans-serif;}
           <div style="padding:40px;text-align:center;color:rgba(255,255,255,0.2);font-size:13px">Nenhuma solicitação.</div>
         </sc-if>
         <sc-for list="{{reqRows}}" as="r" hint-placeholder-count="5">
-          <div style="display:grid;grid-template-columns:2fr 160px 110px 70px 70px 70px 110px;padding:11px 18px;border-bottom:1px solid rgba(255,255,255,0.04);align-items:center;min-width:760px" style-hover="background:rgba(174,138,86,0.03)">
+          <div style="display:grid;grid-template-columns:2fr 120px 160px 110px 70px 70px 70px 110px;padding:11px 18px;border-bottom:1px solid rgba(255,255,255,0.04);align-items:center;min-width:880px" style-hover="background:rgba(174,138,86,0.03)">
+            <div style="font-size:13px;font-weight:600;color:#F0F0F8">{{r.name}}</div>
             <div>
-              <div style="font-size:13px;font-weight:600;color:#F0F0F8">{{r.name}}</div>
-              <div style="font-size:10px;color:rgba(255,255,255,0.28);font-family:'DM Mono',monospace;margin-top:2px">{{r.date}}</div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.55);font-family:'DM Mono',monospace">{{r.date}}</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.28);font-family:'DM Mono',monospace;margin-top:2px">{{r.time}}</div>
             </div>
             <div style="font-size:11px;color:rgba(255,255,255,0.45);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.userEmail}}</div>
             <div style="text-align:center"><span style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;background:{{r.stBg}};color:{{r.stC}}">{{r.stLabel}}</span></div>
@@ -268,7 +285,32 @@ function getSB() {
 
 function fmt(iso) {
   if (!iso) return '—';
-  return new Date(iso).toLocaleDateString('pt-BR', {day:'2-digit',month:'short',year:'numeric'});
+  return new Date(iso).toLocaleDateString('pt-BR', {day:'2-digit',month:'2-digit',year:'numeric'});
+}
+
+function fmtTime(iso) {
+  if (!iso) return '';
+  return new Date(iso).toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'});
+}
+
+// Intervalo [início, fim) em horário local para o filtro de período
+function dateRange(filter, from, to) {
+  const now = new Date();
+  const day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const parse = (v) => { const p = (v || '').split('-').map(Number); return p.length === 3 && p[0] ? new Date(p[0], p[1] - 1, p[2]) : null; };
+  switch (filter) {
+    case 'today':     return [day0, addDays(day0, 1)];
+    case '7d':        return [addDays(day0, -6), addDays(day0, 1)];
+    case '30d':       return [addDays(day0, -29), addDays(day0, 1)];
+    case 'month':     return [new Date(now.getFullYear(), now.getMonth(), 1), addDays(day0, 1)];
+    case 'lastmonth': return [new Date(now.getFullYear(), now.getMonth() - 1, 1), new Date(now.getFullYear(), now.getMonth(), 1)];
+    case 'custom': {
+      const a = parse(from), b = parse(to);
+      return [a, b ? addDays(b, 1) : null];
+    }
+    default: return [null, null];
+  }
 }
 
 const STATUS_MAP = {
@@ -290,6 +332,7 @@ class Component extends DCLogic {
     tab: 'users',
     users: [], userInputs: {}, userSearch: '',
     requests: [], filterStatus: '', reqPage: 1, reqPageSize: 10,
+    dateFilter: '', dateFrom: '', dateTo: '', dateSort: 'desc',
     toast: null,
     editReq: null, editStatus: '', editFileUrl: '', editExtQty: '', editCredits: '', saving: false,
     isMobile: false,
@@ -552,9 +595,18 @@ class Component extends DCLogic {
     });
 
     // Requests
-    const filtered = s.filterStatus
-      ? s.requests.filter(r => r.status === s.filterStatus)
-      : s.requests;
+    const [dStart, dEnd] = dateRange(s.dateFilter, s.dateFrom, s.dateTo);
+    const filtered = s.requests
+      .filter(r => !s.filterStatus || r.status === s.filterStatus)
+      .filter(r => {
+        if (!dStart && !dEnd) return true;
+        const d = new Date(r.created_at);
+        return (!dStart || d >= dStart) && (!dEnd || d < dEnd);
+      })
+      .sort((a, b) => {
+        const diff = new Date(a.created_at) - new Date(b.created_at);
+        return s.dateSort === 'asc' ? diff : -diff;
+      });
     const reqEmpty = filtered.length === 0;
     const reqCount = String(s.requests.length);
 
@@ -580,6 +632,7 @@ class Component extends DCLogic {
       return {
         name: r.display_name || r.id,
         date: fmt(r.created_at),
+        time: fmtTime(r.created_at),
         userEmail: r.user_id,
         stLabel: st.label, stBg: st.bg, stC: st.c,
         qty:  String(r.requested_qty || '—'),
@@ -621,6 +674,9 @@ class Component extends DCLogic {
       reqCount, reqEmpty, reqRows, filterStatus: s.filterStatus,
       reqRange, reqPageLabel, reqPageSize: String(reqPageSize),
       reqPrevC, reqNextC, reqPrevCur, reqNextCur,
+      dateFilter: s.dateFilter, dateFrom: s.dateFrom, dateTo: s.dateTo,
+      dateIsCustom: s.dateFilter === 'custom',
+      dateSortIcon: s.dateSort === 'asc' ? '↑' : '↓',
       hasToast, toastBg, toastBd, toastC, toastIcon, toastMsg,
       showEditModal,
       editName: s.editReq?.display_name || '',
@@ -640,6 +696,10 @@ class Component extends DCLogic {
       doRefresh:  () => this.loadAll(),
       setUserSearch: (e) => this.setState({userSearch: e.target.value}),
       setFilter: (e) => this.setState({filterStatus: e.target.value, reqPage: 1}),
+      setDateFilter: (e) => this.setState({dateFilter: e.target.value, reqPage: 1}),
+      setDateFrom:   (e) => this.setState({dateFrom: e.target.value, reqPage: 1}),
+      setDateTo:     (e) => this.setState({dateTo: e.target.value, reqPage: 1}),
+      toggleDateSort: () => this.setState(st => ({dateSort: st.dateSort === 'asc' ? 'desc' : 'asc', reqPage: 1})),
       setReqPageSize: (e) => this.setState({reqPageSize: parseInt(e.target.value) || 10, reqPage: 1}),
       reqPrev: () => reqCanPrev && this.setState({reqPage: reqPage - 1}),
       reqNext: () => reqCanNext && this.setState({reqPage: reqPage + 1}),
