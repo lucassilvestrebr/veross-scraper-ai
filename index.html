@@ -1596,9 +1596,9 @@ class Component extends DCLogic {
     this.setState({submitting:true});
     const sb = getSB();
 
-    // 1. Criar registro no Supabase
-    const {data:newReq, error:insErr} = await sb.from('scraping_requests').insert({
-      user_id:currentUser.id, display_name:form.name, status:'processing',
+    // 1-2. Criar registro e debitar créditos no servidor (mesma transação)
+    const {data:newReq, error:insErr} = await sb.rpc('create_scraping_request', {p: {
+      display_name:form.name,
       requested_qty:qty, email_verified:form.emailVerified==='sim',
       employees:form.employees||'', current_role:form.currentRole||'',
       prev_role:form.prevRole||'', exclude_role:form.excludeRole||'',
@@ -1606,19 +1606,18 @@ class Component extends DCLogic {
       exclude_company:form.excludeCompany||'', location:form.location||'',
       exclude_location:form.excludeLocation||'', sector:form.sector||'',
       exclude_sector:form.excludeSector||'', search_in:form.searchIN||'',
-    }).select().single();
+    }});
 
     if (!this._mounted) return;
     if (insErr) {
       this.setState({submitting:false});
-      alert('Erro ao criar solicitação: ' + (insErr.message||'Tente novamente.'));
+      const tx = TX[this.state.lang];
+      if ((insErr.message||'').includes('INSUFFICIENT_CREDITS'))
+        alert(tx.notEnoughCredits.replace('{c}', currentUser.credits).replace('{n}', qty));
+      else
+        alert('Erro ao criar solicitação: ' + (insErr.message||'Tente novamente.'));
       return;
     }
-
-    // 2. Debitar créditos
-    await sb.from('profiles')
-      .update({credits: currentUser.credits - qty})
-      .eq('id', currentUser.id);
 
     // 3. Chamar n8n diretamente do frontend (sem pg_net)
     if (CONFIGURED_N8N) {
@@ -1766,10 +1765,8 @@ class Component extends DCLogic {
     const tx = TRANSLATIONS[this.state.lang];
     if ((currentUser.credits || 0) < 1)
       return alert(tx.notEnoughCredits.replace('{c}', currentUser.credits).replace('{n}', 1));
-    const creditsAfterDebit = currentUser.credits - 1;
-    await sb.from('profiles').update({credits: creditsAfterDebit}).eq('id', currentUser.id);
-    if (!this._mounted) return;
-    this.setState({urlSearching:true, urlResult:null, currentUser:{...currentUser, credits: creditsAfterDebit}});
+    // Crédito é debitado no servidor só quando o perfil é encontrado
+    this.setState({urlSearching:true, urlResult:null});
     const SEARCH_WEBHOOK = 'https://webhook.veross.com.br/webhook/search-url-linkedin';
     try {
       const res = await fetch(SEARCH_WEBHOOK, {method:'POST', headers:{'Content-Type':'application/json'},
@@ -1799,11 +1796,12 @@ class Component extends DCLogic {
       const title = data?.linkedin_title || '';
       const actionLabel = data?.primary_action_label || (profileUrl ? 'Abrir perfil no LinkedIn' : (actionUrl ? 'Abrir busca no LinkedIn' : ''));
 
-      // Estornar crédito se não encontrou perfil
-      let finalCredits = creditsAfterDebit;
-      if (!profileUrl) {
-        finalCredits = creditsAfterDebit + 1;
-        await sb.from('profiles').update({credits: finalCredits}).eq('id', currentUser.id);
+      // Debitar 1 crédito apenas se encontrou o perfil
+      let finalCredits = this.state.currentUser.credits;
+      if (profileUrl) {
+        const {data:bal, error:debErr} = await sb.rpc('consume_credits', {p_qty: 1});
+        if (!debErr && typeof bal === 'number') finalCredits = bal;
+        else if (debErr && (debErr.message||'').includes('INSUFFICIENT_CREDITS')) finalCredits = 0;
       }
       if (!this._mounted) return;
 
@@ -1830,10 +1828,8 @@ class Component extends DCLogic {
       });
     } catch(e) {
       console.warn('[urlSearch]', e);
-      // Estornar crédito em caso de erro
-      const refunded = creditsAfterDebit + 1;
-      try { await sb.from('profiles').update({credits: refunded}).eq('id', currentUser.id); } catch(_){}
-      if (this._mounted) this.setState({urlResult:{status:'error', found:false, url:'', searchUrl:'', actionUrl:'', actionLabel:'', name:'', email:'', confidence:null, title:'', canEmbed:false, openMode:'new_tab'}, urlSearching:false, currentUser:{...this.state.currentUser, credits: refunded}});
+      // Erro: nenhum crédito foi debitado
+      if (this._mounted) this.setState({urlResult:{status:'error', found:false, url:'', searchUrl:'', actionUrl:'', actionLabel:'', name:'', email:'', confidence:null, title:'', canEmbed:false, openMode:'new_tab'}, urlSearching:false});
     }
   }
 
@@ -1870,10 +1866,6 @@ class Component extends DCLogic {
         if (this._mounted) this.setState({batchResults:results.slice()});
         continue;
       }
-      // Debitar 1 crédito
-      currentCredits -= 1;
-      await sb.from('profiles').update({credits: currentCredits}).eq('id', currentUser.id);
-      if (this._mounted) this.setState({currentUser:{...this.state.currentUser, credits: currentCredits}});
       try {
         const res = await fetch(SEARCH_WEBHOOK, {method:'POST', headers:{'Content-Type':'application/json'},
           body:JSON.stringify({first_name:row.firstName, last_name:row.lastName,
@@ -1885,10 +1877,11 @@ class Component extends DCLogic {
         const actionUrl = profileUrl || searchUrl || data?.primary_action_url || '';
         const hasProfile = Boolean(profileUrl);
         const hasSearch = !hasProfile && Boolean(actionUrl);
-        // Estornar se não encontrou perfil
-        if (!profileUrl) {
-          currentCredits += 1;
-          await sb.from('profiles').update({credits: currentCredits}).eq('id', currentUser.id);
+        // Debitar 1 crédito apenas se encontrou o perfil
+        if (profileUrl) {
+          const {data:bal, error:debErr} = await sb.rpc('consume_credits', {p_qty: 1});
+          if (!debErr && typeof bal === 'number') currentCredits = bal;
+          else if (debErr && (debErr.message||'').includes('INSUFFICIENT_CREDITS')) currentCredits = 0;
           if (this._mounted) this.setState({currentUser:{...this.state.currentUser, credits: currentCredits}});
         }
         results.push({
@@ -1898,10 +1891,7 @@ class Component extends DCLogic {
           stC:hasProfile?'#4ADE80':hasSearch?'#60A5FA':'#FCD34D', stLabel:hasProfile?'Encontrado':hasSearch?'Busca':'Não encontrado',
         });
       } catch(e) {
-        // Estornar crédito em caso de erro
-        currentCredits += 1;
-        try { await sb.from('profiles').update({credits: currentCredits}).eq('id', currentUser.id); } catch(_){}
-        if (this._mounted) this.setState({currentUser:{...this.state.currentUser, credits: currentCredits}});
+        // Erro: nenhum crédito foi debitado
         results.push({
           name:row.firstName + ' ' + row.lastName, company:row.company,
           url:'', urlDisplay:'—',
