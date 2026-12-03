@@ -177,10 +177,11 @@ input,select{outline:none;font-family:'DM Sans',sans-serif;}
         </div>
       </div>
       <div style="background:#0C1235;border:1px solid rgba(174,138,86,0.12);border-radius:12px;overflow-x:auto;-webkit-overflow-scrolling:touch">
-        <div style="display:grid;grid-template-columns:2fr 120px 160px 110px 70px 70px 70px 110px;padding:10px 18px;background:rgba(7,9,30,0.9);border-bottom:1px solid rgba(174,138,86,0.1);min-width:880px">
+        <div style="display:grid;grid-template-columns:2fr 120px 160px 130px 110px 70px 70px 70px 110px;padding:10px 18px;background:rgba(7,9,30,0.9);border-bottom:1px solid rgba(174,138,86,0.1);min-width:1010px">
           <span style="font-size:9px;font-weight:700;color:rgba(174,138,86,0.6);letter-spacing:1.5px;text-transform:uppercase">Solicitação</span>
           <span onClick="{{toggleDateSort}}" title="Ordenar por data" style="font-size:9px;font-weight:700;color:rgba(174,138,86,0.6);letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;user-select:none">Data {{dateSortIcon}}</span>
           <span style="font-size:9px;font-weight:700;color:rgba(174,138,86,0.6);letter-spacing:1.5px;text-transform:uppercase">Usuário</span>
+          <span style="font-size:9px;font-weight:700;color:rgba(174,138,86,0.6);letter-spacing:1.5px;text-transform:uppercase">ID usuário</span>
           <span style="font-size:9px;font-weight:700;color:rgba(174,138,86,0.6);letter-spacing:1.5px;text-transform:uppercase;text-align:center">Status</span>
           <span style="font-size:9px;font-weight:700;color:rgba(174,138,86,0.6);letter-spacing:1.5px;text-transform:uppercase;text-align:right">Req.</span>
           <span style="font-size:9px;font-weight:700;color:rgba(174,138,86,0.6);letter-spacing:1.5px;text-transform:uppercase;text-align:right">Ext.</span>
@@ -191,13 +192,14 @@ input,select{outline:none;font-family:'DM Sans',sans-serif;}
           <div style="padding:40px;text-align:center;color:rgba(255,255,255,0.2);font-size:13px">Nenhuma solicitação.</div>
         </sc-if>
         <sc-for list="{{reqRows}}" as="r" hint-placeholder-count="5">
-          <div style="display:grid;grid-template-columns:2fr 120px 160px 110px 70px 70px 70px 110px;padding:11px 18px;border-bottom:1px solid rgba(255,255,255,0.04);align-items:center;min-width:880px" style-hover="background:rgba(174,138,86,0.03)">
+          <div style="display:grid;grid-template-columns:2fr 120px 160px 130px 110px 70px 70px 70px 110px;padding:11px 18px;border-bottom:1px solid rgba(255,255,255,0.04);align-items:center;min-width:1010px" style-hover="background:rgba(174,138,86,0.03)">
             <div style="font-size:13px;font-weight:600;color:#F0F0F8">{{r.name}}</div>
             <div>
               <div style="font-size:12px;color:rgba(255,255,255,0.55);font-family:'DM Mono',monospace">{{r.date}}</div>
               <div style="font-size:10px;color:rgba(255,255,255,0.28);font-family:'DM Mono',monospace;margin-top:2px">{{r.time}}</div>
             </div>
-            <div style="font-size:11px;color:rgba(255,255,255,0.45);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.userEmail}}</div>
+            <div title="{{r.userEmail}}" style="font-size:12px;color:rgba(255,255,255,0.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px">{{r.userName}}</div>
+            <div title="{{r.userId}}" style="font-size:10px;color:rgba(255,255,255,0.3);font-family:'DM Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px">{{r.userId}}</div>
             <div style="text-align:center"><span style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;background:{{r.stBg}};color:{{r.stC}}">{{r.stLabel}}</span></div>
             <div style="font-size:12px;color:rgba(255,255,255,0.5);text-align:right;font-family:'DM Mono',monospace">{{r.qty}}</div>
             <div style="font-size:12px;color:{{r.extC}};text-align:right;font-family:'DM Mono',monospace">{{r.ext}}</div>
@@ -627,13 +629,17 @@ class Component extends DCLogic {
     const reqPrevCur = reqCanPrev ? 'pointer' : 'default';
     const reqNextCur = reqCanNext ? 'pointer' : 'default';
 
+    const userById = {};
+    s.users.forEach(u => { userById[u.id] = u; });
     const reqRows = pageItems.map(r => {
       const st = STATUS_MAP[r.status] || STATUS_MAP.queued;
       return {
         name: r.display_name || r.id,
         date: fmt(r.created_at),
         time: fmtTime(r.created_at),
-        userEmail: r.user_id,
+        userName: (u => u ? (((u.first_name||'')+' '+(u.last_name||'')).trim() || u.email || '—') : '—')(userById[r.user_id]),
+        userEmail: (userById[r.user_id] && userById[r.user_id].email) || '',
+        userId: r.user_id || '—',
         stLabel: st.label, stBg: st.bg, stC: st.c,
         qty:  String(r.requested_qty || '—'),
         ext:  r.extracted_qty != null ? String(r.extracted_qty) : '—',
