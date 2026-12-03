@@ -191,6 +191,20 @@ input,select{outline:none;font-family:'DM Sans',sans-serif;}
           </div>
         </sc-for>
       </div>
+      <div style="display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:12px;flex-wrap:wrap">
+        <select value="{{reqPageSize}}" onChange="{{setReqPageSize}}" title="Itens por página" style="background:#0C1235;border:1px solid rgba(174,138,86,0.18);border-radius:8px;padding:6px 10px;color:#F0F0F8;font-size:12px;font-family:'DM Mono',monospace">
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+        <span style="font-size:12px;color:rgba(255,255,255,0.4);font-family:'DM Mono',monospace">{{reqRange}}</span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button onClick="{{reqPrev}}" title="Anterior" style="background:transparent;border:1px solid rgba(174,138,86,0.18);border-radius:6px;width:28px;height:28px;color:{{reqPrevC}};cursor:{{reqPrevCur}};font-size:14px;line-height:1">‹</button>
+          <span style="font-size:12px;color:rgba(255,255,255,0.4);font-family:'DM Mono',monospace;min-width:44px;text-align:center">{{reqPageLabel}}</span>
+          <button onClick="{{reqNext}}" title="Próxima" style="background:transparent;border:1px solid rgba(174,138,86,0.18);border-radius:6px;width:28px;height:28px;color:{{reqNextC}};cursor:{{reqNextCur}};font-size:14px;line-height:1">›</button>
+        </div>
+      </div>
     </div>
     </sc-if>
 
@@ -275,7 +289,7 @@ class Component extends DCLogic {
     adminEmail: '',
     tab: 'users',
     users: [], userInputs: {}, userSearch: '',
-    requests: [], filterStatus: '',
+    requests: [], filterStatus: '', reqPage: 1, reqPageSize: 10,
     toast: null,
     editReq: null, editStatus: '', editFileUrl: '', editExtQty: '', editCredits: '', saving: false,
     isMobile: false,
@@ -544,7 +558,24 @@ class Component extends DCLogic {
     const reqEmpty = filtered.length === 0;
     const reqCount = String(s.requests.length);
 
-    const reqRows = filtered.map(r => {
+    // Paginação
+    const reqTotal = filtered.length;
+    const reqPageSize = s.reqPageSize || 10;
+    const reqPages = Math.max(1, Math.ceil(reqTotal / reqPageSize));
+    const reqPage = Math.min(Math.max(1, s.reqPage || 1), reqPages);
+    const reqStart = (reqPage - 1) * reqPageSize;
+    const pageItems = filtered.slice(reqStart, reqStart + reqPageSize);
+    const reqRange = reqTotal === 0 ? '0 de 0'
+      : (reqStart + 1) + '–' + Math.min(reqStart + reqPageSize, reqTotal) + ' de ' + reqTotal;
+    const reqPageLabel = reqPage + ' / ' + reqPages;
+    const reqCanPrev = reqPage > 1;
+    const reqCanNext = reqPage < reqPages;
+    const reqPrevC = reqCanPrev ? '#AE8A56' : 'rgba(255,255,255,0.15)';
+    const reqNextC = reqCanNext ? '#AE8A56' : 'rgba(255,255,255,0.15)';
+    const reqPrevCur = reqCanPrev ? 'pointer' : 'default';
+    const reqNextCur = reqCanNext ? 'pointer' : 'default';
+
+    const reqRows = pageItems.map(r => {
       const st = STATUS_MAP[r.status] || STATUS_MAP.queued;
       return {
         name: r.display_name || r.id,
@@ -588,6 +619,8 @@ class Component extends DCLogic {
       tabRC: tabRequests ? '#AE8A56' : 'rgba(255,255,255,0.4)',
       usersCount, usersEmpty, userRows, userSearch: s.userSearch,
       reqCount, reqEmpty, reqRows, filterStatus: s.filterStatus,
+      reqRange, reqPageLabel, reqPageSize: String(reqPageSize),
+      reqPrevC, reqNextC, reqPrevCur, reqNextCur,
       hasToast, toastBg, toastBd, toastC, toastIcon, toastMsg,
       showEditModal,
       editName: s.editReq?.display_name || '',
@@ -606,7 +639,10 @@ class Component extends DCLogic {
       goRequests: () => this.setState({tab:'requests'}),
       doRefresh:  () => this.loadAll(),
       setUserSearch: (e) => this.setState({userSearch: e.target.value}),
-      setFilter: (e) => this.setState({filterStatus: e.target.value}),
+      setFilter: (e) => this.setState({filterStatus: e.target.value, reqPage: 1}),
+      setReqPageSize: (e) => this.setState({reqPageSize: parseInt(e.target.value) || 10, reqPage: 1}),
+      reqPrev: () => reqCanPrev && this.setState({reqPage: reqPage - 1}),
+      reqNext: () => reqCanNext && this.setState({reqPage: reqPage + 1}),
       closeModal: () => this.setState({editReq:null}),
       stopProp: (e) => e.stopPropagation(),
       setEditStatus:  (e) => this.setState({editStatus:  e.target.value}),
