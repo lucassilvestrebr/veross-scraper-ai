@@ -947,7 +947,7 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
                     </div>
                     <div style="display:flex;align-items:center;gap:10px">
                       <span style="font-size:11px;color:{{t.textMuted}};font-family:'DM Mono',monospace">{{reviewCount}}</span>
-                      <button onClick="{{submitReview}}" style="background:#AE8A56;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;color:#060923;cursor:pointer" style-hover="background:#C9A97A">{{reviewBtnLabel}}</button>
+                      <button onClick="{{submitReview}}" style="background:#CDCDD0;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;color:#060923;cursor:pointer" style-hover="background:#B8B8BD">{{reviewBtnLabel}}</button>
                     </div>
                   </div>
                   <sc-if value="{{hasReviewErr}}" hint-placeholder-val="{{false}}">
@@ -956,14 +956,14 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
                 </sc-if>
                 <sc-if value="{{ei.isIdle}}" hint-placeholder-val="{{true}}">
                   <div style="display:flex;align-items:center;gap:10px">
-                    <button onClick="{{ei.open}}" style="background:#AE8A56;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;color:#060923;cursor:pointer" style-hover="background:#C9A97A">{{ei.actionLabel}}</button>
+                    <button onClick="{{ei.open}}" style="background:#CDCDD0;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;color:#060923;cursor:pointer" style-hover="background:#B8B8BD">{{ei.actionLabel}}</button>
                     <span onClick="{{ei.reveal}}" style="font-size:12px;color:{{t.textMuted}};cursor:pointer;text-decoration:underline;text-underline-offset:3px">{{tx.earnAlreadyDid}}</span>
                   </div>
                 </sc-if>
                 <sc-if value="{{ei.isOpen}}" hint-placeholder-val="{{false}}">
                   <div style="display:flex;gap:8px">
                     <input type="{{ei.inputType}}" value="{{ei.input}}" onChange="{{ei.setInput}}" onKeyDown="{{ei.key}}" placeholder="{{ei.ph}}" title="{{ei.ph}}" style="flex:1;min-width:0;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:8px 12px;color:{{t.textPrimary}};font-size:13px" style-focus="border-color:#AE8A56">
-                    <button onClick="{{ei.confirm}}" style="background:#AE8A56;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;color:#060923;cursor:pointer;white-space:nowrap" style-hover="background:#C9A97A">{{ei.confirmLabel}}</button>
+                    <button onClick="{{ei.confirm}}" style="background:#CDCDD0;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;color:#060923;cursor:pointer;white-space:nowrap" style-hover="background:#B8B8BD">{{ei.confirmLabel}}</button>
                   </div>
                   <sc-if value="{{ei.hasError}}" hint-placeholder-val="{{false}}">
                     <div style="font-size:12px;color:#F87171;margin-top:6px">{{ei.error}}</div>
