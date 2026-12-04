@@ -1,7 +1,7 @@
 // Edge Function: count-leads
 // Recebe os filtros do formulário, traduz para o actor da Apify e roda em modo
 // "só contar" (sem extrair e sem custo de leads). Devolve a estimativa.
-import { ACTOR_ID, toActorInput } from "./mapping.ts";
+import { ACTOR_ID, hasSearchFilter, toActorInput } from "./mapping.ts";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -53,10 +53,10 @@ Deno.serve(async (req) => {
   try { body = await req.json(); } catch { /* corpo vazio */ }
   const form = (body.form || {}) as Record<string, unknown>;
   const { input, notes } = toActorInput(form, { countOnly: true });
+  if (!hasSearchFilter(input)) return json({ ok: false, error: "NO_FILTER", input, notes });
 
   const auth = { Authorization: `Bearer ${token}` };
   try {
-    // Inicia o run e espera até 60s
     const r = await fetch(`${API}/acts/${ACTOR_ID}/runs?waitForFinish=60`, {
       method: "POST", headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify(input),
     });
@@ -68,17 +68,14 @@ Deno.serve(async (req) => {
     }
     if (run.status !== "SUCCEEDED") { console.log("count-leads: run", run.id, run.status); return json({ ok: false, error: "RUN_" + run.status, input, notes }); }
 
-    // 1) resumo do run  2) primeiro item do dataset  3) OUTPUT
     let count: number | null = null;
-    const s = await fetch(`${API}/key-value-stores/${run.defaultKeyValueStoreId}/records/LAST_RUN_SUMMARY`, { headers: auth });
-    if (s.ok) count = findCount(await s.json());
+    let actorError = "";
+    const d = await fetch(`${API}/datasets/${run.defaultDatasetId}/items?limit=3&clean=true`, { headers: auth });
+    if (d.ok) { for (const it of await d.json()) { count = findCount(it); if (it?.error) actorError = String(it.error); if (count !== null) break; } }
+    if (count === null && actorError) { console.log("count-leads: actor recusou", actorError); return json({ ok: false, error: "ACTOR_REJECTED", detail: actorError, input, notes }); }
     if (count === null) {
-      const d = await fetch(`${API}/datasets/${run.defaultDatasetId}/items?limit=3&clean=true`, { headers: auth });
-      if (d.ok) { for (const it of await d.json()) { count = findCount(it); if (count !== null) break; } }
-    }
-    if (count === null) {
-      const o = await fetch(`${API}/key-value-stores/${run.defaultKeyValueStoreId}/records/OUTPUT`, { headers: auth });
-      if (o.ok) count = findCount(await o.json().catch(() => null));
+      const s = await fetch(`${API}/key-value-stores/${run.defaultKeyValueStoreId}/records/LAST_RUN_SUMMARY`, { headers: auth });
+      if (s.ok) count = findCount(await s.json());
     }
     if (count === null) { console.log("count-leads: contagem não encontrada", run.id); return json({ ok: false, error: "COUNT_NOT_FOUND", runId: run.id, input, notes }); }
     return json({ ok: true, count, runId: run.id, input, notes });

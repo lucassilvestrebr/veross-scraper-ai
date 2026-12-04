@@ -485,7 +485,7 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fLocation}}</label>
-            <input type="text" value="{{fLocation}}" onChange="{{setFLo}}" title="{{tx.max200}}" placeholder="Ex: São Paulo, Rio de Janeiro" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fLocation}}" onChange="{{setFLo}}" title="{{tx.max200}}" placeholder="Ex: Brasil, SP, Campinas, Portugal" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fExcludeLocation}}</label>
@@ -1592,7 +1592,7 @@ const TX = {
     googleBtn:'Avaliar no Google', googleCopied:'Texto copiado, é só colar',
     googleTip:'Abre o Google e copia seu texto para você colar lá',
     clearBtn:'Limpar filtros', clearTip:'Apaga todos os campos do formulário', estimateBtn:'Estimar resultados', estimateLoading:'Calculando estimativa...',
-    estimateOk:'≈ {n} leads disponíveis · estimativa', estimateError:'Estimativa indisponível no momento',
+    estimateOk:'≈ {n} leads disponíveis · estimativa', estimateError:'Estimativa indisponível no momento', estimateNeedFilter:'Preencha ao menos um filtro (cargo, local, setor ou empresa)',
     estimateTip:'Estimativa de quantos contatos da base atendem aos seus filtros. O resultado final pode variar e você só paga pelo que for extraído.',
     estimateLowMsg:'A base tem menos leads que a quantidade pedida. Você só paga pelo que for extraído.',
     freeCreditsTitle:'Quer 1.000 créditos gratuitos?',
@@ -1725,7 +1725,7 @@ const TX = {
     googleBtn:'Review on Google', googleCopied:'Text copied, just paste it',
     googleTip:'Opens Google and copies your text so you can paste it there',
     clearBtn:'Clear filters', clearTip:'Clears every field in the form', estimateBtn:'Estimate results', estimateLoading:'Calculating estimate...',
-    estimateOk:'≈ {n} leads available · estimate', estimateError:'Estimate unavailable right now',
+    estimateOk:'≈ {n} leads available · estimate', estimateError:'Estimate unavailable right now', estimateNeedFilter:'Fill in at least one filter (title, location, industry or company)',
     estimateTip:'Estimate of how many contacts in the database match your filters. The final result may vary and you only pay for what is extracted.',
     estimateLowMsg:'The database has fewer leads than requested. You only pay for what is extracted.',
     freeCreditsTitle:'Want 1,000 free credits?',
@@ -2934,7 +2934,7 @@ class Component extends DCLogic {
     else if (estFresh && est.status === 'ok') {
       estimateText = tx.estimateOk.replace('{n}', Number(est.count||0).toLocaleString(locale));
       estimateColor = '#AE8A56';
-    } else if (estFresh && est.status === 'error') estimateText = tx.estimateError;
+    } else if (estFresh && est.status === 'error') estimateText = est.reason === 'NO_FILTER' ? tx.estimateNeedFilter : tx.estimateError;
     const estimateTitle = tx.estimateTip + ((estFresh && est.notes && est.notes.length) ? '\n\n' + est.notes.join('\n') : '');
     const estimateLow = estFresh && est.status === 'ok' && Number(est.count||0) < (parseInt(f.qty)||400);
 

@@ -23,7 +23,11 @@ const STATES: Record<string, string> = {
   "roraima": "Roraima", "rr": "Roraima", "santa catarina": "Santa Catarina", "sc": "Santa Catarina",
   "sao paulo": "São Paulo", "sp": "São Paulo", "sergipe": "Sergipe", "se": "Sergipe", "tocantins": "Tocantins", "to": "Tocantins",
 };
-const COUNTRY_WORDS = new Set(["brasil", "brazil", "br"]);
+const COUNTRY_LIST = ["United States", "India", "United Kingdom", "Canada", "France", "Italy", "Spain", "Australia", "Mexico", "Netherlands", "Germany", "Indonesia", "Turkey", "China", "Argentina", "Colombia", "Philippines", "Chile", "Sweden", "Peru", "Brazil", "Belgium", "Nigeria", "United Arab Emirates", "Malaysia", "Poland", "Pakistan", "Switzerland", "Denmark", "Venezuela", "Iran", "Russia", "Singapore", "Saudi Arabia", "Norway", "Romania", "Egypt", "Ireland", "New Zealand", "Ecuador", "Kenya", "Japan", "Morocco", "Israel", "Thailand", "Finland", "Algeria", "Greece", "Vietnam", "Bangladesh", "Austria", "Ukraine", "Hungary", "Ghana", "Sri Lanka", "Tunisia", "Costa Rica", "Serbia", "Bulgaria", "Qatar", "Croatia", "Slovakia", "Guatemala", "Jordan", "Lebanon", "Uganda", "Tanzania", "Panama", "Bolivia", "Cameroon", "Zimbabwe", "Niger", "Hong Kong", "Iraq", "Nepal", "Lithuania", "Portugal", "Senegal", "Slovenia", "Oman", "Ethiopia", "Jamaica", "El Salvador", "Czech Republic", "Kazakhstan", "Latvia", "Zambia", "Honduras", "South Korea", "Paraguay", "Nicaragua", "Luxembourg", "Azerbaijan", "Cyprus", "Albania", "Cambodia", "Iceland", "Taiwan", "Bahrain", "Botswana", "Mauritius", "Estonia", "Belarus", "Malta", "Namibia", "Syria", "Haiti", "Benin", "Moldova", "Madagascar", "Armenia", "Cuba", "Malawi", "Libya", "Kuwait", "Mali", "Fiji", "Uruguay", "Puerto Rico", "Mongolia", "Gabon", "Dominican Republic", "Montenegro", "Bahamas", "Laos", "Trinidad And Tobago", "Cote d'Ivoire", "Liberia", "Angola", "Brunei", "Suriname", "Kyrgyzstan", "Afghanistan", "Somalia", "Lesotho", "Bhutan", "Mozambique", "Burundi", "Belize", "Democratic Republic of the Congo", "Macedonia (Fyrom)", "Myanmar", "Monaco", "Papua New Guinea", "Gambia", "Sudan", "Chad", "Saint Lucia", "Bosnia And Herzegovina", "Andorra", "Tajikistan", "Djibouti", "Rwanda", "Turkmenistan", "Seychelles", "Grenada", "Jersey", "Burkina Faso", "Macau", "Barbados", "Congo", "Maldives", "Yemen", "Liechtenstein", "Reunion", "Bermuda", "Dominica", "Sierra Leone", "Uzbekistan", "Vanuatu", "Cayman Islands", "Togo", "New Caledonia", "Guadeloupe", "Samoa", "Swaziland", "Comoros", "Guinea", "Guernsey", "Kosovo", "Guam", "San Marino", "Martinique", "Tonga", "Isle Of Man", "French Polynesia", "Gibraltar", "Guyana", "Eritrea", "Mauritania", "Aruba", "U.S. Virgin Islands", "South Sudan", "Cape Verde", "French Guiana", "Greenland", "Antigua And Barbuda", "Equatorial Guinea", "Aland Islands", "Faroe Islands", "Timor-Leste", "Turks And Caicos Islands", "Saint Kitts And Nevis", "Saint Vincent And The Grenadines", "American Samoa", "Solomon Islands", "South Africa", "Central African Republic", "Georgia", "Guinea-Bissau", "Kiribati", "Marshall Islands", "Micronesia", "Nauru", "North Korea", "Palau", "Palestine", "Sao Tome and Principe", "Tuvalu", "Vatican City"];
+const COUNTRY_ALIASES: Record<string, string> = {"brasil": "Brazil", "br": "Brazil", "estados unidos": "United States", "eua": "United States", "usa": "United States", "us": "United States", "reino unido": "United Kingdom", "inglaterra": "United Kingdom", "uk": "United Kingdom", "canada": "Canada", "franca": "France", "italia": "Italy", "espanha": "Spain", "australia": "Australia", "mexico": "Mexico", "holanda": "Netherlands", "paises baixos": "Netherlands", "alemanha": "Germany", "indonesia": "Indonesia", "turquia": "Turkey", "china": "China", "argentina": "Argentina", "colombia": "Colombia", "filipinas": "Philippines", "chile": "Chile", "suecia": "Sweden", "peru": "Peru", "belgica": "Belgium", "nigeria": "Nigeria", "emirados arabes": "United Arab Emirates", "emirados arabes unidos": "United Arab Emirates", "malasia": "Malaysia", "polonia": "Poland", "paquistao": "Pakistan", "suica": "Switzerland", "dinamarca": "Denmark", "venezuela": "Venezuela", "ira": "Iran", "russia": "Russia", "singapura": "Singapore", "arabia saudita": "Saudi Arabia", "noruega": "Norway", "romenia": "Romania", "egito": "Egypt", "irlanda": "Ireland", "nova zelandia": "New Zealand", "equador": "Ecuador", "quenia": "Kenya", "japao": "Japan", "marrocos": "Morocco", "israel": "Israel", "tailandia": "Thailand", "finlandia": "Finland", "argelia": "Algeria", "grecia": "Greece", "vietna": "Vietnam", "austria": "Austria", "ucrania": "Ukraine", "hungria": "Hungary", "portugal": "Portugal", "uruguai": "Uruguay", "paraguai": "Paraguay", "bolivia": "Bolivia", "panama": "Panama", "costa rica": "Costa Rica", "republica dominicana": "Dominican Republic", "coreia do sul": "South Korea", "africa do sul": "South Africa", "angola": "Angola", "mocambique": "Mozambique", "cabo verde": "Cape Verde", "republica tcheca": "Czech Republic", "tchequia": "Czech Republic", "luxemburgo": "Luxembourg", "catar": "Qatar", "cuba": "Cuba", "guatemala": "Guatemala", "honduras": "Honduras", "el salvador": "El Salvador", "nicaragua": "Nicaragua", "porto rico": "Puerto Rico", "hong kong": "Hong Kong", "india": "India", "croacia": "Croatia", "servia": "Serbia", "bulgaria": "Bulgaria", "eslovaquia": "Slovakia", "eslovenia": "Slovenia", "lituania": "Lithuania", "letonia": "Latvia", "estonia": "Estonia", "islandia": "Iceland", "taiwan": "Taiwan", "coreia": "South Korea", "jamaica": "Jamaica", "libano": "Lebanon", "jordania": "Jordan", "kuwait": "Kuwait", "bahrein": "Bahrain", "oma": "Oman", "gana": "Ghana", "senegal": "Senegal", "etiopia": "Ethiopia", "tunisia": "Tunisia", "chipre": "Cyprus", "malta": "Malta", "monaco": "Monaco"};
+const COUNTRIES = new Map<string, string>();
+for (const c of COUNTRY_LIST) COUNTRIES.set(strip(c), c);
+for (const [k, v] of Object.entries(COUNTRY_ALIASES)) COUNTRIES.set(k, v);
 
 // Área / função → opções do actor
 const FUNCTIONS: [RegExp, string][] = [
@@ -184,15 +188,17 @@ const SIZE_BUCKETS: [string, number, number][] = [
 ];
 
 function mapLocations(v: unknown) {
-  const states: string[] = [], cities: string[] = [];
+  const countries: string[] = [], states: string[] = [], cities: string[] = [];
   for (const raw of split(v)) {
-    const k = strip(raw).replace(/^(estado d[eoa]s?|cidade d[eoa]|state of)\s+/, "");
-    if (COUNTRY_WORDS.has(k)) continue;
+    const full = strip(raw).replace(/^(pais|country)\s*:?\s*/, "");
+    const country = COUNTRIES.get(full);
+    if (country) { countries.push(country); continue; }
+    const k = full.replace(/^(estado d[eoa]s?|cidade d[eoa]|state of)\s+/, "");
     const st = STATES[k];
     if (st) { states.push(`State Of ${st}`, st); }     // a base usa as duas grafias
     else cities.push(titleCase(raw.trim()));
   }
-  return { states: uniq(states), cities: uniq(cities) };
+  return { countries: uniq(countries), states: uniq(states), cities: uniq(cities) };
 }
 
 const COMMA_INDUSTRIES = [...INDUSTRY_SET].filter((i) => i.includes(","));
@@ -249,7 +255,6 @@ export function toActorInput(form: Record<string, unknown>, opts: { countOnly?: 
     companyMatchMode: "all",
     companyNameMatchMode: "broad",
     companyKeywordMode: "broad",
-    personLocationCountryIncludes: ["Brazil"],
   };
   const set = (k: string, v: unknown[]) => { if (v.length) input[k] = v; };
 
@@ -264,9 +269,11 @@ export function toActorInput(form: Record<string, unknown>, opts: { countOnly?: 
   set("companyNameExcludes", split(form.excludeCompany));
 
   const loc = mapLocations(form.location);
+  set("personLocationCountryIncludes", loc.countries);
   set("personLocationStateIncludes", loc.states);
   set("personLocationCityIncludes", loc.cities);
   const xloc = mapLocations(form.excludeLocation);
+  set("personLocationCountryExcludes", xloc.countries);
   set("personLocationStateExcludes", xloc.states);
   set("personLocationCityExcludes", xloc.cities);
 
@@ -286,4 +293,11 @@ export function toActorInput(form: Record<string, unknown>, opts: { countOnly?: 
   if (split(form.prevRole).length) notes.push("Cargo anterior não é suportado por esta fonte e foi ignorado.");
   if (loc.cities.length && loc.states.length) notes.push("Localidade: cidades e estados combinados (cidade dentro do estado).");
   return { input, notes };
+}
+
+// O actor exige pelo menos um filtro de busca (e-mail/telefone sozinhos não contam)
+const CONFIG_KEYS = new Set(["totalResults", "countOnly", "includeTitleVariants", "roleMatchMode", "companyMatchMode",
+  "companyNameMatchMode", "companyKeywordMode", "hasEmail", "hasPhone", "emailStatusIncludes"]);
+export function hasSearchFilter(input: Record<string, unknown>) {
+  return Object.keys(input).some((k) => !CONFIG_KEYS.has(k));
 }
