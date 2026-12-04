@@ -921,9 +921,9 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
         </div>
         <div style="display:grid;grid-template-columns:{{earnGridCols}};gap:12px;margin-top:16px">
           <sc-for list="{{earnItems}}" as="ei" hint-placeholder-count="4">
-            <div style="background:{{t.bgCard}};border:1px solid {{ei.border}};border-radius:12px;padding:16px 18px">
+            <div style="background:{{t.bgCard}};border:1px solid {{ei.border}};border-radius:12px;padding:16px 18px;grid-column:{{ei.span}}">
               <div style="display:flex;align-items:center;gap:12px">
-                <div style="width:38px;height:38px;border-radius:10px;background:{{ei.iconBg}};display:flex;align-items:center;justify-content:center;flex:none"><sc-if value="{{ei.isLinkedin}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></sc-if><sc-if value="{{ei.isInstagram}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" fill="none" stroke="#FFFFFF" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#FFFFFF" stroke="none"/></svg></sc-if><sc-if value="{{ei.isTiktok}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" fill="none" stroke="#FFFFFF" stroke-width="1.9" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.4 4.3 5 4.5"/></svg></sc-if><sc-if value="{{ei.isYoutube}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FFFFFF" opacity="0.18"/><path d="M10 9l5 3-5 3z" fill="#FFFFFF"/></svg></sc-if><sc-if value="{{ei.isSubstack}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M5 4h14v2.2H5zM5 8.2h14v2.2H5zM5 12.4h14V21l-7-3.9L5 21z"/></svg></sc-if><sc-if value="{{ei.isWhatsapp}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" fill="none" stroke="#FFFFFF" stroke-width="1.8" viewBox="0 0 24 24" stroke-linejoin="round"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9.2 8.6c.3 2.6 2.4 4.9 5.2 5.4l.9-1.2-1.6-.9-.8.6c-.9-.4-1.6-1.1-2-2l.6-.8-.9-1.6z" fill="#FFFFFF" stroke="none"/></svg></sc-if></div>
+                <div style="width:38px;height:38px;border-radius:10px;background:{{ei.iconBg}};display:flex;align-items:center;justify-content:center;flex:none"><sc-if value="{{ei.isReview}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="#060923"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></sc-if><sc-if value="{{ei.isLinkedin}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></sc-if><sc-if value="{{ei.isInstagram}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" fill="none" stroke="#FFFFFF" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#FFFFFF" stroke="none"/></svg></sc-if><sc-if value="{{ei.isTiktok}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" fill="none" stroke="#FFFFFF" stroke-width="1.9" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.4 4.3 5 4.5"/></svg></sc-if><sc-if value="{{ei.isYoutube}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FFFFFF" opacity="0.18"/><path d="M10 9l5 3-5 3z" fill="#FFFFFF"/></svg></sc-if><sc-if value="{{ei.isSubstack}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M5 4h14v2.2H5zM5 8.2h14v2.2H5zM5 12.4h14V21l-7-3.9L5 21z"/></svg></sc-if><sc-if value="{{ei.isWhatsapp}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" fill="none" stroke="#FFFFFF" stroke-width="1.8" viewBox="0 0 24 24" stroke-linejoin="round"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9.2 8.6c.3 2.6 2.4 4.9 5.2 5.4l.9-1.2-1.6-.9-.8.6c-.9-.4-1.6-1.1-2-2l.6-.8-.9-1.6z" fill="#FFFFFF" stroke="none"/></svg></sc-if></div>
                 <div style="flex:1;min-width:0">
                   <div style="font-size:14px;font-weight:600;color:{{t.textPrimary}};overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="{{ei.label}}">{{ei.label}}</div>
                   <div style="font-size:11px;color:{{t.textMuted}};margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ei.sub}}</div>
@@ -931,6 +931,29 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
                 <span style="font-size:12px;font-weight:700;color:#AE8A56;background:{{t.accentLight}};border:1px solid rgba(174,138,86,0.3);border-radius:20px;padding:3px 10px;font-family:'DM Mono',monospace;flex:none">+{{ei.credits}}</span>
               </div>
               <div style="margin-top:12px">
+                <sc-if value="{{ei.isReviewForm}}" hint-placeholder-val="{{false}}">
+                  <div style="display:flex;align-items:center;gap:4px;margin-bottom:10px">
+                    <sc-for list="{{reviewStars}}" as="rs" hint-placeholder-count="5">
+                      <span onClick="{{rs.pick}}" title="{{rs.tip}}" style="font-size:24px;line-height:1;cursor:pointer;color:{{rs.color}};user-select:none">★</span>
+                    </sc-for>
+                  </div>
+                  <textarea value="{{reviewText}}" onChange="{{setReviewText}}" maxlength="2000" placeholder="{{tx.reviewPh}}" style="width:100%;min-height:84px;resize:vertical;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px;color:{{t.textPrimary}};font-size:13px;font-family:'DM Sans',sans-serif;line-height:1.5" style-focus="border-color:#AE8A56"></textarea>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;flex-wrap:wrap">
+                    <div onClick="{{toggleReviewPublish}}" title="{{tx.reviewPublishTip}}" style="display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none">
+                      <span style="width:16px;height:16px;border-radius:4px;border:1px solid {{reviewPublishBorder}};background:{{reviewPublishBg}};display:flex;align-items:center;justify-content:center;flex:none">
+                        <sc-if value="{{reviewPublish}}" hint-placeholder-val="{{false}}"><svg width="10" height="10" fill="none" stroke="#060923" stroke-width="2.4" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if>
+                      </span>
+                      <span style="font-size:12px;color:{{t.textSecondary}}">{{tx.reviewPublish}}</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px">
+                      <span style="font-size:11px;color:{{t.textMuted}};font-family:'DM Mono',monospace">{{reviewCount}}</span>
+                      <button onClick="{{submitReview}}" style="background:#AE8A56;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;color:#060923;cursor:pointer" style-hover="background:#C9A97A">{{reviewBtnLabel}}</button>
+                    </div>
+                  </div>
+                  <sc-if value="{{hasReviewErr}}" hint-placeholder-val="{{false}}">
+                    <div style="font-size:12px;color:#F87171;margin-top:6px">{{reviewErr}}</div>
+                  </sc-if>
+                </sc-if>
                 <sc-if value="{{ei.isIdle}}" hint-placeholder-val="{{true}}">
                   <div style="display:flex;align-items:center;gap:10px">
                     <button onClick="{{ei.open}}" style="background:#AE8A56;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;color:#060923;cursor:pointer" style-hover="background:#C9A97A">{{ei.actionLabel}}</button>
@@ -950,6 +973,15 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
                   <div title="{{ei.statusTip}}" style="display:inline-flex;align-items:center;gap:6px;background:{{ei.statusBg}};border-radius:20px;padding:4px 11px">
                     <span style="width:6px;height:6px;border-radius:50%;background:{{ei.statusColor}};display:block"></span>
                     <span style="font-size:12px;font-weight:700;color:{{ei.statusColor}}">{{ei.statusLabel}}</span>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ei.showGoogle}}" hint-placeholder-val="{{false}}">
+                  <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:{{t.bgInput}};border:1px dashed rgba(174,138,86,0.4);border-radius:10px;padding:12px 14px">
+                    <span style="font-size:13px;color:{{t.textSecondary}};line-height:1.45">{{tx.googleAsk}}</span>
+                    <button onClick="{{openGoogleReview}}" title="{{tx.googleTip}}" style="display:flex;align-items:center;gap:7px;background:{{t.bgCard}};border:1px solid {{t.border}};border-radius:8px;padding:7px 13px;font-size:12px;font-weight:600;color:{{t.textPrimary}};cursor:pointer;white-space:nowrap" style-hover="border-color:#AE8A56">
+                      <svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                      {{googleBtnLabel}}
+                    </button>
                   </div>
                 </sc-if>
               </div>
@@ -1527,6 +1559,16 @@ const TX = {
     toolOps:'A Veross opera junto: estrutura processos, executa prospecção outbound e entrega pipeline B2B qualificado com resultado mensurável.',
     toolGoogle:'Extraia dados de resultados do Google Maps e Search.', toolSalesNav:'Extração direta do LinkedIn Sales Navigator.',
     toolLearn:'Conhecer',
+    reviewNet:'Avaliação', reviewSub:'Conte como o Scraper ajuda na sua prospecção',
+    reviewPh:'O que você achou da plataforma? Qualidade das listas, prazo, atendimento...',
+    reviewPublish:'Autorizo publicar com meu nome e empresa',
+    reviewPublishTip:'Opcional. Se marcar, a Veross pode usar seu depoimento no site e em materiais comerciais.',
+    reviewSend:'Enviar avaliação', reviewErrRating:'Escolha uma nota de 1 a 5 estrelas.',
+    reviewErrShort:'Escreva pelo menos 20 caracteres.',
+    star1:'Ruim', star2:'Regular', star3:'Bom', star4:'Muito bom', star5:'Excelente',
+    googleAsk:'Quer deixar essa avaliação também no Google? Não vale créditos, os seus você já ganhou. :)',
+    googleBtn:'Avaliar no Google', googleCopied:'Texto copiado, é só colar',
+    googleTip:'Abre o Google e copia seu texto para você colar lá',
     freeCreditsTitle:'Quer 1.000 créditos gratuitos?',
     freeCreditsDesc:'Complete as ações abaixo e ganhe créditos para usar na plataforma.',
   },
@@ -1646,6 +1688,16 @@ const TX = {
     toolOps:'Veross works alongside you: structures processes, runs outbound prospecting and delivers a qualified B2B pipeline with measurable results.',
     toolGoogle:'Extract data from Google Maps and Search results.', toolSalesNav:'Direct extraction from LinkedIn Sales Navigator.',
     toolLearn:'Learn more',
+    reviewNet:'Review', reviewSub:'Tell us how the Scraper helps your prospecting',
+    reviewPh:'What do you think of the platform? List quality, turnaround, support...',
+    reviewPublish:'I allow publishing with my name and company',
+    reviewPublishTip:'Optional. If checked, Veross may use your testimonial on its website and sales materials.',
+    reviewSend:'Send review', reviewErrRating:'Pick a rating from 1 to 5 stars.',
+    reviewErrShort:'Write at least 20 characters.',
+    star1:'Poor', star2:'Fair', star3:'Good', star4:'Very good', star5:'Excellent',
+    googleAsk:'Want to leave this review on Google too? It doesn\'t earn credits, you already got yours. :)',
+    googleBtn:'Review on Google', googleCopied:'Text copied, just paste it',
+    googleTip:'Opens Google and copies your text so you can paste it there',
     freeCreditsTitle:'Want 1,000 free credits?',
     freeCreditsDesc:'Complete the actions below and earn credits to use on the platform.',
   }
@@ -1717,6 +1769,7 @@ class Component extends DCLogic {
     credBilling:'monthly', customQty:'5000', customPrice:'900',
     profileOpen:false, profileEdit:{firstName:'',lastName:'',linkedin:'',whatsapp:'',instagram:'',tiktok:'',youtube:'',substack:''},
     earnTasks:[], earnClaims:[], earnOpened:{}, earnInputs:{}, earnErrors:{}, earnBusy:{}, earnConsent:false,
+    reviewRating:0, reviewText:'', reviewPublish:false, reviewBusy:false, reviewErr:'', googleReviewUrl:'', myReviewText:'', googleCopied:false,
     profileSaving:false,
   };
 
@@ -2344,14 +2397,48 @@ class Component extends DCLogic {
         if (p && this._mounted) this.setState(st=>({currentUser:{...st.currentUser, credits:p.credits}}));
       }
     } catch(e) { console.warn('[settle]', e); }
-    const [tRes, cRes] = await Promise.all([
+    const [tRes, cRes, gRes, rvRes] = await Promise.all([
       sb.from('credit_tasks').select('key,label_pt,label_en,url,network,input_type,profile_field,credits,sort').eq('active', true).order('sort'),
       sb.from('credit_claims').select('id,task_key,handle,credits,status,created_at,release_at'),
+      sb.from('app_settings').select('value').eq('key', 'google_review_url').maybeSingle(),
+      sb.from('testimonials').select('body').maybeSingle(),
     ]);
     if (!this._mounted) return;
+    this.setState({googleReviewUrl: (gRes && gRes.data && gRes.data.value) || '', myReviewText: (rvRes && rvRes.data && rvRes.data.body) || ''});
     if (tRes.error) console.warn('[credit_tasks]', tRes.error.message);
     if (cRes.error) console.warn('[credit_claims]', cRes.error.message);
     this.setState({earnTasks: tRes.data || [], earnClaims: cRes.data || []});
+  }
+
+  async submitReview() {
+    const tx = TX[this.state.lang];
+    const u = this.state.currentUser; if (!u || this.state.reviewBusy) return;
+    const text = (this.state.reviewText || '').trim();
+    if (!this.state.reviewRating) return this.setState({reviewErr: tx.reviewErrRating});
+    if (text.length < 20) return this.setState({reviewErr: tx.reviewErrShort});
+    if (!u.consentAt && !this.state.earnConsent) return this.setState({reviewErr: tx.earnErrConsent});
+    this.setState({reviewBusy:true, reviewErr:''});
+    const sb = getSB();
+    const {data, error} = await sb.rpc('submit_review', {p_rating:this.state.reviewRating, p_body:text, p_allow_publish:!!this.state.reviewPublish, p_consent:!!this.state.earnConsent});
+    if (!this._mounted) return;
+    if (error) {
+      const m = error.message || '';
+      return this.setState({reviewBusy:false, reviewErr: m.includes('CONSENT_REQUIRED') ? tx.earnErrConsent
+        : m.includes('REVIEW_TOO_SHORT') ? tx.reviewErrShort
+        : m.includes('INVALID_RATING') ? tx.reviewErrRating
+        : m.includes('ALREADY_CLAIMED') ? tx.earnErrDone
+        : m.includes('CAP_REACHED') ? tx.earnErrCap : tx.earnErrGeneric});
+    }
+    this.setState(st=>({reviewBusy:false, myReviewText:text, earnClaims:[...st.earnClaims, data],
+      currentUser:{...st.currentUser, consentAt: st.currentUser.consentAt || new Date().toISOString()}}));
+  }
+
+  openGoogleReview() {
+    const url = this.state.googleReviewUrl; if (!url) return;
+    const txt = this.state.myReviewText || '';
+    try { if (txt && navigator.clipboard) navigator.clipboard.writeText(txt); } catch(e) {}
+    window.open(url, '_blank', 'noopener');
+    this.setState({googleCopied:true});
   }
 
   openEarnTask(t, openLink) {
@@ -2793,6 +2880,7 @@ class Component extends DCLogic {
       youtube:{bg:'#FF0000', act:tx.actSubscribe, name:'YouTube'},
       substack:{bg:'#FF6719', act:tx.actSubscribeNews, name:'Substack'},
       whatsapp:{bg:'#25D366', act:tx.actJoin, name:'WhatsApp'},
+      review:{bg:'#AE8A56', act:'', name:tx.reviewNet},
     };
     const PH = {linkedin:tx.phLinkedin, handle:tx.phHandle, email:tx.phEmail, phone:tx.phPhone};
     const IT = {linkedin:'url', handle:'text', email:'email', phone:'tel'};
@@ -2800,12 +2888,13 @@ class Component extends DCLogic {
     s.earnClaims.forEach(c=>{ if (c) claimsByTask[c.task_key] = c; });
     let earned = 0, pending = 0;
     s.earnClaims.forEach(c=>{ if (!c) return; if (c.status==='approved') earned += c.credits; else if (c.status==='pending') pending += c.credits; });
-    const CAP = 1000;
+    const CAP = s.earnTasks.reduce((a,tk)=>a+(tk.credits||0), 0) || 1000;
     const earnItems = s.earnTasks.map(tk=>{
       const c = claimsByTask[tk.key];
       const net = NET[tk.network] || NET.linkedin;
       const opened = !!s.earnOpened[tk.key];
-      const st = c ? c.status : (opened ? 'open' : 'idle');
+      const isReview = tk.input_type === 'review';
+      const st = c ? c.status : (isReview ? 'review' : (opened ? 'open' : 'idle'));
       const hrs = c ? Math.ceil((new Date(c.release_at).getTime() - Date.now())/3600000) : 0;
       const stMap = {
         pending: {label: hrs > 0 ? tx.earnPendingSt.replace('{h}', hrs) : tx.earnReleasing, color:'#D97706', bg:'rgba(217,119,6,0.12)', tip:tx.earnPendingTip},
@@ -2816,10 +2905,12 @@ class Component extends DCLogic {
       const err = s.earnErrors[tk.key] || '';
       return {
         key:tk.key, label:s.lang==='en' ? tk.label_en : tk.label_pt,
-        sub: c ? c.handle : net.name, credits:tk.credits,
+        sub: isReview ? (c ? c.handle : tx.reviewSub) : (c ? c.handle : net.name), credits:tk.credits,
         iconBg:net.bg, border: st==='approved' ? 'rgba(22,163,74,0.35)' : t.border,
         isLinkedin:tk.network==='linkedin', isInstagram:tk.network==='instagram', isTiktok:tk.network==='tiktok',
         isYoutube:tk.network==='youtube', isSubstack:tk.network==='substack', isWhatsapp:tk.network==='whatsapp',
+        isReview, isReviewForm: isReview && !c, span: isReview ? '1 / -1' : 'auto',
+        showGoogle: isReview && !!c && c.status !== 'rejected' && !!s.googleReviewUrl,
         isIdle:st==='idle', isOpen:st==='open', isDone:!!c,
         actionLabel:net.act, ph:PH[tk.input_type]||'', inputType:IT[tk.input_type]||'text',
         input:s.earnInputs[tk.key]||'', hasError:!!err, error:err,
@@ -2838,6 +2929,11 @@ class Component extends DCLogic {
     const earnPendingPct = Math.min(100, (earned+pending)/CAP*100).toFixed(1)+'%';
     const earnProgressTip = pending ? tx.earnPendingLabel.replace('{n}', fmtN(pending)) : '';
     const earnNeedsConsent = !!(s.currentUser && !s.currentUser.consentAt);
+    const starTips = [tx.star1, tx.star2, tx.star3, tx.star4, tx.star5];
+    const reviewStars = [1,2,3,4,5].map(n=>({
+      color: n <= s.reviewRating ? '#AE8A56' : 'rgba(174,138,86,0.25)', tip: starTips[n-1],
+      pick: ()=>this.setState({reviewRating:n, reviewErr:''}),
+    }));
 
     // Confirm modal
     const qty = parseInt(f.qty)||400;
@@ -2957,6 +3053,11 @@ class Component extends DCLogic {
       showConfirm:s.showConfirm, confirmItems,
       appViewEarn, earnItems, earnProgressLabel, earnProgressPct, earnPendingPct, earnProgressTip,
       earnNeedsConsent, earnConsent:s.earnConsent,
+      reviewStars, reviewText:s.reviewText, reviewPublish:s.reviewPublish,
+      reviewPublishBg:s.reviewPublish ? '#AE8A56' : 'transparent', reviewPublishBorder:s.reviewPublish ? '#AE8A56' : t.border,
+      reviewCount:(s.reviewText||'').trim().length + '/2000', reviewBtnLabel:s.reviewBusy ? tx.earnSending : tx.reviewSend,
+      hasReviewErr:!!s.reviewErr, reviewErr:s.reviewErr,
+      googleBtnLabel:s.googleCopied ? tx.googleCopied : tx.googleBtn,
       earnConsentBg:s.earnConsent ? '#AE8A56' : 'transparent', earnConsentBorder:s.earnConsent ? '#AE8A56' : t.border,
       earnGridCols:(s.isMobile ? '1fr' : 'repeat(2, minmax(0, 1fr))'),
       earnBtnBg:appViewEarn ? '#AE8A56' : 'transparent', earnBtnColor:appViewEarn ? '#060923' : '#AE8A56',
@@ -3126,6 +3227,10 @@ class Component extends DCLogic {
       goCredits:()=>this.setState({appView:'credits',mobileMenuOpen:false}),
       goEarn:()=>{ this.setState({appView:'earn',mobileMenuOpen:false}); this.loadEarn(); },
       toggleEarnConsent:()=>this.setState(st=>({earnConsent:!st.earnConsent})),
+      setReviewText:(e)=>this.setState({reviewText:e.target.value, reviewErr:''}),
+      toggleReviewPublish:()=>this.setState(st=>({reviewPublish:!st.reviewPublish})),
+      submitReview:()=>this.submitReview(),
+      openGoogleReview:()=>this.openGoogleReview(),
       goSettings:()=>{ const u=this.state.currentUser; this.setState({appView:'settings',settingsTab:'profile',mobileMenuOpen:false,profileEdit:{firstName:u?.firstName||'',lastName:u?.lastName||'',linkedin:u?.linkedin||'',whatsapp:u?.whatsapp||'',instagram:u?.instagram||'',tiktok:u?.tiktok||'',youtube:u?.youtube||'',substack:u?.substack||''}}); },
       setTabProfile:()=>this.setState({settingsTab:'profile'}),
       setTabTeam:()=>this.setState({settingsTab:'team'}),
