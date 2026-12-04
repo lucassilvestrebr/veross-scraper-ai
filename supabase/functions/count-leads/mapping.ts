@@ -112,6 +112,69 @@ const INDUSTRIES: [RegExp, string[]][] = [
 ];
 const INDUSTRY_SET = new Set(["Accounting","Agriculture","Airlines/Aviation","Animation","Apparel & Fashion","Architecture & Planning","Automotive","Aviation & Aerospace","Banking","Biotechnology","Broadcast Media","Building Materials","Capital Markets","Chemicals","Civil Engineering","Commercial Real Estate","Computer & Network Security","Computer Games","Computer Hardware","Computer Networking","Computer Software","Construction","Consumer Electronics","Consumer Goods","Consumer Services","Defense & Space","Design","E-Learning","Education Management","Electrical/Electronic Manufacturing","Entertainment","Environmental Services","Events Services","Financial Services","Food & Beverages","Food Production","Furniture","Government Administration","Graphic Design","Health, Wellness & Fitness","Higher Education","Hospital & Health Care","Hospitality","Human Resources","Industrial Automation","Information Services","Information Technology & Services","Insurance","Internet","Investment Banking","Investment Management","Law Practice","Legal Services","Leisure, Travel & Tourism","Logistics & Supply Chain","Luxury Goods & Jewelry","Machinery","Management Consulting","Market Research","Marketing & Advertising","Mechanical or Industrial Engineering","Media Production","Medical Devices","Medical Practice","Mental Health Care","Mining & Metals","Non-Profit Organization Management","Oil & Energy","Online Media","Outsourcing/Offshoring","Pharmaceuticals","Photography","Professional Training & Coaching","Public Relations & Communications","Publishing","Real Estate","Recreation & Sports","Renewables & Environment","Research","Restaurants","Retail","Security & Investigations","Semiconductors","Staffing & Recruiting","Telecommunications","Transportation/Trucking/Railroad","Utilities","Venture Capital & Private Equity","Warehousing","Wholesale","Wine & Spirits","Wireless","Writing & Editing"]);
 
+
+// Expansão de cargos: feminino/masculino, variações comuns e equivalentes em inglês
+const TITLE_GROUPS: string[][] = [
+  ["Proprietário", "Proprietária", "Dono", "Dona", "Owner", "Business Owner", "Proprietor", "Co-Owner", "Empresário", "Empresária"],
+  ["Sócio", "Sócia", "Partner", "Managing Partner", "Founding Partner"],
+  ["Sócio-diretor", "Sócia-diretora", "Partner-Director"],
+  ["Sócio-administrador", "Sócia-administradora"],
+  ["Sócio-gerente", "Sócia-gerente"],
+  ["Sócio Fundador", "Sócia Fundadora", "Founding Partner"],
+  ["Sócio Proprietário", "Sócia Proprietária", "Owner"],
+  ["Fundador", "Fundadora", "Founder", "Cofundador", "Cofundadora", "Co-Founder"],
+  ["CEO", "Chief Executive Officer", "Diretor Executivo", "Diretora Executiva", "Executive Director"],
+  ["Diretor Geral", "Diretora Geral", "General Manager"],
+  ["Diretor", "Diretora", "Director"],
+  ["Diretor Comercial", "Diretora Comercial", "Commercial Director"],
+  ["Diretor de Vendas", "Diretora de Vendas", "Sales Director"],
+  ["Diretor de Marketing", "Diretora de Marketing", "Marketing Director"],
+  ["Gerente Comercial", "Commercial Manager"],
+  ["Gerente de Vendas", "Sales Manager"],
+  ["Gerente de Marketing", "Marketing Manager"],
+  ["Coordenador Comercial", "Coordenadora Comercial"],
+  ["Coordenador de Vendas", "Coordenadora de Vendas", "Sales Coordinator"],
+  ["Coordenador de Marketing", "Coordenadora de Marketing", "Marketing Coordinator"],
+  ["Head de Vendas", "Head of Sales", "Head Comercial"],
+  ["Head de Marketing", "Head of Marketing"],
+  ["CFO", "Chief Financial Officer", "Diretor Financeiro", "Diretora Financeira", "Finance Director"],
+  ["CTO", "Chief Technology Officer", "Diretor de Tecnologia", "Diretora de Tecnologia"],
+  ["COO", "Chief Operating Officer", "Diretor de Operações", "Diretora de Operações"],
+  ["CMO", "Chief Marketing Officer"],
+  ["CRO", "Chief Revenue Officer"],
+  ["Gerente de Compras", "Purchasing Manager", "Procurement Manager"],
+  ["Diretor de RH", "Diretora de RH", "HR Director", "Diretor de Recursos Humanos", "Diretora de Recursos Humanos"],
+  ["Gerente de RH", "HR Manager"],
+];
+const TITLE_INDEX = new Map<string, string[]>();
+for (const g of TITLE_GROUPS) for (const t of g) {
+  const k = strip(t);
+  TITLE_INDEX.set(k, uniq([...(TITLE_INDEX.get(k) || []), ...g]));
+}
+// Gênero: troca a forma masculina/feminina palavra a palavra (Diretor ↔ Diretora, Sócio ↔ Sócia, Gerente fica igual)
+function genderVariant(t: string) {
+  return t.split(/(\s+|-)/).map((w) => {
+    if (/^[A-ZÀ-Ú]{2,4}$/.test(w)) return w;
+    if (/or$/i.test(w)) return w + "a";
+    if (/ora$/i.test(w)) return w.slice(0, -1);
+    if (/o$/i.test(w) && w.length > 2 && !/^(de|do|no)$/i.test(w)) return w.slice(0, -1) + "a";
+    if (/a$/i.test(w) && w.length > 2 && !/^(de|da|na|para|vendas)$/i.test(w) && /(ria|cia|ora|ira|na|da)$/i.test(w)) return w.slice(0, -1) + "o";
+    return w;
+  }).join("");
+}
+function expandTitles(v: unknown) {
+  const out: string[] = [];
+  for (const raw of split(v)) {
+    const t = raw.trim();
+    out.push(t);
+    const g = TITLE_INDEX.get(strip(t));
+    if (g) out.push(...g);
+    else { const gv = genderVariant(t); if (gv !== t) out.push(gv); }
+  }
+  const seen = new Set<string>();
+  return out.filter((t) => { const k = strip(t); if (seen.has(k)) return false; seen.add(k); return true; });
+}
+
 const SIZE_BUCKETS: [string, number, number][] = [
   ["1-10", 1, 10], ["11-50", 11, 50], ["51-200", 51, 200], ["201-500", 201, 500],
   ["501-1000", 501, 1000], ["1001-5000", 1001, 5000], ["5001-10000", 5001, 10000], ["10001+", 10001, Infinity],
@@ -180,8 +243,8 @@ export function toActorInput(form: Record<string, unknown>, opts: { countOnly?: 
   };
   const set = (k: string, v: unknown[]) => { if (v.length) input[k] = v; };
 
-  set("personTitleIncludes", split(form.currentRole));
-  set("personTitleExcludes", split(form.excludeRole));
+  set("personTitleIncludes", expandTitles(form.currentRole));
+  set("personTitleExcludes", expandTitles(form.excludeRole));
 
   const fn = mapFunctions(form.functionArea);
   set("functionIncludes", fn.functions);

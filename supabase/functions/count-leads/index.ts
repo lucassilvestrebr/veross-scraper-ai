@@ -29,7 +29,7 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ ok: false, error: "METHOD_NOT_ALLOWED" }, 405);
 
   const token = Deno.env.get("APIFY_TOKEN");
-  if (!token) return json({ ok: false, error: "NOT_CONFIGURED" });
+  if (!token) { console.log("count-leads: APIFY_TOKEN ausente"); return json({ ok: false, error: "NOT_CONFIGURED" }); }
 
   let body: Record<string, unknown> = {};
   try { body = await req.json(); } catch { /* corpo vazio */ }
@@ -42,13 +42,13 @@ Deno.serve(async (req) => {
     const r = await fetch(`${API}/acts/${ACTOR_ID}/runs?waitForFinish=60`, {
       method: "POST", headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify(input),
     });
-    if (!r.ok) return json({ ok: false, error: "APIFY_ERROR", status: r.status, detail: (await r.text()).slice(0, 300), input, notes });
+    if (!r.ok) { const t = (await r.text()).slice(0, 300); console.log("count-leads: apify erro", r.status, t); return json({ ok: false, error: "APIFY_ERROR", status: r.status, detail: t, input, notes }); }
     let run = (await r.json()).data;
     if (run.status === "RUNNING" || run.status === "READY") {
       const r2 = await fetch(`${API}/actor-runs/${run.id}?waitForFinish=45`, { headers: auth });
       run = (await r2.json()).data;
     }
-    if (run.status !== "SUCCEEDED") return json({ ok: false, error: "RUN_" + run.status, input, notes });
+    if (run.status !== "SUCCEEDED") { console.log("count-leads: run", run.id, run.status); return json({ ok: false, error: "RUN_" + run.status, input, notes }); }
 
     // 1) resumo do run  2) primeiro item do dataset  3) OUTPUT
     let count: number | null = null;
@@ -62,9 +62,10 @@ Deno.serve(async (req) => {
       const o = await fetch(`${API}/key-value-stores/${run.defaultKeyValueStoreId}/records/OUTPUT`, { headers: auth });
       if (o.ok) count = findCount(await o.json().catch(() => null));
     }
-    if (count === null) return json({ ok: false, error: "COUNT_NOT_FOUND", runId: run.id, input, notes });
+    if (count === null) { console.log("count-leads: contagem não encontrada", run.id); return json({ ok: false, error: "COUNT_NOT_FOUND", runId: run.id, input, notes }); }
     return json({ ok: true, count, runId: run.id, input, notes });
   } catch (e) {
+    console.log("count-leads: exceção", String(e));
     return json({ ok: false, error: "EXCEPTION", detail: String(e).slice(0, 300), input, notes });
   }
 });
