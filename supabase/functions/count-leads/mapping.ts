@@ -162,11 +162,14 @@ function genderVariant(t: string) {
     return w;
   }).join("");
 }
+// Cargo digitado em inglês fica exatamente como está (não vira "Diretor"/"Diretora" genérico)
+const EN_TITLE = /\b(owner|partner|founder|director|manager|officer|chief|proprietor|coordinator|executive|head of|president|vp)\b/i;
 function expandTitles(v: unknown) {
   const out: string[] = [];
   for (const raw of split(v)) {
     const t = raw.trim();
     out.push(t);
+    if (EN_TITLE.test(t)) continue;
     const g = TITLE_INDEX.get(strip(t));
     if (g) out.push(...g);
     else { const gv = genderVariant(t); if (gv !== t) out.push(gv); }
@@ -183,7 +186,7 @@ const SIZE_BUCKETS: [string, number, number][] = [
 function mapLocations(v: unknown) {
   const states: string[] = [], cities: string[] = [];
   for (const raw of split(v)) {
-    const k = strip(raw).replace(/^(estado d[eoa]s?|cidade d[eoa])\s+/, "");
+    const k = strip(raw).replace(/^(estado d[eoa]s?|cidade d[eoa]|state of)\s+/, "");
     if (COUNTRY_WORDS.has(k)) continue;
     const st = STATES[k];
     if (st) { states.push(`State Of ${st}`, st); }     // a base usa as duas grafias
@@ -192,9 +195,16 @@ function mapLocations(v: unknown) {
   return { states: uniq(states), cities: uniq(cities) };
 }
 
+const COMMA_INDUSTRIES = [...INDUSTRY_SET].filter((i) => i.includes(","));
 function mapIndustries(v: unknown) {
   const industries: string[] = [], keywords: string[] = [];
-  for (const raw of split(v)) {
+  let text = String(v ?? "");
+  // nomes oficiais que contêm vírgula (ex.: "Health, Wellness & Fitness") são lidos antes de separar por vírgula
+  for (const ci of COMMA_INDUSTRIES) {
+    const re = new RegExp(ci.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    if (re.test(text)) { industries.push(ci); text = text.replace(re, ""); }
+  }
+  for (const raw of split(text)) {
     const exact = [...INDUSTRY_SET].find((i) => strip(i) === strip(raw));
     if (exact) { industries.push(exact); continue; }
     const k = strip(raw);
@@ -234,7 +244,7 @@ export function toActorInput(form: Record<string, unknown>, opts: { countOnly?: 
   const input: Record<string, unknown> = {
     totalResults: Math.max(1, parseInt(String(form.qty ?? 400)) || 400),
     countOnly: !!opts.countOnly,
-    includeTitleVariants: true,
+    includeTitleVariants: false, // a expansão de cargos já é feita aqui (expandTitles)
     roleMatchMode: "all",
     companyMatchMode: "all",
     companyNameMatchMode: "broad",

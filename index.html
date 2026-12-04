@@ -510,6 +510,10 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
             <sc-if value="{{hasEstimateText}}" hint-placeholder-val="{{false}}">
               <span title="{{estimateTitle}}" style="font-size:13px;color:{{estimateColor}};font-family:'DM Mono',monospace">{{estimateText}}</span>
             </sc-if>
+            <button onClick="{{clearForm}}" title="{{tx.clearTip}}" style="margin-left:auto;display:flex;align-items:center;gap:6px;background:transparent;border:none;padding:8px 4px;font-size:12px;font-weight:600;color:{{t.textMuted}};cursor:pointer" style-hover="color:#AE8A56">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round"/></svg>
+              {{tx.clearBtn}}
+            </button>
           </div>
           <div style="grid-column:1/-1;margin-top:8px">
             <button onClick="{{handleSubmit}}" style="width:100%;background:#AE8A56;border:none;border-radius:10px;padding:15px;font-family:'League Spartan',sans-serif;font-size:17px;font-weight:700;letter-spacing:2px;color:#060923;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px" style-hover="background:#C9A97A">
@@ -1586,7 +1590,7 @@ const TX = {
     googleAsk:'Quer deixar essa avaliação também no Google? Não vale créditos, os seus você já ganhou. :)',
     googleBtn:'Avaliar no Google', googleCopied:'Texto copiado, é só colar',
     googleTip:'Abre o Google e copia seu texto para você colar lá',
-    estimateBtn:'Estimar resultados', estimateLoading:'Calculando estimativa...',
+    clearBtn:'Limpar filtros', clearTip:'Apaga todos os campos do formulário', estimateBtn:'Estimar resultados', estimateLoading:'Calculando estimativa...',
     estimateOk:'≈ {n} leads disponíveis · estimativa', estimateError:'Estimativa indisponível no momento',
     estimateTip:'Estimativa de quantos contatos da base atendem aos seus filtros. O resultado final pode variar e você só paga pelo que for extraído.',
     estimateLowMsg:'A base tem menos leads que a quantidade pedida. Você só paga pelo que for extraído.',
@@ -1719,7 +1723,7 @@ const TX = {
     googleAsk:'Want to leave this review on Google too? It doesn\'t earn credits, you already got yours. :)',
     googleBtn:'Review on Google', googleCopied:'Text copied, just paste it',
     googleTip:'Opens Google and copies your text so you can paste it there',
-    estimateBtn:'Estimate results', estimateLoading:'Calculating estimate...',
+    clearBtn:'Clear filters', clearTip:'Clears every field in the form', estimateBtn:'Estimate results', estimateLoading:'Calculating estimate...',
     estimateOk:'≈ {n} leads available · estimate', estimateError:'Estimate unavailable right now',
     estimateTip:'Estimate of how many contacts in the database match your filters. The final result may vary and you only pay for what is extracted.',
     estimateLowMsg:'The database has fewer leads than requested. You only pay for what is extracted.',
@@ -2504,6 +2508,9 @@ class Component extends DCLogic {
 
   estimateKey(f) { return JSON.stringify(FILTER_KEYS.filter(k=>k!=='qty').map(k=>String(f[k]==null?'':f[k]).trim())); }
 
+  clearForm() {
+    this.setState({form:{...DEFAULT_FORM}, selectedFilterId:'', estimate:{status:'idle', key:'', count:null, notes:[]}});
+  }
   async runEstimate() {
     const f = this.state.form;
     const key = this.estimateKey(f);
@@ -3179,6 +3186,7 @@ class Component extends DCLogic {
       cancelConfirm:()=>this.setState({showConfirm:false}),
       stopProp:(e)=>e.stopPropagation(),
       runEstimate:()=>this.runEstimate(),
+      clearForm:()=>this.clearForm(),
       toggleSfMenu:()=>this.setState(st=>({sfMenuOpen:!st.sfMenuOpen, sfSearch:''})),
       closeSfMenu:()=>this.setState({sfMenuOpen:false}),
       setSfSearch:(e)=>this.setState({sfSearch:e.target.value}),
