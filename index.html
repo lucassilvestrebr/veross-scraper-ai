@@ -502,6 +502,15 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fExcludeSector}}</label>
             <input type="text" value="{{fExcludeSector}}" onChange="{{setFES}}" title="{{tx.max200}}" placeholder="Ex: Varejo, B2C" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
+          <div style="grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px">
+            <button onClick="{{runEstimate}}" title="{{tx.estimateTip}}" style="display:flex;align-items:center;gap:7px;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;color:{{t.textSecondary}};cursor:pointer" style-hover="border-color:#AE8A56;color:#AE8A56">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 16 16"><path d="M2 13h12M4 10V7M8 10V4M12 10V6" stroke-linecap="round"/></svg>
+              {{tx.estimateBtn}}
+            </button>
+            <sc-if value="{{hasEstimateText}}" hint-placeholder-val="{{false}}">
+              <span title="{{estimateTitle}}" style="font-size:13px;color:{{estimateColor}};font-family:'DM Mono',monospace">{{estimateText}}</span>
+            </sc-if>
+          </div>
           <div style="grid-column:1/-1;margin-top:8px">
             <button onClick="{{handleSubmit}}" style="width:100%;background:#AE8A56;border:none;border-radius:10px;padding:15px;font-family:'League Spartan',sans-serif;font-size:17px;font-weight:700;letter-spacing:2px;color:#060923;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px" style-hover="background:#C9A97A">
               <svg width="17" height="17" fill="none" stroke="#060923" stroke-width="2" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
@@ -1300,6 +1309,14 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
           </sc-for>
           </div>
         </div>
+        <sc-if value="{{hasEstimateText}}" hint-placeholder-val="{{false}}">
+          <div title="{{estimateTitle}}" style="margin:-12px 0 18px;padding:10px 12px;border-radius:8px;background:{{t.bgInput}};border:1px dashed {{t.border}}">
+            <div style="font-size:13px;color:{{estimateColor}};font-family:'DM Mono',monospace">{{estimateText}}</div>
+            <sc-if value="{{estimateLow}}" hint-placeholder-val="{{false}}">
+              <div style="font-size:12px;color:{{t.textSecondary}};margin-top:4px">{{tx.estimateLowMsg}}</div>
+            </sc-if>
+          </div>
+        </sc-if>
         <div style="margin:-8px 0 20px">
           <div onClick="{{toggleConfirmSave}}" style="display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none">
             <span style="width:18px;height:18px;border-radius:5px;border:1px solid {{confirmSaveBorder}};background:{{confirmSaveBg}};display:flex;align-items:center;justify-content:center;flex:none">
@@ -1569,6 +1586,10 @@ const TX = {
     googleAsk:'Quer deixar essa avaliação também no Google? Não vale créditos, os seus você já ganhou. :)',
     googleBtn:'Avaliar no Google', googleCopied:'Texto copiado, é só colar',
     googleTip:'Abre o Google e copia seu texto para você colar lá',
+    estimateBtn:'Estimar resultados', estimateLoading:'Calculando estimativa...',
+    estimateOk:'≈ {n} leads disponíveis · estimativa', estimateError:'Estimativa indisponível no momento',
+    estimateTip:'Estimativa de quantos contatos da base atendem aos seus filtros. O resultado final pode variar e você só paga pelo que for extraído.',
+    estimateLowMsg:'A base tem menos leads que a quantidade pedida. Você só paga pelo que for extraído.',
     freeCreditsTitle:'Quer 1.000 créditos gratuitos?',
     freeCreditsDesc:'Complete as ações abaixo e ganhe créditos para usar na plataforma.',
   },
@@ -1698,6 +1719,10 @@ const TX = {
     googleAsk:'Want to leave this review on Google too? It doesn\'t earn credits, you already got yours. :)',
     googleBtn:'Review on Google', googleCopied:'Text copied, just paste it',
     googleTip:'Opens Google and copies your text so you can paste it there',
+    estimateBtn:'Estimate results', estimateLoading:'Calculating estimate...',
+    estimateOk:'≈ {n} leads available · estimate', estimateError:'Estimate unavailable right now',
+    estimateTip:'Estimate of how many contacts in the database match your filters. The final result may vary and you only pay for what is extracted.',
+    estimateLowMsg:'The database has fewer leads than requested. You only pay for what is extracted.',
     freeCreditsTitle:'Want 1,000 free credits?',
     freeCreditsDesc:'Complete the actions below and earn credits to use on the platform.',
   }
@@ -1757,6 +1782,7 @@ class Component extends DCLogic {
     ganttRange:'7d', ganttFrom:'', ganttTo:'',
     savedFilters:[], selectedFilterId:'', showSaveFilter:false, saveFilterName:'', savingFilter:false,
     sfMenuOpen:false, sfSearch:'',
+    estimate:{status:'idle', key:'', count:null, notes:[]},
     confirmSaveFilter:false, confirmSaveName:'',
     supChatOpen:false, supExpanded:true, supHover:false, supInput:'', supMessages:[],
     sidebarCollapsed:false, isMobile:false, mobileMenuOpen:false,
@@ -2015,6 +2041,7 @@ class Component extends DCLogic {
     if (currentUser && currentUser.credits < need)
       return alert(tx.notEnoughCredits.replace('{c}', currentUser.credits).replace('{n}', need));
     this.setState({showConfirm:true, confirmSaveFilter:false, confirmSaveName:form.name.trim()});
+    this.runEstimate();
   }
 
   async handleConfirm() {
@@ -2475,6 +2502,25 @@ class Component extends DCLogic {
     });
   }
 
+  estimateKey(f) { return JSON.stringify(FILTER_KEYS.filter(k=>k!=='qty').map(k=>String(f[k]==null?'':f[k]).trim())); }
+
+  async runEstimate() {
+    const f = this.state.form;
+    const key = this.estimateKey(f);
+    const cur = this.state.estimate;
+    if (cur.key === key && (cur.status === 'loading' || cur.status === 'ok')) return;
+    this.setState({estimate:{status:'loading', key, count:null, notes:[]}});
+    const sb = getSB(); if (!sb) return;
+    let res = null;
+    try {
+      const {data, error} = await sb.functions.invoke('count-leads', {body:{form:f}});
+      res = error ? {ok:false, error:String(error.message||error)} : data;
+    } catch(e) { res = {ok:false, error:String(e)}; }
+    if (!this._mounted || this.state.estimate.key !== key) return;
+    if (res && res.ok) this.setState({estimate:{status:'ok', key, count:res.count, notes:res.notes||[]}});
+    else { console.warn('[estimate]', res); this.setState({estimate:{status:'error', key, count:null, notes:[], reason:(res&&res.error)||''}}); }
+  }
+
   isFilterDirty() {
     const sf = this.state.savedFilters.find(x => x.id === this.state.selectedFilterId);
     if (!sf) return false;
@@ -2872,6 +2918,18 @@ class Component extends DCLogic {
 
     const suggestedName = suggestFilterName(f);
 
+    // Estimativa de resultados (Apify, modo só contar)
+    const est = s.estimate || {};
+    const estFresh = est.key === this.estimateKey(f);
+    let estimateText = '', estimateColor = t.textMuted;
+    if (estFresh && est.status === 'loading') estimateText = tx.estimateLoading;
+    else if (estFresh && est.status === 'ok') {
+      estimateText = tx.estimateOk.replace('{n}', Number(est.count||0).toLocaleString(locale));
+      estimateColor = '#AE8A56';
+    } else if (estFresh && est.status === 'error') estimateText = tx.estimateError;
+    const estimateTitle = tx.estimateTip + ((estFresh && est.notes && est.notes.length) ? '\n\n' + est.notes.join('\n') : '');
+    const estimateLow = estFresh && est.status === 'ok' && Number(est.count||0) < (parseInt(f.qty)||400);
+
     // Ganhe créditos
     const NET = {
       linkedin:{bg:'#0A66C2', act:tx.actFollow, name:'LinkedIn'},
@@ -3051,6 +3109,7 @@ class Component extends DCLogic {
       ganttShowNow, ganttNowPct, ganttRange:s.ganttRange, ganttFrom:s.ganttFrom, ganttTo:s.ganttTo,
       ganttIsCustom:s.ganttRange==='custom', colorScheme:s.isDark?'dark':'light',
       showConfirm:s.showConfirm, confirmItems,
+      hasEstimateText:!!estimateText, estimateText, estimateColor, estimateTitle, estimateLow,
       appViewEarn, earnItems, earnProgressLabel, earnProgressPct, earnPendingPct, earnProgressTip,
       earnNeedsConsent, earnConsent:s.earnConsent,
       reviewStars, reviewText:s.reviewText, reviewPublish:s.reviewPublish,
@@ -3119,6 +3178,7 @@ class Component extends DCLogic {
       handleConfirm:()=>this.handleConfirm(),
       cancelConfirm:()=>this.setState({showConfirm:false}),
       stopProp:(e)=>e.stopPropagation(),
+      runEstimate:()=>this.runEstimate(),
       toggleSfMenu:()=>this.setState(st=>({sfMenuOpen:!st.sfMenuOpen, sfSearch:''})),
       closeSfMenu:()=>this.setState({sfMenuOpen:false}),
       setSfSearch:(e)=>this.setState({sfSearch:e.target.value}),
