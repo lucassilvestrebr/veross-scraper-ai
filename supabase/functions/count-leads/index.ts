@@ -24,11 +24,29 @@ function findCount(obj: unknown): number | null {
   return null;
 }
 
+// Token: secret APIFY_TOKEN (se existir) ou tabela protegida public.service_secrets (lida com service role)
+let cachedToken: string | null = null;
+async function getApifyToken(): Promise<string | null> {
+  const env = Deno.env.get("APIFY_TOKEN");
+  if (env) return env;
+  if (cachedToken) return cachedToken;
+  const url = Deno.env.get("SUPABASE_URL");
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !key) return null;
+  const headers: Record<string, string> = { apikey: key };
+  if (key.split(".").length === 3) headers.Authorization = `Bearer ${key}`;
+  const r = await fetch(`${url}/rest/v1/service_secrets?key=eq.apify_token&select=value`, { headers });
+  if (!r.ok) { console.log("count-leads: falha ao ler service_secrets", r.status); return null; }
+  const rows = await r.json();
+  cachedToken = rows?.[0]?.value || null;
+  return cachedToken;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ ok: false, error: "METHOD_NOT_ALLOWED" }, 405);
 
-  const token = Deno.env.get("APIFY_TOKEN");
+  const token = await getApifyToken();
   if (!token) { console.log("count-leads: APIFY_TOKEN ausente"); return json({ ok: false, error: "NOT_CONFIGURED" }); }
 
   let body: Record<string, unknown> = {};
