@@ -292,6 +292,8 @@ export function toActorInput(form: Record<string, unknown>, opts: { countOnly?: 
   }
   if (split(form.prevRole).length) notes.push("Cargo anterior não é suportado por esta fonte e foi ignorado.");
   if (loc.cities.length && loc.states.length) notes.push("Localidade: cidades e estados combinados (cidade dentro do estado).");
+  // Sem nenhum filtro de inclusão: a fonte exige um filtro, então consideramos todos os países (= base inteira)
+  if (!Object.keys(input).some((k) => k.endsWith("Includes") && k !== "emailStatusIncludes")) input.personLocationCountryIncludes = COUNTRY_LIST;
   return { input, notes };
 }
 
