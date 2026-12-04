@@ -256,9 +256,9 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
         <svg width="14" height="14" fill="none" stroke="{{navScraperColor}}" stroke-width="1.5" viewBox="0 0 16 16" style="flex:none"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
         <sc-if value="{{sidebarExpanded}}" hint-placeholder-val="{{true}}"><span style="font-size:13px;color:{{navScraperColor}};font-weight:600;white-space:nowrap">{{tx.navScraperAI}}</span></sc-if>
       </div>
-      <div onClick="{{goSearchURL}}" style="display:flex;align-items:center;gap:9px;padding:{{sidebarNavPad}};border-left:{{navSearchURLBorder}};background:{{navSearchURLBg}};cursor:pointer;justify-content:{{sidebarNavJust}}" style-hover="background:rgba(10,102,194,0.1)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" fill="{{navSearchURLColor}}"/></svg>
-        <sc-if value="{{sidebarExpanded}}" hint-placeholder-val="{{true}}"><span style="font-size:13px;color:{{navSearchURLColor}};font-weight:600;white-space:nowrap">{{tx.navSearchURL}}</span></sc-if>
+      <div title="{{tx.soon}}" style="display:flex;align-items:center;padding:{{sidebarNavPad}};border-left:2px solid transparent;cursor:default;justify-content:{{sidebarNavJust}}" style-hover="background:rgba(255,255,255,0.03)">
+        <span style="display:flex;opacity:0.4;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" fill="{{navSearchURLColor}}"/></svg></span>
+        <sc-if value="{{sidebarExpanded}}" hint-placeholder-val="{{true}}"><span style="font-size:13px;color:rgba(255,255,255,0.32);flex:1;margin-left:9px;white-space:nowrap">{{tx.navSearchURL}}</span><span style="background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.32);font-size:9px;padding:2px 7px;border-radius:10px;font-weight:600;letter-spacing:0.5px;flex:none">{{tx.soon}}</span></sc-if>
       </div>
       <div style="display:flex;align-items:center;padding:{{sidebarNavPad}};border-left:2px solid transparent;cursor:default;justify-content:{{sidebarNavJust}}" style-hover="background:rgba(255,255,255,0.03)">
         <svg width="14" height="14" fill="none" viewBox="0 0 16 16" style="flex:none"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1.5" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1.5" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1.5" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/><rect x="9" y="9" width="5.5" height="5.5" rx="1.5" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/></svg>
@@ -2870,7 +2870,7 @@ class Component extends DCLogic {
       profileLinkedin:pe.linkedin, profileWA:pe.whatsapp,
       profileSaveBtn,
       goScraper:()=>this.setState({appView:'scraper',mobileMenuOpen:false}),
-      goSearchURL:()=>this.setState({appView:'search_url',mobileMenuOpen:false}),
+      goSearchURL:()=>this.setState({appView:'scraper',mobileMenuOpen:false}),
       goCredits:()=>this.setState({appView:'credits',mobileMenuOpen:false}),
       goSettings:()=>{ const u=this.state.currentUser; this.setState({appView:'settings',settingsTab:'profile',mobileMenuOpen:false,profileEdit:{firstName:u?.firstName||'',lastName:u?.lastName||'',linkedin:u?.linkedin||'',whatsapp:u?.whatsapp||''}}); },
       setTabProfile:()=>this.setState({settingsTab:'profile'}),
