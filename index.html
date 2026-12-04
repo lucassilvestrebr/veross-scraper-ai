@@ -242,7 +242,7 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
   <div style="position:fixed;left:0;top:0;width:{{sidebarW}};height:100vh;background:#060923;border-right:1px solid rgba(174,138,86,0.15);display:flex;flex-direction:column;z-index:{{sidebarZIndex}};overflow:hidden;transition:width 0.22s ease,transform 0.22s ease;transform:{{sidebarTransform}}">
     <div style="padding:16px 14px;border-bottom:1px solid rgba(174,138,86,0.12);display:flex;align-items:center;justify-content:space-between;min-height:64px;flex:none">
       <sc-if value="{{sidebarExpanded}}" hint-placeholder-val="{{true}}">
-        <div style="overflow:hidden;flex:1;min-width:0;padding-left:4px">
+        <div onClick="{{goScraper}}" title="{{tx.navScraperAI}}" style="overflow:hidden;flex:1;min-width:0;padding-left:4px;cursor:pointer">
           <img src="./uploads/logo-scraper-ai-crop.png" alt="Veross Scraper AI" style="height:46px;width:auto;filter:brightness(0) invert(1) drop-shadow(0 0 6px rgba(174,138,86,0.4))">
         </div>
       </sc-if>
@@ -328,6 +328,10 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
           <svg width="12" height="12" fill="none" stroke="#AE8A56" stroke-width="1.5" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 5v6M5.5 7.5h3a1 1 0 0 1 0 2h-3" stroke-linecap="round"/></svg>
           <span style="font-size:12px;color:#AE8A56;font-weight:600;font-family:'DM Mono',monospace">{{creditsFullText}}</span>
         </div>
+        <button onClick="{{goEarn}}" title="{{tx.earnTip}}" style="display:flex;align-items:center;gap:6px;background:{{earnBtnBg}};border:1px solid rgba(174,138,86,0.45);color:{{earnBtnColor}};padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#AE8A56;color:#060923">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 16 16"><rect x="2" y="6" width="12" height="8" rx="1.2"/><path d="M1.5 6h13M8 6v8M8 6S6.5 2 4.8 2.8C3.4 3.5 5 6 8 6zm0 0s1.5-4 3.2-3.2C12.6 3.5 11 6 8 6z" stroke-linejoin="round"/></svg>
+          <sc-if value="{{showEarnLabel}}" hint-placeholder-val="{{true}}"><span>{{tx.earnBtn}}</span></sc-if>
+        </button>
         <sc-if value="{{showLangBtn}}" hint-placeholder-val="{{true}}"><button onClick="{{toggleLang}}" style="background:{{t.bgInput}};border:1px solid {{t.border}};color:{{t.textSecondary}};padding:6px 12px;border-radius:8px;font-size:11px;font-family:'DM Mono',monospace;cursor:pointer;font-weight:500;letter-spacing:1px" style-hover="border-color:#AE8A56;color:#AE8A56">{{langBtnLabel}}</button></sc-if>
         <a href="./admin.html" style="background:{{t.bgInput}};border:1px solid {{t.border}};color:{{t.textMuted}};padding:6px 12px;border-radius:8px;font-size:11px;font-family:'DM Mono',monospace;cursor:pointer;font-weight:500;letter-spacing:1px;text-decoration:none;display:inline-flex;align-items:center;gap:5px" style-hover="border-color:#AE8A56;color:#AE8A56"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16"><rect x="2" y="7" width="12" height="8" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke-linecap="round"/></svg>ADMIN</a>
         <div style="display:flex;align-items:center;gap:8px;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:5px 12px;cursor:pointer" onClick="{{toggleDark}}">
@@ -428,7 +432,7 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
         <div style="display:grid;grid-template-columns:{{formGridCols}};gap:16px">
           <div style="grid-column:1/-1">
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fName}} <span style="color:#AE8A56">*</span></label>
-            <input type="text" value="{{fName}}" onChange="{{setFName}}" title="Até 200 entradas" placeholder="Ex: Diretores TI — São Paulo" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fName}}" onChange="{{setFName}}" title="{{tx.max200}}" placeholder="Ex: Diretores TI — São Paulo" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fQty}} <span style="color:#AE8A56">*</span></label>
@@ -444,59 +448,59 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
           </div>
           <div style="grid-column:1/-1">
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fEmployees}}</label>
-            <input type="text" value="{{fEmployees}}" onChange="{{setFEmp}}" title="Até 200 entradas" placeholder="Ex: 50-200, 201-500" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fEmployees}}" onChange="{{setFEmp}}" title="{{tx.max200}}" placeholder="Ex: 50-200, 201-500" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div style="grid-column:1/-1;margin-top:4px">
             <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:{{t.accent}};padding-bottom:9px;border-bottom:1px solid {{t.border}}">{{tx.secRole}}</div>
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fCurrentRole}}</label>
-            <input type="text" value="{{fCurrentRole}}" onChange="{{setFCR}}" title="Até 200 entradas" placeholder="Ex: Diretor, CEO, CTO" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fCurrentRole}}" onChange="{{setFCR}}" title="{{tx.max200}}" placeholder="Ex: Diretor, CEO, CTO" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fPrevRole}}</label>
-            <input type="text" value="{{fPrevRole}}" onChange="{{setFPR}}" title="Até 200 entradas" placeholder="Ex: Gerente Comercial" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fPrevRole}}" onChange="{{setFPR}}" title="{{tx.max200}}" placeholder="Ex: Gerente Comercial" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fExcludeRole}}</label>
-            <input type="text" value="{{fExcludeRole}}" onChange="{{setFER}}" title="Até 200 entradas" placeholder="Ex: Estagiário, Assistente" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fExcludeRole}}" onChange="{{setFER}}" title="{{tx.max200}}" placeholder="Ex: Estagiário, Assistente" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fFunction}}</label>
-            <input type="text" value="{{fFunctionArea}}" onChange="{{setFFA}}" title="Até 200 entradas" placeholder="Ex: Vendas, TI, Marketing" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fFunctionArea}}" onChange="{{setFFA}}" title="{{tx.max200}}" placeholder="Ex: Vendas, TI, Marketing" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div style="grid-column:1/-1;margin-top:4px">
             <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:{{t.accent}};padding-bottom:9px;border-bottom:1px solid {{t.border}}">{{tx.secCompany}}</div>
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fIncludeCompany}}</label>
-            <input type="text" value="{{fIncludeCompany}}" onChange="{{setFIC}}" title="Até 200 entradas" placeholder="Ex: Totvs, Salesforce" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fIncludeCompany}}" onChange="{{setFIC}}" title="{{tx.max200}}" placeholder="Ex: Totvs, Salesforce" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fExcludeCompany}}</label>
-            <input type="text" value="{{fExcludeCompany}}" onChange="{{setFEC}}" title="Até 200 entradas" placeholder="Ex: Concorrente A, B" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fExcludeCompany}}" onChange="{{setFEC}}" title="{{tx.max200}}" placeholder="Ex: Concorrente A, B" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div style="grid-column:1/-1;margin-top:4px">
             <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:{{t.accent}};padding-bottom:9px;border-bottom:1px solid {{t.border}}">{{tx.secLocation}}</div>
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fLocation}}</label>
-            <input type="text" value="{{fLocation}}" onChange="{{setFLo}}" title="Até 200 entradas" placeholder="Ex: São Paulo, Rio de Janeiro" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fLocation}}" onChange="{{setFLo}}" title="{{tx.max200}}" placeholder="Ex: São Paulo, Rio de Janeiro" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fExcludeLocation}}</label>
-            <input type="text" value="{{fExcludeLocation}}" onChange="{{setFEL}}" title="Até 200 entradas" placeholder="Ex: Cidades fora do Brasil" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fExcludeLocation}}" onChange="{{setFEL}}" title="{{tx.max200}}" placeholder="Ex: Cidades fora do Brasil" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div style="grid-column:1/-1;margin-top:4px">
             <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:{{t.accent}};padding-bottom:9px;border-bottom:1px solid {{t.border}}">{{tx.secSector}}</div>
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fSector}}</label>
-            <input type="text" value="{{fSector}}" onChange="{{setFSe}}" title="Até 200 entradas" placeholder="Ex: Tecnologia, SaaS, Indústria" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fSector}}" onChange="{{setFSe}}" title="{{tx.max200}}" placeholder="Ex: Tecnologia, SaaS, Indústria" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div>
             <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.fExcludeSector}}</label>
-            <input type="text" value="{{fExcludeSector}}" onChange="{{setFES}}" title="Até 200 entradas" placeholder="Ex: Varejo, B2C" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+            <input type="text" value="{{fExcludeSector}}" onChange="{{setFES}}" title="{{tx.max200}}" placeholder="Ex: Varejo, B2C" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
           </div>
           <div style="grid-column:1/-1;margin-top:8px">
             <button onClick="{{handleSubmit}}" style="width:100%;background:#AE8A56;border:none;border-radius:10px;padding:15px;font-family:'League Spartan',sans-serif;font-size:17px;font-weight:700;letter-spacing:2px;color:#060923;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px" style-hover="background:#C9A97A">
@@ -682,19 +686,19 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
           <div style="display:grid;grid-template-columns:{{formGridCols}};gap:16px">
             <div>
               <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.sfFirstName}} <span style="color:#AE8A56">*</span></label>
-              <input type="text" value="{{ufFirstName}}" onChange="{{setUFFirst}}" title="Até 200 entradas" placeholder="Lucas" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
+              <input type="text" value="{{ufFirstName}}" onChange="{{setUFFirst}}" title="{{tx.max200}}" placeholder="Lucas" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
             </div>
             <div>
               <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.sfLastName}} <span style="color:#AE8A56">*</span></label>
-              <input type="text" value="{{ufLastName}}" onChange="{{setUFLast}}" title="Até 200 entradas" placeholder="Silvestre" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
+              <input type="text" value="{{ufLastName}}" onChange="{{setUFLast}}" title="{{tx.max200}}" placeholder="Silvestre" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
             </div>
             <div>
               <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.sfCompany}} <span style="color:#AE8A56">*</span></label>
-              <input type="text" value="{{ufCompany}}" onChange="{{setUFCompany}}" title="Até 200 entradas" placeholder="Veross" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
+              <input type="text" value="{{ufCompany}}" onChange="{{setUFCompany}}" title="{{tx.max200}}" placeholder="Veross" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
             </div>
             <div>
               <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.sfCity}}</label>
-              <input type="text" value="{{ufCity}}" onChange="{{setUFCity}}" title="Até 200 entradas" placeholder="São Paulo" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
+              <input type="text" value="{{ufCity}}" onChange="{{setUFCity}}" title="{{tx.max200}}" placeholder="São Paulo" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 14px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
             </div>
             <div style="grid-column:1/-1">
               <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.sfEmailOpt}}</label>
@@ -762,7 +766,7 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
             <div>
               <label style="display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">Lista de contatos <span style="color:#AE8A56">*</span></label>
               <div style="font-size:11px;color:{{t.textMuted}};margin-bottom:8px;font-family:'DM Mono',monospace">primeiro_nome, sobrenome, empresa, cidade — um por linha</div>
-              <textarea value="{{batchText}}" onChange="{{setBatchText}}" title="Até 200 entradas" placeholder="Lucas, Silvestre, Veross, São Paulo&#10;Ana, Costa, Totvs, Campinas&#10;João, Lima, Salesforce, Rio de Janeiro" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:12px 14px;color:{{t.textPrimary}};font-size:13px;font-family:'DM Mono',monospace;resize:vertical;min-height:140px;line-height:1.8" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)"></textarea>
+              <textarea value="{{batchText}}" onChange="{{setBatchText}}" title="{{tx.max200}}" placeholder="Lucas, Silvestre, Veross, São Paulo&#10;Ana, Costa, Totvs, Campinas&#10;João, Lima, Salesforce, Rio de Janeiro" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:12px 14px;color:{{t.textPrimary}};font-size:13px;font-family:'DM Mono',monospace;resize:vertical;min-height:140px;line-height:1.8" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)"></textarea>
             </div>
             <div>
               <button onClick="{{parseBatch}}" style="background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:9px 20px;font-size:13px;font-weight:600;color:{{t.textSecondary}};cursor:pointer" style-hover="border-color:#0A66C2;color:#60A5FA">Analisar lista</button>
@@ -886,17 +890,85 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
       </div>
       </sc-if>
 
+      <!-- GANHE CRÉDITOS -->
+      <sc-if value="{{appViewEarn}}" hint-placeholder-val="{{false}}">
+      <div style="animation:fadeUp 0.25s ease">
+        <div style="background:{{t.bgCard}};border:1px solid {{t.border}};border-radius:14px;padding:24px 28px;box-shadow:{{t.cardShadow}}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+            <div style="min-width:240px;flex:1">
+              <div style="font-family:'League Spartan',sans-serif;font-size:20px;font-weight:700;color:{{t.textPrimary}}">{{tx.earnTitle}}</div>
+              <div style="font-size:13px;color:{{t.textSecondary}};margin-top:3px">{{tx.earnSub}}</div>
+            </div>
+            <div style="width:260px;max-width:100%" title="{{earnProgressTip}}">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+                <span style="font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:{{t.textMuted}}">{{tx.earnProgress}}</span>
+                <span style="font-size:13px;font-weight:700;color:#AE8A56;font-family:'DM Mono',monospace">{{earnProgressLabel}}</span>
+              </div>
+              <div style="height:6px;background:{{t.trackBg}};border-radius:4px;overflow:hidden;position:relative">
+                <div style="position:absolute;left:0;top:0;bottom:0;width:{{earnPendingPct}};background:rgba(174,138,86,0.35)"></div>
+                <div style="position:absolute;left:0;top:0;bottom:0;width:{{earnProgressPct}};background:#AE8A56"></div>
+              </div>
+            </div>
+          </div>
+          <sc-if value="{{earnNeedsConsent}}" hint-placeholder-val="{{false}}">
+            <div onClick="{{toggleEarnConsent}}" title="{{tx.earnConsentTip}}" style="display:flex;align-items:flex-start;gap:9px;margin-top:18px;cursor:pointer;user-select:none">
+              <span style="width:18px;height:18px;border-radius:5px;border:1px solid {{earnConsentBorder}};background:{{earnConsentBg}};display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px">
+                <sc-if value="{{earnConsent}}" hint-placeholder-val="{{false}}"><svg width="11" height="11" fill="none" stroke="#060923" stroke-width="2.4" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if>
+              </span>
+              <span style="font-size:12px;color:{{t.textSecondary}};line-height:1.5">{{tx.earnConsent}}</span>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display:grid;grid-template-columns:{{earnGridCols}};gap:12px;margin-top:16px">
+          <sc-for list="{{earnItems}}" as="ei" hint-placeholder-count="4">
+            <div style="background:{{t.bgCard}};border:1px solid {{ei.border}};border-radius:12px;padding:16px 18px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="width:38px;height:38px;border-radius:10px;background:{{ei.iconBg}};display:flex;align-items:center;justify-content:center;flex:none"><sc-if value="{{ei.isLinkedin}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></sc-if><sc-if value="{{ei.isInstagram}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" fill="none" stroke="#FFFFFF" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#FFFFFF" stroke="none"/></svg></sc-if><sc-if value="{{ei.isTiktok}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" fill="none" stroke="#FFFFFF" stroke-width="1.9" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.4 4.3 5 4.5"/></svg></sc-if><sc-if value="{{ei.isYoutube}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FFFFFF" opacity="0.18"/><path d="M10 9l5 3-5 3z" fill="#FFFFFF"/></svg></sc-if><sc-if value="{{ei.isSubstack}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M5 4h14v2.2H5zM5 8.2h14v2.2H5zM5 12.4h14V21l-7-3.9L5 21z"/></svg></sc-if><sc-if value="{{ei.isWhatsapp}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" fill="none" stroke="#FFFFFF" stroke-width="1.8" viewBox="0 0 24 24" stroke-linejoin="round"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9.2 8.6c.3 2.6 2.4 4.9 5.2 5.4l.9-1.2-1.6-.9-.8.6c-.9-.4-1.6-1.1-2-2l.6-.8-.9-1.6z" fill="#FFFFFF" stroke="none"/></svg></sc-if></div>
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:14px;font-weight:600;color:{{t.textPrimary}};overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="{{ei.label}}">{{ei.label}}</div>
+                  <div style="font-size:11px;color:{{t.textMuted}};margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ei.sub}}</div>
+                </div>
+                <span style="font-size:12px;font-weight:700;color:#AE8A56;background:{{t.accentLight}};border:1px solid rgba(174,138,86,0.3);border-radius:20px;padding:3px 10px;font-family:'DM Mono',monospace;flex:none">+{{ei.credits}}</span>
+              </div>
+              <div style="margin-top:12px">
+                <sc-if value="{{ei.isIdle}}" hint-placeholder-val="{{true}}">
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <button onClick="{{ei.open}}" style="background:#AE8A56;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;color:#060923;cursor:pointer" style-hover="background:#C9A97A">{{ei.actionLabel}}</button>
+                    <span onClick="{{ei.reveal}}" style="font-size:12px;color:{{t.textMuted}};cursor:pointer;text-decoration:underline;text-underline-offset:3px">{{tx.earnAlreadyDid}}</span>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ei.isOpen}}" hint-placeholder-val="{{false}}">
+                  <div style="display:flex;gap:8px">
+                    <input type="{{ei.inputType}}" value="{{ei.input}}" onChange="{{ei.setInput}}" onKeyDown="{{ei.key}}" placeholder="{{ei.ph}}" title="{{ei.ph}}" style="flex:1;min-width:0;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:8px 12px;color:{{t.textPrimary}};font-size:13px" style-focus="border-color:#AE8A56">
+                    <button onClick="{{ei.confirm}}" style="background:#AE8A56;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;color:#060923;cursor:pointer;white-space:nowrap" style-hover="background:#C9A97A">{{ei.confirmLabel}}</button>
+                  </div>
+                  <sc-if value="{{ei.hasError}}" hint-placeholder-val="{{false}}">
+                    <div style="font-size:12px;color:#F87171;margin-top:6px">{{ei.error}}</div>
+                  </sc-if>
+                </sc-if>
+                <sc-if value="{{ei.isDone}}" hint-placeholder-val="{{false}}">
+                  <div title="{{ei.statusTip}}" style="display:inline-flex;align-items:center;gap:6px;background:{{ei.statusBg}};border-radius:20px;padding:4px 11px">
+                    <span style="width:6px;height:6px;border-radius:50%;background:{{ei.statusColor}};display:block"></span>
+                    <span style="font-size:12px;font-weight:700;color:{{ei.statusColor}}">{{ei.statusLabel}}</span>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
       <!-- SETTINGS -->
       <sc-if value="{{appViewSettings}}" hint-placeholder-val="{{false}}">
       <div style="animation:fadeUp 0.25s ease">
 
         <!-- TABS -->
         <div style="display:flex;border-bottom:1px solid {{t.border}};margin-bottom:28px;overflow-x:auto">
-          <button onClick="{{setTabProfile}}" style="padding:10px 20px;border:none;border-bottom:{{stProfileBorder}};background:none;font-size:13px;font-weight:600;cursor:pointer;color:{{stProfileColor}};white-space:nowrap;font-family:'DM Sans',sans-serif">Profile</button>
-          <button onClick="{{setTabTeam}}" style="padding:10px 20px;border:none;border-bottom:{{stTeamBorder}};background:none;font-size:13px;font-weight:600;cursor:pointer;color:{{stTeamColor}};white-space:nowrap;font-family:'DM Sans',sans-serif">Team</button>
-          <button onClick="{{setTabBilling}}" style="padding:10px 20px;border:none;border-bottom:{{stBillingBorder}};background:none;font-size:13px;font-weight:600;cursor:pointer;color:{{stBillingColor}};white-space:nowrap;font-family:'DM Sans',sans-serif">Billing</button>
-          <button onClick="{{setTabTools}}" style="padding:10px 20px;border:none;border-bottom:{{stToolsBorder}};background:none;font-size:13px;font-weight:600;cursor:pointer;color:{{stToolsColor}};white-space:nowrap;font-family:'DM Sans',sans-serif">Mais ferramentas</button>
-          <button onClick="{{setTabEarn}}" style="padding:10px 20px;border:none;border-bottom:{{stEarnBorder}};background:none;font-size:13px;font-weight:600;cursor:pointer;color:{{stEarnColor}};white-space:nowrap;font-family:'DM Sans',sans-serif">Ganhe créditos</button>
+          <button onClick="{{setTabProfile}}" style="padding:10px 20px;border:none;border-bottom:{{stProfileBorder}};background:none;font-size:13px;font-weight:600;cursor:pointer;color:{{stProfileColor}};white-space:nowrap;font-family:'DM Sans',sans-serif">{{tx.tabProfile}}</button>
+          <button onClick="{{setTabTeam}}" style="padding:10px 20px;border:none;border-bottom:{{stTeamBorder}};background:none;font-size:13px;font-weight:600;cursor:pointer;color:{{stTeamColor}};white-space:nowrap;font-family:'DM Sans',sans-serif">{{tx.tabTeam}}</button>
+          <button onClick="{{setTabBilling}}" style="padding:10px 20px;border:none;border-bottom:{{stBillingBorder}};background:none;font-size:13px;font-weight:600;cursor:pointer;color:{{stBillingColor}};white-space:nowrap;font-family:'DM Sans',sans-serif">{{tx.tabBilling}}</button>
+          <button onClick="{{setTabTools}}" style="padding:10px 20px;border:none;border-bottom:{{stToolsBorder}};background:none;font-size:13px;font-weight:600;cursor:pointer;color:{{stToolsColor}};white-space:nowrap;font-family:'DM Sans',sans-serif">{{tx.tabTools}}</button>
         </div>
 
         <!-- PROFILE TAB -->
@@ -911,20 +983,20 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
             <div style="font-size:12px;color:{{t.textSecondary}};margin-bottom:20px">{{userEmail}}</div>
             <input type="file" id="vs-avatar-input" accept="image/jpeg,image/png,image/gif,image/webp" onChange="{{onAvatarFile}}" style="display:none">
             <label for="vs-avatar-input" style="display:block;padding:9px 16px;border:1px solid {{t.border}};border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:{{t.textSecondary}};background:{{t.bgInput}}">{{avatarBtnLabel}}</label>
-            <div style="font-size:11px;color:{{t.textMuted}};margin-top:8px">JPG, GIF, PNG ou WebP. Máx 100MB.</div>
+            <div style="font-size:11px;color:{{t.textMuted}};margin-top:8px">{{tx.avatarHint}}</div>
           </div>
           <!-- Profile form -->
           <div style="background:{{t.bgCard}};border:1px solid {{t.border}};border-radius:14px;padding:28px">
-            <div style="font-family:'League Spartan',sans-serif;font-size:20px;font-weight:700;color:{{t.textPrimary}};margin-bottom:4px">Profile Information</div>
-            <div style="font-size:13px;color:{{t.textSecondary}};margin-bottom:24px">Atualize suas informações pessoais e configurações de conta.</div>
+            <div style="font-family:'League Spartan',sans-serif;font-size:20px;font-weight:700;color:{{t.textPrimary}};margin-bottom:4px">{{tx.profileInfoTitle}}</div>
+            <div style="font-size:13px;color:{{t.textSecondary}};margin-bottom:24px">{{tx.profileInfoSub}}</div>
             <div style="display:grid;grid-template-columns:{{formGridCols}};gap:16px;margin-bottom:24px">
               <div>
                 <label style="display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.profileFirstName}}</label>
-                <input type="text" value="{{profileFN}}" onChange="{{setProfileFN}}" title="Até 200 entradas" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+                <input type="text" value="{{profileFN}}" onChange="{{setProfileFN}}" title="{{tx.max200}}" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
               </div>
               <div>
                 <label style="display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.profileLastName}}</label>
-                <input type="text" value="{{profileLN}}" onChange="{{setProfileLN}}" title="Até 200 entradas" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+                <input type="text" value="{{profileLN}}" onChange="{{setProfileLN}}" title="{{tx.max200}}" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
               </div>
               <div style="grid-column:1/-1">
                 <label style="display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.profileEmail}}</label>
@@ -934,17 +1006,33 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
                 <label style="display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.profileLinkedin}}</label>
                 <div style="position:relative">
                   <svg style="position:absolute;left:10px;top:50%;transform:translateY(-50%);pointer-events:none" width="14" height="14" viewBox="0 0 24 24" fill="#0A66C2"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                  <input type="url" value="{{profileLinkedin}}" onChange="{{setProfileLinkedin}}" title="Até 200 entradas" placeholder="linkedin.com/in/seuperfil" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px 10px 32px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
+                  <input type="url" value="{{profileLinkedin}}" onChange="{{setProfileLinkedin}}" title="{{tx.max200}}" placeholder="linkedin.com/in/seuperfil" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px 10px 32px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#0A66C2;box-shadow:0 0 0 3px rgba(10,102,194,0.08)">
                 </div>
               </div>
               <div>
                 <label style="display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.profileWhatsapp}}</label>
-                <input type="tel" value="{{profileWA}}" onChange="{{setProfileWA}}" title="Até 200 entradas" placeholder="+55 11 99999-9999" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+                <input type="tel" value="{{profileWA}}" onChange="{{setProfileWA}}" title="{{tx.max200}}" placeholder="+55 11 99999-9999" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#AE8A56;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+              </div>
+              <div>
+                <label style="display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.profileInstagram}}</label>
+                <input type="text" value="{{profileIG}}" onChange="{{setProfileIG}}" placeholder="@seuusuario" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#E1306C;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+              </div>
+              <div>
+                <label style="display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.profileTiktok}}</label>
+                <input type="text" value="{{profileTT}}" onChange="{{setProfileTT}}" placeholder="@seuusuario" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#25F4EE;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+              </div>
+              <div>
+                <label style="display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.profileYoutube}}</label>
+                <input type="text" value="{{profileYT}}" onChange="{{setProfileYT}}" placeholder="@seucanal" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#FF0000;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
+              </div>
+              <div>
+                <label style="display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:{{t.textMuted}};margin-bottom:6px">{{tx.profileSubstack}}</label>
+                <input type="text" value="{{profileSS}}" onChange="{{setProfileSS}}" placeholder="email@exemplo.com" style="width:100%;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:8px;padding:10px 12px;color:{{t.textPrimary}};font-size:14px" style-focus="border-color:#FF6719;box-shadow:0 0 0 3px rgba(174,138,86,0.08)">
               </div>
             </div>
             <div style="display:flex;align-items:center;justify-content:flex-end;gap:14px">
               <sc-if value="{{profileSaveSuccess}}" hint-placeholder-val="{{false}}">
-                <span style="font-size:13px;color:#16A34A;font-weight:600">&#10003; Salvo com sucesso!</span>
+                <span style="font-size:13px;color:#16A34A;font-weight:600">&#10003; {{tx.profileSaved}}</span>
               </sc-if>
               <button onClick="{{saveProfile}}" style="background:#AE8A56;border:none;border-radius:8px;padding:11px 28px;font-family:'League Spartan',sans-serif;font-size:15px;font-weight:700;color:#060923;cursor:pointer;letter-spacing:0.5px" style-hover="background:#C9A97A">{{profileSaveBtn}}</button>
             </div>
@@ -956,8 +1044,8 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
         <sc-if value="{{stTeam}}" hint-placeholder-val="{{false}}">
         <div style="background:{{t.bgCard}};border:1px solid {{t.border}};border-radius:14px;padding:64px;text-align:center">
           <div style="font-size:36px;margin-bottom:16px">&#128101;</div>
-          <div style="font-family:'League Spartan',sans-serif;font-size:20px;font-weight:700;color:{{t.textPrimary}};margin-bottom:8px">Gerenciamento de equipe</div>
-          <div style="font-size:13px;color:{{t.textSecondary}}">Em breve — convide membros e gerencie permissões.</div>
+          <div style="font-family:'League Spartan',sans-serif;font-size:20px;font-weight:700;color:{{t.textPrimary}};margin-bottom:8px">{{tx.teamTitle}}</div>
+          <div style="font-size:13px;color:{{t.textSecondary}}">{{tx.teamSub}}</div>
         </div>
         </sc-if>
 
@@ -965,16 +1053,16 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
         <sc-if value="{{stBilling}}" hint-placeholder-val="{{false}}">
         <div style="background:{{t.bgCard}};border:1px solid {{t.border}};border-radius:14px;padding:64px;text-align:center">
           <div style="font-size:36px;margin-bottom:16px">&#128179;</div>
-          <div style="font-family:'League Spartan',sans-serif;font-size:20px;font-weight:700;color:{{t.textPrimary}};margin-bottom:8px">Faturamento &amp; Pagamentos</div>
-          <div style="font-size:13px;color:{{t.textSecondary}}">Em breve — histórico de cobranças e métodos de pagamento.</div>
+          <div style="font-family:'League Spartan',sans-serif;font-size:20px;font-weight:700;color:{{t.textPrimary}};margin-bottom:8px">{{tx.billingTitle}}</div>
+          <div style="font-size:13px;color:{{t.textSecondary}}">{{tx.billingSub}}</div>
         </div>
         </sc-if>
 
         <!-- MAIS FERRAMENTAS TAB -->
         <sc-if value="{{stTools}}" hint-placeholder-val="{{false}}">
         <div style="background:{{t.bgCard}};border:1px solid {{t.border}};border-radius:14px;padding:28px">
-          <div style="font-family:'League Spartan',sans-serif;font-size:20px;font-weight:700;color:{{t.textPrimary}};margin-bottom:4px">Mais ferramentas &amp; soluções</div>
-          <div style="font-size:13px;color:{{t.textSecondary}};margin-bottom:24px">Plataformas e soluções parceiras da Veross para potencializar sua operação comercial B2B.</div>
+          <div style="font-family:'League Spartan',sans-serif;font-size:20px;font-weight:700;color:{{t.textPrimary}};margin-bottom:4px">{{tx.toolsTitle}}</div>
+          <div style="font-size:13px;color:{{t.textSecondary}};margin-bottom:24px">{{tx.toolsSub}}</div>
           <div style="display:flex;flex-direction:column;gap:12px">
 
             <!-- AlessIA Flow -->
@@ -984,9 +1072,9 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
               </div>
               <div style="flex:1">
                 <div style="font-size:14px;font-weight:700;color:{{t.textPrimary}};margin-bottom:3px">AlessIA Flow</div>
-                <div style="font-size:12px;color:{{t.textSecondary}}">Prospecção no LinkedIn com Inteligência Artificial. Automatize abordagens e gere oportunidades B2B de forma escalada.</div>
+                <div style="font-size:12px;color:{{t.textSecondary}}">{{tx.toolAlessia}}</div>
               </div>
-              <a href="https://www.alessia.app.br" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:5px;background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.3);color:#818CF8;padding:6px 13px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;flex:none">Conhecer &rarr;</a>
+              <a href="https://www.alessia.app.br" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:5px;background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.3);color:#818CF8;padding:6px 13px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;flex:none">{{tx.toolLearn}} &rarr;</a>
             </div>
 
             <!-- Meetime Flow -->
@@ -996,9 +1084,9 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
               </div>
               <div style="flex:1">
                 <div style="font-size:14px;font-weight:700;color:{{t.textPrimary}};margin-bottom:3px">Meetime Flow</div>
-                <div style="font-size:12px;color:{{t.textSecondary}}">Sales Engagement para times de SDR B2B. Cadências multicanal, Fit Score e métricas — do primeiro contato até a reunião agendada.</div>
+                <div style="font-size:12px;color:{{t.textSecondary}}">{{tx.toolMeetime}}</div>
               </div>
-              <a href="https://www.veross.com.br/solucoes/meetime.html" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:5px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:#10B981;padding:6px 13px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;flex:none">Conhecer &rarr;</a>
+              <a href="https://www.veross.com.br/solucoes/meetime.html" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:5px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:#10B981;padding:6px 13px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;flex:none">{{tx.toolLearn}} &rarr;</a>
             </div>
 
             <!-- Onvox -->
@@ -1008,9 +1096,9 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
               </div>
               <div style="flex:1">
                 <div style="font-size:14px;font-weight:700;color:{{t.textPrimary}};margin-bottom:3px">Onvox</div>
-                <div style="font-size:12px;color:{{t.textSecondary}}">Telefonia comercial integrada ao CRM. UCaaS, Call Center e Omnichannel — ligações conectadas ao processo e registradas automaticamente.</div>
+                <div style="font-size:12px;color:{{t.textSecondary}}">{{tx.toolOnvox}}</div>
               </div>
-              <a href="https://www.veross.com.br/solucoes/onvox.html" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:5px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);color:#3B82F6;padding:6px 13px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;flex:none">Conhecer &rarr;</a>
+              <a href="https://www.veross.com.br/solucoes/onvox.html" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:5px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);color:#3B82F6;padding:6px 13px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;flex:none">{{tx.toolLearn}} &rarr;</a>
             </div>
 
             <!-- Operação Comercial -->
@@ -1019,10 +1107,10 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
                 <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="#AE8A56" stroke-width="1.6"><path d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
               <div style="flex:1">
-                <div style="font-size:14px;font-weight:700;color:{{t.textPrimary}};margin-bottom:3px">Operação Comercial B2B</div>
-                <div style="font-size:12px;color:{{t.textSecondary}}">A Veross opera junto: estrutura processos, executa prospecção outbound e entrega pipeline B2B qualificado com resultado mensurável.</div>
+                <div style="font-size:14px;font-weight:700;color:{{t.textPrimary}};margin-bottom:3px">{{tx.toolOpsTitle}}</div>
+                <div style="font-size:12px;color:{{t.textSecondary}}">{{tx.toolOps}}</div>
               </div>
-              <a href="https://www.veross.com.br/solucoes/operacao-comercial.html" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:5px;background:rgba(174,138,86,0.12);border:1px solid rgba(174,138,86,0.3);color:#AE8A56;padding:6px 13px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;flex:none">Conhecer &rarr;</a>
+              <a href="https://www.veross.com.br/solucoes/operacao-comercial.html" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:5px;background:rgba(174,138,86,0.12);border:1px solid rgba(174,138,86,0.3);color:#AE8A56;padding:6px 13px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;flex:none">{{tx.toolLearn}} &rarr;</a>
             </div>
 
             <!-- Google Scraper -->
@@ -1030,8 +1118,8 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
               <div style="width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;flex:none">
                 <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
               </div>
-              <div style="flex:1"><div style="font-size:14px;font-weight:600;color:{{t.textPrimary}}">Google Scraper</div><div style="font-size:12px;color:{{t.textSecondary}};margin-top:2px">Extraia dados de resultados do Google Maps e Search.</div></div>
-              <span style="background:rgba(255,255,255,0.07);color:{{t.textMuted}};font-size:10px;padding:3px 10px;border-radius:10px;font-weight:600;flex:none">Em breve</span>
+              <div style="flex:1"><div style="font-size:14px;font-weight:600;color:{{t.textPrimary}}">Google Scraper</div><div style="font-size:12px;color:{{t.textSecondary}};margin-top:2px">{{tx.toolGoogle}}</div></div>
+              <span style="background:rgba(255,255,255,0.07);color:{{t.textMuted}};font-size:10px;padding:3px 10px;border-radius:10px;font-weight:600;flex:none">{{tx.soon}}</span>
             </div>
 
             <!-- Sales Nav Scraper -->
@@ -1039,30 +1127,14 @@ input,textarea,select{outline:none;font-family:'DM Sans',sans-serif;}
               <div style="width:40px;height:40px;border-radius:8px;background:rgba(10,102,194,0.1);display:flex;align-items:center;justify-content:center;flex:none">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
               </div>
-              <div style="flex:1"><div style="font-size:14px;font-weight:600;color:{{t.textPrimary}}">Sales Nav Scraper</div><div style="font-size:12px;color:{{t.textSecondary}};margin-top:2px">Extração direta do LinkedIn Sales Navigator.</div></div>
-              <span style="background:rgba(255,255,255,0.07);color:{{t.textMuted}};font-size:10px;padding:3px 10px;border-radius:10px;font-weight:600;flex:none">Em breve</span>
+              <div style="flex:1"><div style="font-size:14px;font-weight:600;color:{{t.textPrimary}}">Sales Nav Scraper</div><div style="font-size:12px;color:{{t.textSecondary}};margin-top:2px">{{tx.toolSalesNav}}</div></div>
+              <span style="background:rgba(255,255,255,0.07);color:{{t.textMuted}};font-size:10px;padding:3px 10px;border-radius:10px;font-weight:600;flex:none">{{tx.soon}}</span>
             </div>
 
           </div>
         </div>
         </sc-if>
 
-        <!-- GANHE CRÉDITOS TAB -->
-        <sc-if value="{{stEarn}}" hint-placeholder-val="{{false}}">
-        <div style="background:{{t.bgCard}};border:1px solid {{t.border}};border-radius:14px;padding:28px">
-          <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
-            <span style="font-size:24px">&#127873;</span>
-            <div style="font-family:'League Spartan',sans-serif;font-size:20px;font-weight:700;color:{{t.textPrimary}}">Ganhe créditos grátis</div>
-          </div>
-          <div style="font-size:13px;color:{{t.textSecondary}};margin-bottom:24px">Complete as ações abaixo e receba créditos bônus na sua conta.</div>
-          <div style="display:flex;flex-direction:column;gap:10px">
-            <div style="display:flex;align-items:center;gap:12px;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:10px;padding:14px 16px"><span style="font-size:20px">&#128279;</span><span style="font-size:13px;color:{{t.textSecondary}};flex:1">Curtir página no LinkedIn</span><span style="font-size:10px;background:rgba(255,255,255,0.07);color:{{t.textMuted}};padding:3px 9px;border-radius:8px;font-weight:600">Em breve</span></div>
-            <div style="display:flex;align-items:center;gap:12px;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:10px;padding:14px 16px"><span style="font-size:20px">&#11088;</span><span style="font-size:13px;color:{{t.textSecondary}};flex:1">Avaliação 5&#9733; no Google</span><span style="font-size:10px;background:rgba(255,255,255,0.07);color:{{t.textMuted}};padding:3px 9px;border-radius:8px;font-weight:600">Em breve</span></div>
-            <div style="display:flex;align-items:center;gap:12px;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:10px;padding:14px 16px"><span style="font-size:20px">&#128248;</span><span style="font-size:13px;color:{{t.textSecondary}};flex:1">Seguir no Instagram</span><span style="font-size:10px;background:rgba(255,255,255,0.07);color:{{t.textMuted}};padding:3px 9px;border-radius:8px;font-weight:600">Em breve</span></div>
-            <div style="display:flex;align-items:center;gap:12px;background:{{t.bgInput}};border:1px solid {{t.border}};border-radius:10px;padding:14px 16px"><span style="font-size:20px">&#128188;</span><span style="font-size:13px;color:{{t.textSecondary}};flex:1">Recomendação no LinkedIn</span><span style="font-size:10px;background:rgba(255,255,255,0.07);color:{{t.textMuted}};padding:3px 9px;border-radius:8px;font-weight:600">Em breve</span></div>
-          </div>
-        </div>
-        </sc-if>
 
       </div>
       </sc-if>
@@ -1426,6 +1498,35 @@ const TX = {
     profileFirstName:'Primeiro nome', profileLastName:'Sobrenome',
     profileEmail:'E-mail', profileLinkedin:'LinkedIn URL', profileWhatsapp:'WhatsApp',
     profileSaveBtn:'Salvar alterações', profileSavingBtn:'Salvando...',
+    earnBtn:'Ganhe créditos', earnTip:'Siga a Veross nas redes e ganhe créditos', earnTitle:'Ganhe créditos',
+    earnTopSub:'Siga a Veross nas redes e ganhe créditos',
+    earnSub:'Faça a ação, informe seu perfil e o crédito entra em até 24h.', earnProgress:'Ganhos',
+    earnPendingLabel:'{n} créditos a liberar', earnPendingTip:'O crédito entra automaticamente após a conferência de 24h.',
+    earnConsent:'Autorizo o uso dos perfis e contatos informados para validar as ações e para comunicações da Veross.',
+    earnConsentTip:'Usamos esses dados só para conferir as ações e para contato da Veross. Você pode pedir a exclusão a qualquer momento.',
+    earnAlreadyDid:'Já fiz', earnConfirm:'Confirmar', earnSending:'Enviando...',
+    earnPendingSt:'Pendente · libera em {h}h', earnReleasing:'Liberando...', earnApproved:'Creditado', earnRejected:'Recusado',
+    earnRejectedTip:'Não encontramos esse perfil. Fale com o suporte se for um engano.',
+    actFollow:'Seguir', actSubscribe:'Inscrever-se', actSubscribeNews:'Assinar', actJoin:'Entrar',
+    phLinkedin:'Link do seu perfil no LinkedIn', phHandle:'@seuusuario', phEmail:'E-mail usado na assinatura', phPhone:'Seu celular com DDD',
+    earnErrConsent:'Marque a autorização acima para continuar.', earnErrInvalid:'Confira o que você digitou.',
+    earnErrInUse:'Esse perfil já foi usado em outra conta.', earnErrDone:'Você já fez esta ação.',
+    earnErrCap:'Você atingiu o limite de créditos bônus.', earnErrGeneric:'Não foi possível confirmar. Tente novamente.',
+    tabProfile:'Perfil', tabTeam:'Equipe', tabBilling:'Faturamento', tabTools:'Mais ferramentas',
+    settingsSub:'Gerencie sua conta e preferências', avatarHint:'JPG, GIF, PNG ou WebP. Máx 100MB.',
+    profileInfoTitle:'Informações do perfil', profileInfoSub:'Atualize suas informações pessoais e configurações de conta.',
+    profileSaved:'Salvo com sucesso!', max200:'Até 200 entradas',
+    profileInstagram:'Instagram', profileTiktok:'TikTok', profileYoutube:'YouTube', profileSubstack:'Substack (e-mail)',
+    teamTitle:'Gerenciamento de equipe', teamSub:'Em breve: convide membros e gerencie permissões.',
+    billingTitle:'Faturamento e pagamentos', billingSub:'Em breve: histórico de cobranças e métodos de pagamento.',
+    toolsTitle:'Mais ferramentas e soluções', toolsSub:'Plataformas e soluções parceiras da Veross para potencializar sua operação comercial B2B.',
+    toolAlessia:'Prospecção no LinkedIn com Inteligência Artificial. Automatize abordagens e gere oportunidades B2B em escala.',
+    toolMeetime:'Sales Engagement para times de pré-vendas B2B. Cadências multicanal, Fit Score e métricas, do primeiro contato até a reunião agendada.',
+    toolOnvox:'Telefonia comercial integrada ao CRM. UCaaS, Call Center e Omnichannel, com ligações conectadas ao processo e registradas automaticamente.',
+    toolOpsTitle:'Operação Comercial B2B',
+    toolOps:'A Veross opera junto: estrutura processos, executa prospecção outbound e entrega pipeline B2B qualificado com resultado mensurável.',
+    toolGoogle:'Extraia dados de resultados do Google Maps e Search.', toolSalesNav:'Extração direta do LinkedIn Sales Navigator.',
+    toolLearn:'Conhecer',
     freeCreditsTitle:'Quer 1.000 créditos gratuitos?',
     freeCreditsDesc:'Complete as ações abaixo e ganhe créditos para usar na plataforma.',
   },
@@ -1516,6 +1617,35 @@ const TX = {
     profileFirstName:'First name', profileLastName:'Last name',
     profileEmail:'Email', profileLinkedin:'LinkedIn URL', profileWhatsapp:'WhatsApp',
     profileSaveBtn:'Save changes', profileSavingBtn:'Saving...',
+    earnBtn:'Earn credits', earnTip:'Follow Veross on social media and earn credits', earnTitle:'Earn credits',
+    earnTopSub:'Follow Veross on social media and earn credits',
+    earnSub:'Complete the action, enter your profile and the credit arrives within 24h.', earnProgress:'Earned',
+    earnPendingLabel:'{n} credits pending', earnPendingTip:'Credits are added automatically after the 24h review.',
+    earnConsent:'I authorize the use of the profiles and contacts provided to validate the actions and for Veross communications.',
+    earnConsentTip:'We only use this data to check the actions and for Veross contact. You can request deletion at any time.',
+    earnAlreadyDid:'Already done', earnConfirm:'Confirm', earnSending:'Sending...',
+    earnPendingSt:'Pending · releases in {h}h', earnReleasing:'Releasing...', earnApproved:'Credited', earnRejected:'Rejected',
+    earnRejectedTip:'We could not find this profile. Contact support if this is a mistake.',
+    actFollow:'Follow', actSubscribe:'Subscribe', actSubscribeNews:'Subscribe', actJoin:'Join',
+    phLinkedin:'Your LinkedIn profile link', phHandle:'@yourusername', phEmail:'Email used to subscribe', phPhone:'Your mobile number',
+    earnErrConsent:'Check the authorization above to continue.', earnErrInvalid:'Check what you typed.',
+    earnErrInUse:'This profile was already used by another account.', earnErrDone:'You already completed this action.',
+    earnErrCap:'You reached the bonus credit limit.', earnErrGeneric:'Could not confirm. Please try again.',
+    tabProfile:'Profile', tabTeam:'Team', tabBilling:'Billing', tabTools:'More tools',
+    settingsSub:'Manage your account and preferences', avatarHint:'JPG, GIF, PNG or WebP. Max 100MB.',
+    profileInfoTitle:'Profile information', profileInfoSub:'Update your personal information and account settings.',
+    profileSaved:'Saved successfully!', max200:'Up to 200 entries',
+    profileInstagram:'Instagram', profileTiktok:'TikTok', profileYoutube:'YouTube', profileSubstack:'Substack (email)',
+    teamTitle:'Team management', teamSub:'Coming soon: invite members and manage permissions.',
+    billingTitle:'Billing and payments', billingSub:'Coming soon: invoice history and payment methods.',
+    toolsTitle:'More tools and solutions', toolsSub:'Veross partner platforms and solutions to boost your B2B sales operation.',
+    toolAlessia:'AI-powered LinkedIn prospecting. Automate outreach and generate B2B opportunities at scale.',
+    toolMeetime:'Sales Engagement for B2B pre-sales teams. Multichannel cadences, Fit Score and metrics, from first touch to booked meeting.',
+    toolOnvox:'Business telephony integrated with your CRM. UCaaS, Call Center and Omnichannel, with calls tied to the process and logged automatically.',
+    toolOpsTitle:'B2B Sales Operations',
+    toolOps:'Veross works alongside you: structures processes, runs outbound prospecting and delivers a qualified B2B pipeline with measurable results.',
+    toolGoogle:'Extract data from Google Maps and Search results.', toolSalesNav:'Direct extraction from LinkedIn Sales Navigator.',
+    toolLearn:'Learn more',
     freeCreditsTitle:'Want 1,000 free credits?',
     freeCreditsDesc:'Complete the actions below and earn credits to use on the platform.',
   }
@@ -1585,7 +1715,8 @@ class Component extends DCLogic {
     urlHistory:[], urlHistoryPage:0,
     batchText:'', batchRows:[], batchProcessing:false, batchResults:[],
     credBilling:'monthly', customQty:'5000', customPrice:'900',
-    profileOpen:false, profileEdit:{firstName:'',lastName:'',linkedin:'',whatsapp:''},
+    profileOpen:false, profileEdit:{firstName:'',lastName:'',linkedin:'',whatsapp:'',instagram:'',tiktok:'',youtube:'',substack:''},
+    earnTasks:[], earnClaims:[], earnOpened:{}, earnInputs:{}, earnErrors:{}, earnBusy:{}, earnConsent:false,
     profileSaving:false,
   };
 
@@ -1665,6 +1796,8 @@ class Component extends DCLogic {
         company:p?.company||'', whatsapp:p?.whatsapp||'',
         credits:p?.credits??0,
         linkedin:p?.linkedin||'',
+        instagram:p?.instagram||'', tiktok:p?.tiktok||'', youtube:p?.youtube||'', substack:p?.substack||'',
+        consentAt:p?.marketing_consent_at||null,
         avatarUrl:p?.avatar_url||'',
       },
       requests:reqs,
@@ -1674,6 +1807,7 @@ class Component extends DCLogic {
     this._pollTimer = setInterval(() => this.pollRequests(), POLLING_MS);
     this.loadURLHistory();
     this.loadSavedFilters();
+    this.loadEarn();
   }
 
   async pollRequests() {
@@ -1907,7 +2041,7 @@ class Component extends DCLogic {
   openProfile() {
     const u = this.state.currentUser; if (!u) return;
     this.setState({appView:'settings', settingsTab:'profile',
-      profileEdit:{firstName:u.firstName||'',lastName:u.lastName||'',linkedin:u.linkedin||'',whatsapp:u.whatsapp||''}});
+      profileEdit:{firstName:u.firstName||'',lastName:u.lastName||'',linkedin:u.linkedin||'',whatsapp:u.whatsapp||'',instagram:u.instagram||'',tiktok:u.tiktok||'',youtube:u.youtube||'',substack:u.substack||''}});
   }
 
   async saveProfile() {
@@ -1917,12 +2051,15 @@ class Component extends DCLogic {
     const {error} = await sb.from('profiles').update({
       first_name:profileEdit.firstName, last_name:profileEdit.lastName,
       linkedin:profileEdit.linkedin, whatsapp:profileEdit.whatsapp,
+      instagram:profileEdit.instagram||null, tiktok:profileEdit.tiktok||null,
+      youtube:profileEdit.youtube||null, substack:profileEdit.substack||null,
     }).eq('id', currentUser.id);
     if (!this._mounted) return;
     if (!error) {
       this.setState({profileSaving:false, profileSaveSuccess:true,
         currentUser:{...currentUser, firstName:profileEdit.firstName, lastName:profileEdit.lastName,
-          linkedin:profileEdit.linkedin, whatsapp:profileEdit.whatsapp}});
+          linkedin:profileEdit.linkedin, whatsapp:profileEdit.whatsapp,
+          instagram:profileEdit.instagram, tiktok:profileEdit.tiktok, youtube:profileEdit.youtube, substack:profileEdit.substack}});
       setTimeout(()=>{ if(this._mounted) this.setState({profileSaveSuccess:false}); }, 3000);
     } else {
       console.warn('[saveProfile]', error.message);
@@ -2198,6 +2335,59 @@ class Component extends DCLogic {
     this.setState(s => ({selectedFilterId: id, form: {...s.form, ...vals}}));
   }
 
+  async loadEarn() {
+    const sb = getSB(); if (!sb) return;
+    try {
+      const {data:settled} = await sb.rpc('settle_my_credit_claims');
+      if (settled > 0 && this.state.currentUser) {
+        const {data:p} = await sb.from('profiles').select('credits').eq('id', this.state.currentUser.id).single();
+        if (p && this._mounted) this.setState(st=>({currentUser:{...st.currentUser, credits:p.credits}}));
+      }
+    } catch(e) { console.warn('[settle]', e); }
+    const [tRes, cRes] = await Promise.all([
+      sb.from('credit_tasks').select('key,label_pt,label_en,url,network,input_type,profile_field,credits,sort').eq('active', true).order('sort'),
+      sb.from('credit_claims').select('id,task_key,handle,credits,status,created_at,release_at'),
+    ]);
+    if (!this._mounted) return;
+    if (tRes.error) console.warn('[credit_tasks]', tRes.error.message);
+    if (cRes.error) console.warn('[credit_claims]', cRes.error.message);
+    this.setState({earnTasks: tRes.data || [], earnClaims: cRes.data || []});
+  }
+
+  openEarnTask(t, openLink) {
+    if (openLink) window.open(t.url, '_blank', 'noopener');
+    this.setState(st=>({earnOpened:{...st.earnOpened, [t.key]:true}, earnErrors:{...st.earnErrors, [t.key]:''}}));
+  }
+
+  async confirmEarnTask(t) {
+    const tx = TX[this.state.lang];
+    const u = this.state.currentUser; if (!u) return;
+    const val = (this.state.earnInputs[t.key] || '').trim();
+    const setErr = (m)=>this.setState(st=>({earnErrors:{...st.earnErrors, [t.key]:m}}));
+    if (!val) return setErr(tx.earnErrInvalid);
+    if (!u.consentAt && !this.state.earnConsent) return setErr(tx.earnErrConsent);
+    if (this.state.earnBusy[t.key]) return;
+    this.setState(st=>({earnBusy:{...st.earnBusy, [t.key]:true}}));
+    const sb = getSB();
+    const {data, error} = await sb.rpc('claim_credit_task', {p_task:t.key, p_handle:val, p_consent:!!this.state.earnConsent});
+    if (!this._mounted) return;
+    this.setState(st=>({earnBusy:{...st.earnBusy, [t.key]:false}}));
+    if (error) {
+      const m = error.message || '';
+      return setErr(m.includes('CONSENT_REQUIRED') ? tx.earnErrConsent
+        : m.includes('INVALID_HANDLE') ? tx.earnErrInvalid
+        : m.includes('HANDLE_IN_USE') ? tx.earnErrInUse
+        : m.includes('ALREADY_CLAIMED') ? tx.earnErrDone
+        : m.includes('CAP_REACHED') ? tx.earnErrCap : tx.earnErrGeneric);
+    }
+    this.setState(st=>{
+      const cu = {...st.currentUser, consentAt: st.currentUser.consentAt || new Date().toISOString()};
+      const f = t.profile_field;
+      if (f && !cu[f] && data && data.handle) cu[f] = data.handle;
+      return {currentUser:cu, earnClaims:[...st.earnClaims, data], earnErrors:{...st.earnErrors, [t.key]:''}};
+    });
+  }
+
   isFilterDirty() {
     const sf = this.state.savedFilters.find(x => x.id === this.state.selectedFilterId);
     if (!sf) return false;
@@ -2307,10 +2497,11 @@ class Component extends DCLogic {
     const appViewSearchURL = s.appView === 'search_url';
     const appViewCredits   = s.appView === 'credits';
     const appViewSettings  = s.appView === 'settings';
+    const appViewEarn      = s.appView === 'earn';
 
     // Topbar dinâmico
-    const topbarTitle = appViewSearchURL ? tx.searchURLTitle : appViewCredits ? tx.creditsPageTitle : appViewSettings ? tx.navSettings : tx.navScraperAI;
-    const topbarSub   = appViewSearchURL ? tx.searchURLSub   : appViewCredits ? tx.creditsPageSub  : appViewSettings ? (s.lang==='pt'?'Gerencie sua conta e preferências':'Manage your account and preferences') : tx.appSubtitle;
+    const topbarTitle = appViewEarn ? tx.earnTitle : appViewSearchURL ? tx.searchURLTitle : appViewCredits ? tx.creditsPageTitle : appViewSettings ? tx.navSettings : tx.navScraperAI;
+    const topbarSub   = appViewEarn ? tx.earnTopSub : appViewSearchURL ? tx.searchURLSub   : appViewCredits ? tx.creditsPageSub  : appViewSettings ? tx.settingsSub : tx.appSubtitle;
 
     // Nav estados ativos
     const navScraperBorder   = appViewScraper   ? '2px solid #AE8A56'    : '2px solid transparent';
@@ -2594,6 +2785,60 @@ class Component extends DCLogic {
 
     const suggestedName = suggestFilterName(f);
 
+    // Ganhe créditos
+    const NET = {
+      linkedin:{bg:'#0A66C2', act:tx.actFollow, name:'LinkedIn'},
+      instagram:{bg:'linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF)', act:tx.actFollow, name:'Instagram'},
+      tiktok:{bg:'#111111', act:tx.actFollow, name:'TikTok'},
+      youtube:{bg:'#FF0000', act:tx.actSubscribe, name:'YouTube'},
+      substack:{bg:'#FF6719', act:tx.actSubscribeNews, name:'Substack'},
+      whatsapp:{bg:'#25D366', act:tx.actJoin, name:'WhatsApp'},
+    };
+    const PH = {linkedin:tx.phLinkedin, handle:tx.phHandle, email:tx.phEmail, phone:tx.phPhone};
+    const IT = {linkedin:'url', handle:'text', email:'email', phone:'tel'};
+    const claimsByTask = {};
+    s.earnClaims.forEach(c=>{ if (c) claimsByTask[c.task_key] = c; });
+    let earned = 0, pending = 0;
+    s.earnClaims.forEach(c=>{ if (!c) return; if (c.status==='approved') earned += c.credits; else if (c.status==='pending') pending += c.credits; });
+    const CAP = 1000;
+    const earnItems = s.earnTasks.map(tk=>{
+      const c = claimsByTask[tk.key];
+      const net = NET[tk.network] || NET.linkedin;
+      const opened = !!s.earnOpened[tk.key];
+      const st = c ? c.status : (opened ? 'open' : 'idle');
+      const hrs = c ? Math.ceil((new Date(c.release_at).getTime() - Date.now())/3600000) : 0;
+      const stMap = {
+        pending: {label: hrs > 0 ? tx.earnPendingSt.replace('{h}', hrs) : tx.earnReleasing, color:'#D97706', bg:'rgba(217,119,6,0.12)', tip:tx.earnPendingTip},
+        approved:{label: tx.earnApproved, color:'#16A34A', bg:'rgba(22,163,74,0.12)', tip:''},
+        rejected:{label: tx.earnRejected, color:'#EF4444', bg:'rgba(239,68,68,0.12)', tip:tx.earnRejectedTip},
+      };
+      const sm = stMap[st] || {};
+      const err = s.earnErrors[tk.key] || '';
+      return {
+        key:tk.key, label:s.lang==='en' ? tk.label_en : tk.label_pt,
+        sub: c ? c.handle : net.name, credits:tk.credits,
+        iconBg:net.bg, border: st==='approved' ? 'rgba(22,163,74,0.35)' : t.border,
+        isLinkedin:tk.network==='linkedin', isInstagram:tk.network==='instagram', isTiktok:tk.network==='tiktok',
+        isYoutube:tk.network==='youtube', isSubstack:tk.network==='substack', isWhatsapp:tk.network==='whatsapp',
+        isIdle:st==='idle', isOpen:st==='open', isDone:!!c,
+        actionLabel:net.act, ph:PH[tk.input_type]||'', inputType:IT[tk.input_type]||'text',
+        input:s.earnInputs[tk.key]||'', hasError:!!err, error:err,
+        confirmLabel:s.earnBusy[tk.key] ? tx.earnSending : tx.earnConfirm,
+        statusLabel:sm.label||'', statusColor:sm.color||'', statusBg:sm.bg||'', statusTip:sm.tip||'',
+        open:()=>this.openEarnTask(tk, true),
+        reveal:()=>this.openEarnTask(tk, false),
+        setInput:(e)=>{ const v=e.target.value; this.setState(st2=>({earnInputs:{...st2.earnInputs, [tk.key]:v}})); },
+        key:(e)=>{ if (e.key==='Enter') this.confirmEarnTask(tk); },
+        confirm:()=>this.confirmEarnTask(tk),
+      };
+    });
+    const fmtN = (n)=>n.toLocaleString(locale);
+    const earnProgressLabel = fmtN(earned) + ' / ' + fmtN(CAP);
+    const earnProgressPct = Math.min(100, earned/CAP*100).toFixed(1)+'%';
+    const earnPendingPct = Math.min(100, (earned+pending)/CAP*100).toFixed(1)+'%';
+    const earnProgressTip = pending ? tx.earnPendingLabel.replace('{n}', fmtN(pending)) : '';
+    const earnNeedsConsent = !!(s.currentUser && !s.currentUser.consentAt);
+
     // Confirm modal
     const qty = parseInt(f.qty)||400;
     const credUnit = s.lang==='pt'?'créditos':'credits';
@@ -2710,6 +2955,12 @@ class Component extends DCLogic {
       ganttShowNow, ganttNowPct, ganttRange:s.ganttRange, ganttFrom:s.ganttFrom, ganttTo:s.ganttTo,
       ganttIsCustom:s.ganttRange==='custom', colorScheme:s.isDark?'dark':'light',
       showConfirm:s.showConfirm, confirmItems,
+      appViewEarn, earnItems, earnProgressLabel, earnProgressPct, earnPendingPct, earnProgressTip,
+      earnNeedsConsent, earnConsent:s.earnConsent,
+      earnConsentBg:s.earnConsent ? '#AE8A56' : 'transparent', earnConsentBorder:s.earnConsent ? '#AE8A56' : t.border,
+      earnGridCols:(s.isMobile ? '1fr' : 'repeat(2, minmax(0, 1fr))'),
+      earnBtnBg:appViewEarn ? '#AE8A56' : 'transparent', earnBtnColor:appViewEarn ? '#060923' : '#AE8A56',
+      showEarnLabel:!s.isMobile,
       hasSavedFilters:s.savedFilters.length > 0,
       sfMenuOpen:s.sfMenuOpen, sfSearch:s.sfSearch, sfItems, sfNoResults:sfItems.length===0,
       sfButtonLabel:selSf ? selSf.name : tx.savedFiltersPh,
@@ -2868,11 +3119,14 @@ class Component extends DCLogic {
       profileOpen:s.profileOpen,
       profileFN:pe.firstName, profileLN:pe.lastName,
       profileLinkedin:pe.linkedin, profileWA:pe.whatsapp,
-      profileSaveBtn,
+      profileIG:pe.instagram||'', profileTT:pe.tiktok||'', profileYT:pe.youtube||'', profileSS:pe.substack||'',
+      profileSaveBtn, avatarBtnLabel,
       goScraper:()=>this.setState({appView:'scraper',mobileMenuOpen:false}),
       goSearchURL:()=>this.setState({appView:'scraper',mobileMenuOpen:false}),
       goCredits:()=>this.setState({appView:'credits',mobileMenuOpen:false}),
-      goSettings:()=>{ const u=this.state.currentUser; this.setState({appView:'settings',settingsTab:'profile',mobileMenuOpen:false,profileEdit:{firstName:u?.firstName||'',lastName:u?.lastName||'',linkedin:u?.linkedin||'',whatsapp:u?.whatsapp||''}}); },
+      goEarn:()=>{ this.setState({appView:'earn',mobileMenuOpen:false}); this.loadEarn(); },
+      toggleEarnConsent:()=>this.setState(st=>({earnConsent:!st.earnConsent})),
+      goSettings:()=>{ const u=this.state.currentUser; this.setState({appView:'settings',settingsTab:'profile',mobileMenuOpen:false,profileEdit:{firstName:u?.firstName||'',lastName:u?.lastName||'',linkedin:u?.linkedin||'',whatsapp:u?.whatsapp||'',instagram:u?.instagram||'',tiktok:u?.tiktok||'',youtube:u?.youtube||'',substack:u?.substack||''}}); },
       setTabProfile:()=>this.setState({settingsTab:'profile'}),
       setTabTeam:()=>this.setState({settingsTab:'team'}),
       setTabBilling:()=>this.setState({settingsTab:'billing'}),
@@ -2888,6 +3142,10 @@ class Component extends DCLogic {
       setProfileLN:(e)=>this.setState(s=>({profileEdit:{...s.profileEdit,lastName:e.target.value}})),
       setProfileLinkedin:(e)=>this.setState(s=>({profileEdit:{...s.profileEdit,linkedin:e.target.value}})),
       setProfileWA:(e)=>this.setState(s=>({profileEdit:{...s.profileEdit,whatsapp:e.target.value}})),
+      setProfileIG:(e)=>this.setState(s=>({profileEdit:{...s.profileEdit,instagram:e.target.value}})),
+      setProfileTT:(e)=>this.setState(s=>({profileEdit:{...s.profileEdit,tiktok:e.target.value}})),
+      setProfileYT:(e)=>this.setState(s=>({profileEdit:{...s.profileEdit,youtube:e.target.value}})),
+      setProfileSS:(e)=>this.setState(s=>({profileEdit:{...s.profileEdit,substack:e.target.value}})),
       setUFFirst:(e)=>this.setState(s=>({urlForm:{...s.urlForm,firstName:e.target.value}})),
       setUFLast:(e)=>this.setState(s=>({urlForm:{...s.urlForm,lastName:e.target.value}})),
       setUFCompany:(e)=>this.setState(s=>({urlForm:{...s.urlForm,company:e.target.value}})),
