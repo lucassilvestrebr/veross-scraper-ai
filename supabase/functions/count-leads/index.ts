@@ -33,7 +33,7 @@ async function getApifyToken(): Promise<string | null> {
   const url = Deno.env.get("SUPABASE_URL");
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!url || !key) return null;
-  const headers: Record<string, string> = { apikey: key };
+  const headers: Record<string, string> = { apikey: key, "Accept-Profile": "public" };
   if (key.split(".").length === 3) headers.Authorization = `Bearer ${key}`;
   const r = await fetch(`${url}/rest/v1/service_secrets?key=eq.apify_token&select=value`, { headers });
   if (!r.ok) { console.log("count-leads: falha ao ler service_secrets", r.status); return null; }
